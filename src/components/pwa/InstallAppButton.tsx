@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Download, Share, SquarePlus } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Download, EllipsisVertical, Share, SquarePlus } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,
@@ -37,6 +37,48 @@ const isIos = () =>
   (/iphone|ipad|ipod/i.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
 
+const isAndroid = () => typeof navigator !== "undefined" && /android/i.test(navigator.userAgent);
+const isSamsung = () => typeof navigator !== "undefined" && /SamsungBrowser/i.test(navigator.userAgent);
+const isFirefox = () => typeof navigator !== "undefined" && /Firefox|FxiOS/i.test(navigator.userAgent);
+
+type HelpKind = "ios" | "samsung" | "firefox" | "android";
+
+/** Étapes d'installation manuelle selon le navigateur */
+const HELP: Record<HelpKind, { title: string; steps: { icon: typeof Share; text: ReactNode }[]; note: string }> = {
+  ios: {
+    title: "Installer sur iPhone",
+    steps: [
+      { icon: Share, text: <>Touchez le bouton <strong>Partager</strong> en bas de l'écran.</> },
+      { icon: SquarePlus, text: <>Choisissez <strong>Sur l'écran d'accueil</strong>, puis <strong>Ajouter</strong>.</> },
+    ],
+    note: "L'application s'ouvrira ensuite en plein écran depuis son icône. Le bouton Partager n'existe que dans Safari.",
+  },
+  samsung: {
+    title: "Installer avec Samsung Internet",
+    steps: [
+      { icon: EllipsisVertical, text: <>Touchez le <strong>menu</strong> (⋮) en bas à droite de l'écran.</> },
+      { icon: SquarePlus, text: <>Choisissez <strong>Ajouter la page à</strong> (ou <strong>Ajouter à</strong>), puis <strong>Écran d'accueil</strong>.</> },
+    ],
+    note: "Vous pouvez aussi ouvrir le site dans Chrome : l'installation s'y fait en un seul geste.",
+  },
+  firefox: {
+    title: "Installer avec Firefox",
+    steps: [
+      { icon: EllipsisVertical, text: <>Touchez le <strong>menu</strong> (⋮) du navigateur.</> },
+      { icon: SquarePlus, text: <>Choisissez <strong>Installer</strong> ou <strong>Ajouter à l'écran d'accueil</strong>.</> },
+    ],
+    note: "L'application s'ouvrira ensuite depuis son icône.",
+  },
+  android: {
+    title: "Installer sur Android",
+    steps: [
+      { icon: EllipsisVertical, text: <>Touchez le <strong>menu</strong> (⋮) en haut à droite de Chrome.</> },
+      { icon: SquarePlus, text: <>Choisissez <strong>Installer l'application</strong> ou <strong>Ajouter à l'écran d'accueil</strong>.</> },
+    ],
+    note: "L'application s'ouvrira ensuite en plein écran depuis son icône.",
+  },
+};
+
 interface InstallAppButtonProps {
   className?: string;
   variant?: ButtonProps["variant"];
@@ -51,7 +93,7 @@ interface InstallAppButtonProps {
  */
 export const InstallAppButton = ({ className, variant = "outline", size }: InstallAppButtonProps) => {
   const [, force] = useState(0);
-  const [iosHelp, setIosHelp] = useState(false);
+  const [help, setHelp] = useState<HelpKind | null>(null);
 
   useEffect(() => {
     const update = () => force((n) => n + 1);
@@ -61,17 +103,21 @@ export const InstallAppButton = ({ className, variant = "outline", size }: Insta
 
   if (isStandalone()) return null;
   const ios = isIos();
-  if (!ios && !deferredPrompt) return null;
+  const android = isAndroid();
+  // Sur ordinateur, le bouton n'apparaît que si le navigateur propose l'installation
+  if (!ios && !android && !deferredPrompt) return null;
 
   const install = async () => {
-    if (ios) { setIosHelp(true); return; }
-    if (!deferredPrompt) return;
-    await deferredPrompt.prompt();
-    await deferredPrompt.userChoice.catch(() => undefined);
-    deferredPrompt = null;
-    force((n) => n + 1);
+    if (deferredPrompt) {
+      await deferredPrompt.prompt();
+      await deferredPrompt.userChoice.catch(() => undefined);
+      deferredPrompt = null;
+      force((n) => n + 1);
+      return;
+    }
+    // Pas d'installation directe possible : on explique le geste du navigateur
+    setHelp(ios ? "ios" : isSamsung() ? "samsung" : isFirefox() ? "firefox" : "android");
   };
-
   return (
     <>
       <Button type="button" variant={variant} size={size} onClick={install} className={cn(className)}>
@@ -79,31 +125,27 @@ export const InstallAppButton = ({ className, variant = "outline", size }: Insta
         Installer l'application
       </Button>
 
-      <Dialog open={iosHelp} onOpenChange={setIosHelp}>
-        <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle>Installer sur iPhone</DialogTitle>
-            <DialogDescription>Deux gestes dans Safari, une seule fois.</DialogDescription>
-          </DialogHeader>
-          <ol className="space-y-3 text-sm">
-            <li className="flex items-start gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-subtle text-primary-ink" aria-hidden="true">
-                <Share className="h-4 w-4" />
-              </span>
-              <span className="pt-1">Touchez le bouton <strong>Partager</strong> en bas de l'écran.</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-subtle text-primary-ink" aria-hidden="true">
-                <SquarePlus className="h-4 w-4" />
-              </span>
-              <span className="pt-1">Choisissez <strong>Sur l'écran d'accueil</strong>, puis <strong>Ajouter</strong>.</span>
-            </li>
-          </ol>
-          <p className="text-xs text-muted-foreground">
-            L'application s'ouvrira ensuite en plein écran depuis son icône. Le bouton Partager n'existe que dans Safari.
-          </p>
-          <Button onClick={() => setIosHelp(false)} className="w-full">J'ai compris</Button>
-        </DialogContent>
+      <Dialog open={!!help} onOpenChange={(o) => !o && setHelp(null)}>
+        {help && (
+          <DialogContent className="max-w-sm">
+            <DialogHeader>
+              <DialogTitle>{HELP[help].title}</DialogTitle>
+              <DialogDescription>Deux gestes, une seule fois.</DialogDescription>
+            </DialogHeader>
+            <ol className="space-y-3 text-sm">
+              {HELP[help].steps.map(({ icon: Icon, text }, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-subtle text-primary-ink" aria-hidden="true">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <span className="pt-1">{text}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="text-xs text-muted-foreground">{HELP[help].note}</p>
+            <Button onClick={() => setHelp(null)} className="w-full">J'ai compris</Button>
+          </DialogContent>
+        )}
       </Dialog>
     </>
   );
