@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export const BrandMark = ({ to = "/", subtitle, className }: { to?: string; subtitle?: string; className?: string }) => (
   <Link to={to} className={cn("flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}>
     <img
-      src="/images/flavicone2r.png"
+      src="/images/logo-mark.png"
       alt=""
       width={40}
       height={40}
