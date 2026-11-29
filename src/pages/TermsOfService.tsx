@@ -34,8 +34,8 @@ const TermsOfService = () => {
           </Button>
         )}
 
-        <div className="mb-12 border p-6 rounded-lg bg-surface-muted" id="cgu">
-          <h1 className="text-3xl font-bold mb-6 text-center">CONDITIONS GÉNÉRALES D'UTILISATION</h1>
+        <div className="mb-12 border p-6 rounded-lg bg-surface" id="cgu">
+          <h1 className="text-2xl font-bold mb-6 text-center">CONDITIONS GÉNÉRALES D'UTILISATION</h1>
           
           <div className="space-y-8">
             <section>

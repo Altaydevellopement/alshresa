@@ -4,7 +4,7 @@ import { fr } from "date-fns/locale";
 import { DateCheckbox } from "@/components/ui/date-checkbox";
 import { DateOptions } from "./DateOptions";
 import { useHolidaySpots } from "@/hooks/useHolidaySpots";
-import { Clock } from "lucide-react";
+import { Clock, Ban, CheckCircle2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { offerWaitlist } from "@/components/waitlist/waitlistOffer";
 import { useHolidayPeriodContext } from "./HolidayPeriodContext";
@@ -43,7 +43,10 @@ export const DateItem = ({
   const shouldDisable = isDisabled || isReserved || (isFull && !isReserved);
 
   return (
-    <div className="flex-1">
+    <div
+      className="flex-1"
+      data-day-state={isSelected ? "selected" : isReserved ? "reserved" : isFull ? "full" : shouldDisable ? "closed" : "available"}
+    >
       <div className="flex items-center space-x-3">
         <DateCheckbox
           checked={isSelected}
@@ -55,26 +58,29 @@ export const DateItem = ({
             {format(date, "EEEE d MMMM yyyy", { locale: fr })}
           </span>
           {shouldDisable && !isReserved && (
-            <span className="text-xs font-medium text-destructive">
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-destructive">
+              <Ban className="h-3 w-3" aria-hidden="true" />
               Journée complète
             </span>
           )}
           {isReserved && (
-            <span className="text-xs font-medium text-info">
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-secondary">
+              <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
               Déjà réservé
             </span>
           )}
           {!shouldDisable && availableSpots !== null && availableSpots <= 5 && (
-            <span className="text-xs font-medium text-warning">
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-warning">
+              <AlertCircle className="h-3 w-3" aria-hidden="true" />
               Plus que {availableSpots} place{availableSpots > 1 ? 's' : ''}
             </span>
           )}
           {isFull && !isReserved && !isDisabled && childId && (
             <Button
               type="button"
-              variant="soft"
+              variant="outline"
               size="sm"
-              className="mt-2 h-8 w-fit"
+              className="mt-2 h-8 w-fit border-warning/35 bg-warning-soft text-warning hover:border-warning/60 hover:bg-warning-soft"
               onClick={() =>
                 offerWaitlist({
                   childId,

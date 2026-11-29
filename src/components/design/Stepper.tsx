@@ -25,15 +25,15 @@ export const Stepper = ({ steps, current, onStepClick }: StepperProps) => (
           <>
             <span
               className={cn(
-                "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-colors",
+                "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold transition-colors",
                 done && "bg-primary text-primary-foreground",
-                active && "bg-peach text-primary ring-2 ring-primary",
-                !done && !active && "bg-muted text-muted-foreground",
+                active && "bg-primary-subtle text-primary-ink ring-[1.5px] ring-primary",
+                !done && !active && "bg-surface text-muted-foreground",
               )}
             >
               {done ? <Check className="h-4 w-4" aria-hidden="true" /> : index + 1}
             </span>
-            <span className={cn("text-sm font-semibold", active ? "text-foreground" : "text-muted-foreground", !active && "hidden md:inline")}>
+            <span className={cn("text-[13px] font-semibold", active ? "text-foreground" : "text-muted-foreground", !active && "hidden md:inline")}>
               {step.label}
             </span>
           </>

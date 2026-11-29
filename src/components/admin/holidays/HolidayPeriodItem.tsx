@@ -38,15 +38,15 @@ const HolidayPeriodItem = ({
   };
 
   return (
-    <div className="p-4 bg-white rounded border shadow-sm">
-      <div className="flex justify-between items-start">
+    <div className="rounded-lg border border-border bg-card p-3.5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-bold text-foreground text-base capitalize mb-1">{holiday.name}</h3>
+          <h3 className="mb-0.5 text-sm font-semibold capitalize text-foreground">{holiday.name}</h3>
           <p className="text-xs text-muted-foreground mb-2">
             Du {format(startDate, "d MMMM yyyy", { locale: fr })} au{" "}
             {format(endDate, "d MMMM yyyy", { locale: fr })}
           </p>
-          <div className="flex gap-2 mb-2">
+          <div className="mb-2 flex flex-wrap gap-1.5">
             <Badge variant="outline" className="text-xs">Maternelle: {holiday.max_participants_kindergarten}</Badge>
             <Badge variant="outline" className="text-xs">Primaire: {holiday.max_participants_primary}</Badge>
             <Badge variant="outline" className="text-xs">Adolescents: {holiday.max_participants_teen}</Badge>

@@ -14,15 +14,11 @@ interface HolidayPeriodsListProps {
 }
 
 const periodColors = [
-  "bg-success-soft border-success/25",
-  "bg-purple-50 border-purple-200",
-  "bg-warning-soft border-warning/25",
-  "bg-pink-50 border-pink-200",
-  "bg-warning-soft border-warning/25",
-  "bg-indigo-50 border-indigo-200",
-  "bg-destructive-soft border-destructive/30",
-  "bg-teal-50 border-teal-200"
-];
+    "bg-primary-subtle/60 border-primary-light/60",
+    "bg-surface border-border-strong",
+    "bg-card border-border",
+    "bg-info-soft/70 border-info/20",
+  ];
 
 // Fonction pour trier les périodes chronologiquement
 const sortPeriods = (holidays: HolidayPeriod[]) => {

@@ -17,9 +17,9 @@ export const AgeGroup: React.FC<AgeGroupProps> = ({ type, activities }) => {
       case 'maternelle':
         return <Baby className="h-5 w-5 text-primary" />;
       case 'primaire':
-        return <User className="h-5 w-5 text-green-500" />;
+        return <User className="h-5 w-5 text-primary" />;
       case 'adolescents':
-        return <Users className="h-5 w-5 text-purple-500" />;
+        return <Users className="h-5 w-5 text-info" />;
     }
   };
 

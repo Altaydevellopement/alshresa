@@ -31,7 +31,7 @@ export const DeleteReservationDialog = ({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Annuler</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm}>Supprimer</AlertDialogAction>
+          <AlertDialogAction onClick={onConfirm} className="border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/90">Supprimer</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

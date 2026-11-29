@@ -27,15 +27,15 @@ export const BookingSummary = ({ childLabel, contextLabel, contextDetail, dates,
   return (
     <div className="space-y-5">
       <dl className="grid gap-3 sm:grid-cols-2">
-        <div className="flex items-start gap-3 rounded-xl bg-peach-soft p-4">
+        <div className="flex items-start gap-3 rounded-xl bg-hover p-4">
           <Baby className="mt-0.5 h-5 w-5 text-primary" aria-hidden="true" />
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Enfant</dt>
             <dd className="font-bold">{childLabel}</dd>
           </div>
         </div>
-        <div className="flex items-start gap-3 rounded-xl bg-sage-soft p-4">
-          <CalendarDays className="mt-0.5 h-5 w-5 text-sage-foreground" aria-hidden="true" />
+        <div className="flex items-start gap-3 rounded-xl bg-primary-subtle p-4">
+          <CalendarDays className="mt-0.5 h-5 w-5 text-primary-ink" aria-hidden="true" />
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{contextLabel}</dt>
             <dd className="font-bold">{contextDetail ?? "—"}</dd>

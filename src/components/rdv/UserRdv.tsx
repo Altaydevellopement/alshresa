@@ -82,7 +82,7 @@ export const UserRdv = ({
               </p>
             </div>
             
-            <div className="mt-6 p-4 bg-surface-muted rounded-xl">
+            <div className="mt-6 p-4 bg-surface rounded-xl">
               <h4 className="font-medium mb-2">Documents à apporter :</h4>
               <ul className="list-disc pl-5 space-y-1">
                 <li>Justificatif de domicile</li>

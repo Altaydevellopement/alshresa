@@ -83,7 +83,7 @@ const AdminAuthorizedEmails = () => {
   if (isCheckingAdmin) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl md:text-3xl font-extrabold">Gestion des emails autorisés</h1>
+        <h1 className="text-xl md:text-2xl font-bold">Gestion des emails autorisés</h1>
         <div>Vérification des droits d'accès...</div>
       </div>
     );
@@ -92,7 +92,7 @@ const AdminAuthorizedEmails = () => {
   if (!isAdmin) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl md:text-3xl font-extrabold">Accès non autorisé</h1>
+        <h1 className="text-xl md:text-2xl font-bold">Accès non autorisé</h1>
         <div>Vous devez être administrateur pour accéder à cette page.</div>
       </div>
     );
@@ -101,7 +101,7 @@ const AdminAuthorizedEmails = () => {
   if (queryError) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl md:text-3xl font-extrabold">Gestion des emails autorisés</h1>
+        <h1 className="text-xl md:text-2xl font-bold">Gestion des emails autorisés</h1>
         <div className="text-destructive">
           Erreur lors du chargement des emails: {queryError.message}
         </div>
@@ -112,7 +112,7 @@ const AdminAuthorizedEmails = () => {
   if (isLoading) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl md:text-3xl font-extrabold">Gestion des emails autorisés</h1>
+        <h1 className="text-xl md:text-2xl font-bold">Gestion des emails autorisés</h1>
         <div>Chargement...</div>
       </div>
     );
@@ -120,8 +120,8 @@ const AdminAuthorizedEmails = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-2xl md:text-3xl font-extrabold">Gestion des emails autorisés</h1>
+      <div className="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <h1 className="text-xl md:text-2xl font-bold">Gestion des emails autorisés</h1>
         <Button 
           onClick={handleExportPdf}
           variant="outline"

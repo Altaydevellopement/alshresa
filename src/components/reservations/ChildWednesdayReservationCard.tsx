@@ -31,7 +31,7 @@ export const ChildWednesdayReservationCard = ({
 
   return (
     <Card className="overflow-hidden border-border shadow-sm h-full">
-      <div className="border-b border-border bg-peach-soft p-3">
+      <div className="border-b border-border bg-hover p-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="flex h-6 w-6 md:h-7 md:w-7 items-center justify-center rounded-full bg-card">
@@ -49,7 +49,7 @@ export const ChildWednesdayReservationCard = ({
       </div>
       <div className="divide-y divide-border bg-card">
         {sortReservations(reservations).map((reservation) => (
-          <div key={reservation.id} className="flex flex-col p-3 transition-colors hover:bg-surface-muted">
+          <div key={reservation.id} className="flex flex-col p-3 transition-colors hover:bg-surface">
             <span className="text-sm font-medium text-foreground">
               {format(
                 new Date(`${reservation.available_wednesdays.date}T00:00:00`),

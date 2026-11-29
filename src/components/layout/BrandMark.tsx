@@ -7,13 +7,13 @@ export const BrandMark = ({ to = "/", subtitle, className }: { to?: string; subt
     <img
       src="/images/logo-mark.png"
       alt=""
-      width={40}
-      height={40}
-      className="h-10 w-10 shrink-0 rounded-xl border border-border/70 bg-white object-contain shadow-sm"
+      width={36}
+      height={36}
+      className="h-9 w-9 shrink-0 rounded-lg border border-border bg-white object-contain"
     />
     <span className="leading-tight">
-      <span className="block text-[15px] font-extrabold text-foreground">Espace des 2 Rives</span>
-      <span className="block text-xs font-medium text-muted-foreground">{subtitle ?? "Réservations"}</span>
+      <span className="block text-sm font-bold text-foreground">Espace des 2 Rives</span>
+      <span className="block text-xs text-muted-foreground">{subtitle ?? "Réservations"}</span>
     </span>
   </Link>
 );

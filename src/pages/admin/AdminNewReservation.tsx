@@ -41,7 +41,7 @@ const AdminNewReservation = () => {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl md:text-3xl font-extrabold">Nouvelle réservation</h1>
+      <h1 className="text-xl md:text-2xl font-bold">Nouvelle réservation</h1>
       <AdminReservationForm
         selectedChild={selectedChild}
         setSelectedChild={setSelectedChild}

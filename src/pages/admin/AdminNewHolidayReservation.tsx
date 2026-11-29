@@ -32,7 +32,7 @@ const AdminNewHolidayReservation = () => {
   if (!isAdmin) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl md:text-3xl font-extrabold">Accès non autorisé</h1>
+        <h1 className="text-xl md:text-2xl font-bold">Accès non autorisé</h1>
         <div>Vous devez être administrateur pour accéder à cette page.</div>
       </div>
     );
@@ -45,7 +45,7 @@ const AdminNewHolidayReservation = () => {
           <div className="space-y-2">
             <div className="flex items-center gap-3">
               <CalendarDays className="h-6 w-6 md:h-8 md:w-8 text-primary" />
-              <h1 className="text-2xl md:text-3xl font-extrabold">
+              <h1 className="text-xl md:text-2xl font-bold">
                 Nouvelle réservation vacances
               </h1>
             </div>

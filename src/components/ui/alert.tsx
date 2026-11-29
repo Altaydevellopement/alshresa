@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const alertVariants = cva(
-  "relative w-full rounded-xl border p-4 text-sm [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground",
+  "relative w-full rounded-lg border px-3.5 py-3 text-[13px] [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-3.5 [&>svg]:top-3.5 [&>svg]:text-foreground",
   {
     variants: {
       variant: {
@@ -13,7 +13,7 @@ const alertVariants = cva(
         info: "border-info/20 bg-info-soft text-info [&>svg]:text-info",
         warning: "border-warning/25 bg-warning-soft text-warning [&>svg]:text-warning",
         success: "border-success/25 bg-success-soft text-success [&>svg]:text-success",
-        coral: "border-peach bg-peach-soft text-secondary-foreground [&>svg]:text-primary",
+        coral: "border-primary-light/60 bg-primary-subtle/60 text-foreground [&>svg]:text-primary-ink",
       },
     },
     defaultVariants: {

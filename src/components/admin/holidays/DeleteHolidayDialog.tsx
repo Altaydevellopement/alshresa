@@ -34,7 +34,7 @@ const DeleteHolidayDialog = ({ onDelete }: DeleteHolidayDialogProps) => {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Annuler</AlertDialogCancel>
-          <AlertDialogAction onClick={onDelete}>Supprimer</AlertDialogAction>
+          <AlertDialogAction onClick={onDelete} className="border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/90">Supprimer</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

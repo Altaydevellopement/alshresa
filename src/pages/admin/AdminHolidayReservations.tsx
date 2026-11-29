@@ -19,7 +19,7 @@ const AdminHolidayReservations = () => {
   if (!isAdmin) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl md:text-3xl font-extrabold">Accès non autorisé</h1>
+        <h1 className="text-xl md:text-2xl font-bold">Accès non autorisé</h1>
         <div>Vous devez être administrateur pour accéder à cette page.</div>
       </div>
     );
@@ -28,7 +28,7 @@ const AdminHolidayReservations = () => {
   if (queryError) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl md:text-3xl font-extrabold">Gestion des réservations - Vacances</h1>
+        <h1 className="text-xl md:text-2xl font-bold">Gestion des réservations - Vacances</h1>
         <div className="text-destructive">
           Erreur lors du chargement des réservations: {queryError.message}
         </div>
@@ -51,7 +51,7 @@ const AdminHolidayReservations = () => {
         <div className="flex items-start gap-3">
           <CalendarDays className="mt-1 hidden h-9 w-9 shrink-0 text-primary sm:block" strokeWidth={1.6} aria-hidden="true" />
           <div>
-            <h1 className="text-2xl font-extrabold leading-tight md:text-[28px]">Gestion des réservations – Vacances</h1>
+            <h1 className="text-2xl font-bold leading-tight md:text-2xl">Gestion des réservations – Vacances</h1>
             <p className="mt-0.5 text-[13px] text-muted-foreground md:text-sm">Consultez, filtrez, modifiez ou supprimez les réservations des vacances scolaires.</p>
           </div>
         </div>
@@ -60,7 +60,7 @@ const AdminHolidayReservations = () => {
             <CalendarPlus className="!size-4" aria-hidden="true" />
             Réserver des vacances
           </Button>
-          <Button onClick={() => navigate('/admin/reservations/new-teen-holiday')} className="btn-relief h-9 rounded-md bg-button px-3.5 text-[13px] font-semibold text-button-foreground hover:bg-button-hover">
+          <Button onClick={() => navigate('/admin/reservations/new-teen-holiday')} className="h-9 rounded-md bg-primary px-3.5 text-[13px] font-semibold text-primary-foreground hover:bg-primary-hover">
             <Users className="!size-4" aria-hidden="true" />
             Réserver Club Ado
           </Button>

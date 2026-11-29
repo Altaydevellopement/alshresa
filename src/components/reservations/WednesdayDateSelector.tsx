@@ -119,9 +119,14 @@ export const WednesdayDateSelector = ({
           <div
             key={wednesday.date}
             className={cn(
-              "rounded-xl border px-3 py-3 transition-colors",
-              selectedDateOption ? "border-primary bg-peach-soft/60" : "border-border/70 bg-card hover:bg-peach-soft/40",
-              isDisabled && "bg-surface-muted",
+              "rounded-lg border px-3 py-2.5 transition-colors",
+              selectedDateOption
+                ? "border-primary bg-selected"
+                : isFull && !isReserved
+                  ? "border-destructive/25 bg-destructive-soft/60"
+                  : isDisabled
+                    ? "border-border bg-surface"
+                    : "border-border bg-card hover:bg-hover",
             )}
           >
             <div className="flex items-start gap-3">
@@ -136,7 +141,7 @@ export const WednesdayDateSelector = ({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Label
                     htmlFor={checkboxId}
-                    className={cn("inline-block cursor-pointer font-semibold capitalize-first", isDisabled ? "text-muted-foreground" : "text-foreground")}
+                    className={cn("inline-block cursor-pointer text-sm font-semibold capitalize-first", isDisabled ? "text-muted-foreground" : "text-foreground")}
                   >
                     {format(date, "EEEE d MMMM yyyy", { locale: fr })}
                   </Label>
@@ -157,9 +162,9 @@ export const WednesdayDateSelector = ({
                 {isFull && !isReserved && selectedChild && (
                   <Button
                     type="button"
-                    variant="soft"
+                    variant="outline"
                     size="sm"
-                    className="mt-2 h-8"
+                    className="mt-2 h-8 border-warning/35 bg-warning-soft text-warning hover:border-warning/60 hover:bg-warning-soft"
                     onClick={() =>
                       offerWaitlist({
                         childId: selectedChild,

@@ -17,7 +17,7 @@ export const NotificationBell = () => {
         <Button variant="ghost" size="icon" className="relative rounded-full" aria-label="Notifications">
           <Bell className="h-5 w-5" />
           {unreadCount > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-destructive text-white text-[11px] leading-[18px] text-center">
+            <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[11px] leading-[18px] text-center">
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
           )}

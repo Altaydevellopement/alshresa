@@ -182,14 +182,10 @@ const AdminAvailableSpots = () => {
 
   // Couleurs pour les blocs de périodes
   const periodColors = [
-    "bg-info-soft border-info/20",
-    "bg-success-soft border-success/25", 
-    "bg-purple-50 border-purple-200",
-    "bg-warning-soft border-warning/25",
-    "bg-pink-50 border-pink-200",
-    "bg-warning-soft border-warning/25",
-    "bg-indigo-50 border-indigo-200",
-    "bg-destructive-soft border-destructive/30"
+    "bg-primary-subtle/60 border-primary-light/60",
+    "bg-surface border-border-strong",
+    "bg-card border-border",
+    "bg-info-soft/70 border-info/20",
   ];
 
   // Grouper les données de vacances par période
@@ -207,7 +203,7 @@ const AdminAvailableSpots = () => {
   if (loadingWednesdays || loadingHolidays) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl md:text-3xl font-extrabold">Places restantes</h1>
+        <h1 className="text-xl md:text-2xl font-bold">Places restantes</h1>
         <div className="flex items-center justify-center min-h-[200px]">
           <div className="text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
@@ -222,7 +218,7 @@ const AdminAvailableSpots = () => {
     <div className="space-y-6">
       <div className="flex items-center gap-3 mb-6">
         <Users className="h-8 w-8 text-primary" />
-        <h1 className="text-2xl md:text-3xl font-extrabold">Places restantes</h1>
+        <h1 className="text-xl md:text-2xl font-bold">Places restantes</h1>
       </div>
 
       <Tabs defaultValue="wednesdays" className="w-full">

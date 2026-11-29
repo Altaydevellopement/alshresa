@@ -3,101 +3,104 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   Design system « Coral Soft » — Espace des 2 Rives
-   Tous les tokens sont définis ici (HSL sans hsl()) et exposés à Tailwind
-   via tailwind.config.ts. Ne pas coder de couleurs en dur dans les pages.
+   Design system « Sage & Linen » — Espace des 2 Rives
+   Vert sauge, lin naturel, blanc et gris végétal. Tous les tokens sont ici
+   (HSL sans hsl()) et exposés à Tailwind dans tailwind.config.ts.
+   Ne pas coder de couleurs en dur dans les composants.
 
-   Palette de référence                       Contraste vérifié (WCAG 2.2)
-   Corail principal   #F47F73  6 85% 70%      décoratif / grands éléments
-   Corail action      #B4493E  6 49% 47%      blanc sur corail : 5.3:1 (AA)
-   Corail foncé       #C35F54  6 48% 55%      survols, illustrations
-   Pêche pastel       #FFD9CC 15 100% 90%     texte #344054 dessus : 8:1
-   Fond crème         #FFF7F2 23 100% 97%
-   Vert sauge         #A9D8CA 162 38% 75%     texte #2F6B5C dessus
-   Texte principal    #344054 218 24% 27%     sur crème : 9.9:1
-   Texte secondaire   #667085 221 13% 46%     sur crème : 4.7:1
+   Contrastes vérifiés (WCAG 2.2 AA, texte normal ≥ 4.5:1)
+   Blanc sur primaire #52796B ............ 4.9:1
+   Primaire foncé #426457 sur vert brume . 5.4:1 (texte actif, badges)
+   Texte #303E38 sur lin #F3F5F0 ......... 10.2:1
+   Texte secondaire #5E6D65 sur lin ...... 5.0:1  (ajusté depuis #66756D)
+   Texte atténué #64716A sur blanc ....... 5.1:1  (ajusté depuis #758278)
+   Succès #336E4F / fond #E6F2E9 ......... 5.2:1  (ajusté depuis #397A58)
+   Erreur #B54747 / fond #FBEAEA ......... 4.6:1
+   Avertissement #83601F / fond #FBF3DF .. 5.2:1  (ajusté depuis #926B24)
+   Information #476B89 / fond #E8EFF5 .... 4.9:1
    ========================================================================== */
 
 @layer base {
   :root {
-    /* Surfaces */
-    --background: 23 100% 97%;          /* crème */
-    --foreground: 218 24% 27%;          /* texte principal */
+    /* Fonds et surfaces */
+    --background: 84 20% 95%;            /* lin naturel #F3F5F0 */
+    --foreground: 154 13% 22%;           /* anthracite végétal #303E38 */
+    --surface: 94 18% 92%;               /* fond secondaire #EBEFE8 */
+    --hover: 110 19% 94%;                /* survol #EDF2EC */
+    --selected: 131 22% 90%;             /* sélection #E0EBE2 */
     --card: 0 0% 100%;
-    --card-foreground: 218 24% 27%;
+    --card-foreground: 154 13% 22%;
     --popover: 0 0% 100%;
-    --popover-foreground: 218 24% 27%;
-    --surface-muted: 20 60% 95%;        /* zones secondaires */
+    --popover-foreground: 154 13% 22%;
 
     /* Marque */
-    --coral: 6 85% 70%;                 /* #F47F73 */
-    --coral-dark: 6 48% 55%;            /* #C35F54 */
-    --peach: 15 100% 90%;               /* #FFD9CC */
-    --peach-soft: 18 100% 95%;
-    --sage: 162 38% 75%;                /* #A9D8CA */
-    --sage-soft: 160 40% 92%;
-    --sage-foreground: 165 39% 25%;
-
-    /* Rôles sémantiques (shadcn) */
-    --primary: 6 49% 47%;               /* corail action #B4493E */
-    --primary-hover: 6 49% 41%;
+    --primary: 158 19% 40%;              /* vert sauge profond #52796B */
+    --primary-hover: 157 20% 33%;        /* #426457 */
+    --primary-ink: 157 20% 33%;          /* texte vert sur fonds teintés (AA) */
+    --primary-light: 136 15% 70%;        /* vert sauge pastel #A8BFAE */
+    --primary-subtle: 131 22% 90%;       /* vert brume #E0EBE2 */
     --primary-foreground: 0 0% 100%;
-    /* Boutons pleins : corail pastel #F6BDB6, texte brun corail #632821 (6.9:1, AA) */
-    --button: 6 78% 84%;
-    --button-hover: 6 72% 77%;            /* #EFA39A, texte 5.6:1 */
-    --button-foreground: 6 50% 26%;
-    --button-soft: 6 80% 95%;
-    --button-edge: 7 54% 68%;             /* bord inférieur du relief (#D98B80) */
-    --secondary: 15 100% 94%;           /* pêche claire */
-    --secondary-foreground: 6 45% 32%;
-    --accent: 162 38% 75%;              /* sauge */
-    --accent-foreground: 165 39% 22%;
-    --muted: 20 45% 94%;
-    --muted-foreground: 221 13% 46%;    /* #667085 */
+    --link: 158 19% 40%;
+    --link-hover: 157 20% 33%;
 
-    /* États */
-    --success: 160 45% 30%;
-    --success-soft: 160 40% 92%;
+    /* Rôles shadcn */
+    --secondary: 131 22% 90%;
+    --secondary-foreground: 157 20% 33%;
+    --accent: 110 19% 94%;
+    --accent-foreground: 154 13% 22%;
+    --muted: 94 18% 92%;
+    --muted-foreground: 148 6% 42%;      /* #64716A */
+    --foreground-secondary: 148 7% 40%;  /* #5E6D65 */
+
+    /* États fonctionnels (distincts du thème) */
+    --success: 148 37% 32%;              /* #336E4F */
+    --success-soft: 135 32% 93%;         /* #E6F2E9 */
     --success-foreground: 0 0% 100%;
-    --warning: 25 92% 34%;
-    --warning-soft: 35 100% 93%;
+    --warning: 39 62% 32%;               /* #83601F */
+    --warning-soft: 43 78% 93%;          /* #FBF3DF */
     --warning-foreground: 0 0% 100%;
-    --info: 212 60% 38%;
-    --info-soft: 210 80% 95%;
-    --destructive: 4 76% 40%;           /* #B42318 */
-    --destructive-soft: 4 86% 96%;
+    --info: 207 32% 41%;                 /* #476B89 */
+    --info-soft: 208 39% 94%;            /* #E8EFF5 */
+    --destructive: 0 44% 49%;            /* #B54747 */
+    --destructive-soft: 0 68% 95%;       /* #FBEAEA */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 20 35% 89%;
-    --input: 20 30% 85%;
-    --ring: 6 49% 47%;
+    /* Bordures */
+    --border: 113 15% 88%;               /* #DDE5DC */
+    --border-strong: 125 12% 79%;        /* #C4D1C5 */
+    --input: 125 12% 79%;
+    --ring: 158 19% 40%;
 
-    --radius: 1rem;                      /* cartes 16 px */
+    /* Rayons : cartes 12 px, boutons / champs / menu 8 px */
+    --radius: 0.75rem;
 
-    /* Ombres douces et chaudes */
-    --shadow-xs: 0 1px 2px 0 hsl(15 30% 30% / 0.05);
-    --shadow-sm: 0 2px 6px -1px hsl(15 30% 30% / 0.07);
-    --shadow-md: 0 8px 24px -8px hsl(10 40% 35% / 0.14);
-    --shadow-lg: 0 18px 40px -12px hsl(10 40% 35% / 0.20);
-
-    --gradient-coral: linear-gradient(135deg, hsl(6 85% 70%), hsl(6 48% 55%));
-    --gradient-warm: linear-gradient(135deg, hsl(15 100% 94%) 0%, hsl(23 100% 97%) 55%, hsl(160 40% 94%) 100%);
-
-    /* Rétrocompatibilité avec les anciennes classes utilitaires */
-    --primary-glow: 6 85% 70%;
-    --gradient-primary: linear-gradient(135deg, hsl(6 49% 47%), hsl(6 55% 52%));
-    --gradient-accent: var(--gradient-coral);
-    --gradient-soft: linear-gradient(135deg, hsl(15 100% 94% / 0.7), hsl(160 40% 92% / 0.7));
-    --gradient-hero: var(--gradient-warm);
-    --shadow-glow: var(--shadow-md);
-    --shadow-coral: 0 8px 24px -8px hsl(6 85% 60% / 0.45);
+    /* Ombres très légères */
+    --shadow-xs: 0 1px 2px rgba(48, 62, 56, 0.04);
+    --shadow-sm: 0 2px 6px rgba(48, 62, 56, 0.04);
+    --shadow-md: 0 4px 14px rgba(48, 62, 56, 0.07);
+    --shadow-lg: 0 12px 32px rgba(48, 62, 56, 0.12);
 
     /* Barre latérale */
     --sidebar: 0 0% 100%;
-    --sidebar-foreground: 218 24% 27%;
-    --sidebar-accent: 15 100% 94%;
-    --sidebar-accent-foreground: 6 49% 38%;
-    --sidebar-border: 20 35% 90%;
+    --sidebar-foreground: 148 7% 40%;
+    --sidebar-accent: 131 22% 90%;
+    --sidebar-accent-foreground: 157 20% 33%;
+    --sidebar-border: 113 15% 88%;
+
+    /* Anciens noms (Coral Soft) redirigés vers Sage & Linen, par sécurité */
+    --surface-muted: var(--surface);
+    --coral: var(--primary-light);
+    --coral-dark: var(--primary-hover);
+    --peach: var(--primary-subtle);
+    --peach-soft: var(--hover);
+    --sage: var(--primary-light);
+    --sage-soft: var(--primary-subtle);
+    --sage-foreground: var(--primary-ink);
+    --button: var(--primary);
+    --button-hover: var(--primary-hover);
+    --button-foreground: var(--primary-foreground);
+    --button-soft: var(--primary-subtle);
+    --primary-glow: var(--primary-light);
   }
 
   * {
@@ -187,58 +190,17 @@
 @layer utilities {
   /* Majuscule sur la première lettre seulement (dates en français) */
   .capitalize-first::first-letter { text-transform: uppercase; }
-  .bg-gradient-coral { background-image: var(--gradient-coral); }
-  .bg-gradient-warm { background-image: var(--gradient-warm); }
-  .shadow-soft { box-shadow: var(--shadow-md); }
-  .shadow-elegant { box-shadow: var(--shadow-lg); }
-  .transition-smooth { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+  .transition-smooth { transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1); }
 
-  /* Anciennes classes conservées pour les écrans non encore migrés */
-  .bg-gradient-primary { background-image: var(--gradient-primary); }
-  .bg-gradient-accent { background-image: var(--gradient-accent); }
-  .bg-gradient-soft { background-image: var(--gradient-soft); }
-  .bg-gradient-hero { background-image: var(--gradient-hero); }
-  .shadow-glow { box-shadow: var(--shadow-glow); }
-  .shadow-coral { box-shadow: var(--shadow-coral); }
-  .glass {
-    background: hsl(0 0% 100% / 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid hsl(var(--border));
-  }
-  .glass-strong { background: hsl(0 0% 100% / 0.95); }
+  /* Barres fixes (en-tête, onglets mobiles) : surface blanche, trait fin, pas d'effet verre */
+  .material { background: hsl(var(--card)); }
+  .material-edge-bottom { box-shadow: 0 1px 0 hsl(var(--border)); }
+  .material-edge-top { box-shadow: 0 -1px 0 hsl(var(--border)); }
 
-  /* Boutons « relief doux » : reflet clair en haut, bord plus foncé en bas
-     qui s'enfonce à l'appui, comme une touche */
-  .btn-relief {
-    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.55), inset 0 -2px 0 hsl(var(--button-edge) / 0.6), 0 1px 2px hsl(6 50% 26% / 0.12);
-  }
-  .btn-relief:active:not(:disabled) {
-    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.3);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .btn-relief:active:not(:disabled) { transform: scale(0.97) translateY(1px); }
-  }
-  .btn-relief-soft {
-    box-shadow: inset 0 -1px 0 hsl(var(--input));
-  }
-  .btn-relief-soft:active:not(:disabled) {
-    box-shadow: none;
-  }
-
-  /* Matière translucide pour les barres flottantes : le contenu défile dessous */
-  .material {
-    background: hsl(var(--card) / 0.72);
-    -webkit-backdrop-filter: blur(20px) saturate(170%);
-    backdrop-filter: blur(20px) saturate(170%);
-  }
-  /* Bord de défilement : un trait clair très léger plutôt qu'un séparateur dur */
-  .material-edge-bottom { box-shadow: 0 1px 0 hsl(var(--border) / 0.55), 0 8px 16px -14px hsl(15 30% 30% / 0.25); }
-  .material-edge-top { box-shadow: 0 -1px 0 hsl(var(--border) / 0.55), 0 -8px 16px -14px hsl(15 30% 30% / 0.25); }
-  @media (prefers-reduced-transparency: reduce) {
-    .material { background: hsl(var(--card)); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  }
-  @media (prefers-contrast: more) {
-    .material { background: hsl(var(--card)); backdrop-filter: none; box-shadow: 0 0 0 1px hsl(var(--border)); }
-  }
+  /* Anciennes classes (Coral Soft) neutralisées : aplats sobres, ombres légères */
+  .bg-gradient-coral, .bg-gradient-primary, .bg-gradient-accent { background-color: hsl(var(--primary)); }
+  .bg-gradient-warm, .bg-gradient-hero, .bg-gradient-soft { background-color: hsl(var(--background)); }
+  .shadow-soft, .shadow-glow, .shadow-coral { box-shadow: var(--shadow-sm); }
+  .shadow-elegant { box-shadow: var(--shadow-md); }
+  .glass, .glass-strong { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); }
 }

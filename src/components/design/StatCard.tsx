@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 type Tone = "coral" | "sage" | "peach" | "neutral";
 
 const toneClasses: Record<Tone, string> = {
-  coral: "bg-peach text-primary",
-  sage: "bg-sage-soft text-sage-foreground",
-  peach: "bg-peach-soft text-secondary-foreground",
-  neutral: "bg-muted text-muted-foreground",
+  coral: "bg-primary-subtle text-primary-ink",
+  sage: "bg-primary-subtle text-primary-ink",
+  peach: "bg-surface text-primary-ink",
+  neutral: "bg-surface text-foreground-secondary",
 };
 
 interface StatCardProps {
@@ -29,15 +29,15 @@ export const StatCard = ({ label, value, scope, icon: Icon, tone = "coral", load
   const content = (
     <div>
       <div className="flex items-center gap-3">
-        <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", toneClasses[tone])} aria-hidden="true">
-          <Icon className="h-5 w-5" />
+        <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", toneClasses[tone])} aria-hidden="true">
+          <Icon className="h-4 w-4" strokeWidth={1.75} />
         </span>
-        <p className="text-sm font-semibold text-muted-foreground leading-tight">{label}</p>
+        <p className="text-[13px] font-medium text-foreground-secondary leading-tight">{label}</p>
       </div>
       {loading ? (
-        <Skeleton className="mt-3 h-9 w-20" />
+        <Skeleton className="mt-2 h-7 w-16" />
       ) : (
-        <p className="mt-3 text-3xl font-extrabold tabular-nums text-foreground">
+        <p className="mt-2 text-2xl font-bold tabular-nums text-foreground">
           {error || value === null || value === undefined ? "—" : value}
         </p>
       )}
@@ -45,9 +45,9 @@ export const StatCard = ({ label, value, scope, icon: Icon, tone = "coral", load
     </div>
   );
 
-  const className = "block rounded-xl border border-border/80 bg-card p-4 md:p-5 shadow-sm";
+  const className = "block rounded-xl border border-border bg-card p-4 shadow-sm";
   return href ? (
-    <Link to={href} className={cn(className, "transition-colors hover:border-primary/40 hover:bg-peach-soft/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}>
+    <Link to={href} className={cn(className, "transition-colors hover:border-primary-light hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}>
       {content}
     </Link>
   ) : (

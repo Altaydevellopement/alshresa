@@ -103,9 +103,7 @@ export const TeenClassDateSelector = ({
           return (
             <div
               key={dateStr}
-              className={`flex items-start justify-between gap-3 rounded-xl border border-border/70 px-3 py-3 transition-colors hover:bg-peach-soft/40 ${
-                isWeekendDay ? 'bg-surface-muted' : 'bg-card'
-              }`}
+              className={`${"group/day flex items-start justify-between gap-3 rounded-lg border border-border bg-card px-3 py-2.5 transition-colors hover:bg-hover has-[[data-day-state=selected]]:border-primary has-[[data-day-state=selected]]:bg-selected has-[[data-day-state=full]]:border-destructive/25 has-[[data-day-state=full]]:bg-destructive-soft/60 has-[[data-day-state=reserved]]:bg-surface has-[[data-day-state=closed]]:bg-surface"} ${isWeekendDay ? '!bg-surface' : ''}`}
             >
               <div className="flex-1 flex items-center">
                 <DateItem

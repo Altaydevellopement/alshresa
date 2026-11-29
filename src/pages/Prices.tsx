@@ -5,7 +5,7 @@ const Prices = () => {
   return <div>
       <Navbar />
       <div className="container mx-auto px-4 py-6 md:py-8">
-        <h1 className="text-2xl md:text-3xl font-bold mb-4 md:mb-8 text-center">Simulation des tarifs</h1>
+        <h1 className="text-xl md:text-2xl font-bold mb-4 md:mb-8 text-center">Simulation des tarifs</h1>
         <div className="max-w-4xl mx-auto">
           <div className="mb-6 md:mb-8 text-center">
             <p className="text-base md:text-lg text-muted-foreground">
@@ -96,10 +96,10 @@ const Prices = () => {
               <li><span className="font-bold text-primary">Garderie du matin :</span> 0.15% du QF</li>
               <li><span className="font-bold text-success">Périscolaire du soir :</span> 0.20% du QF</li>
               <li><span className="font-bold text-primary">Accueil de loisirs du mercredi (avec repas) :</span> 0.70% du QF</li>
-              <li><span className="font-bold text-indigo-600">Accueil de loisirs du mercredi (sans repas) :</span> 0.50% du QF</li>
+              <li><span className="font-bold text-info">Accueil de loisirs du mercredi (sans repas) :</span> 0.50% du QF</li>
               <li><span className="font-bold text-warning">Accueil de loisirs vacances (avec repas) :</span> 0.80% du QF</li>
               <li><span className="font-bold text-warning">Accueil de loisirs vacances (sans repas) :</span> 0.50% du QF</li>
-              <li><span className="font-bold text-teal-600">Club Ado journée (sans repas) :</span> 0.50% du QF</li>
+              <li><span className="font-bold text-primary-ink">Club Ado journée (sans repas) :</span> 0.50% du QF</li>
             </ul>
           </div>
         </div>

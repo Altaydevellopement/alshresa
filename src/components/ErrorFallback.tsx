@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 
 export function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
   return (
-    <div className="flex items-center justify-center min-h-dvh bg-surface-muted">
+    <div className="flex items-center justify-center min-h-dvh bg-surface">
       <div className="max-w-md w-full p-6 bg-white rounded-lg shadow-lg">
         <h2 className="text-2xl font-semibold text-destructive mb-4">Une erreur est survenue</h2>
         <div className="mb-4 p-4 bg-destructive-soft rounded border border-destructive/30">

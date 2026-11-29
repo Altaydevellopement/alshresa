@@ -15,10 +15,10 @@ export const WednesdayAvailability = ({
       </span>;
   }
   return <div className="space-y-0.5">
-      <span className="block text-red-400">
+      <span className="block text-foreground-secondary">
         Maternelles : {wednesday.max_participants_kindergarten - wednesday.kindergartenReservations} places restantes
       </span>
-      <span className="block text-orange-400">
+      <span className="block text-foreground-secondary">
         Primaires : {wednesday.max_participants_primary - wednesday.primaryReservations} places restantes
       </span>
     </div>;

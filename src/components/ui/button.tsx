@@ -6,28 +6,33 @@ import { Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[4px] border border-transparent text-sm font-semibold ring-offset-background transition-[color,background-color,border-color,box-shadow,transform] duration-160 ease-soft motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-transparent text-sm font-semibold ring-offset-background transition-[color,background-color,border-color,box-shadow,transform] duration-160 ease-soft motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "btn-relief bg-button text-button-foreground border-button-hover/60 hover:bg-button-hover",
-        destructive: "btn-relief-soft bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "btn-relief-soft border-input bg-card text-foreground hover:bg-secondary hover:text-secondary-foreground hover:border-primary/30",
-        secondary: "btn-relief-soft bg-secondary text-secondary-foreground hover:bg-peach",
-        ghost: "text-foreground hover:bg-secondary hover:text-secondary-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
-        accent: "btn-relief-soft bg-sage text-accent-foreground hover:bg-sage/80",
-        soft: "btn-relief-soft bg-peach-soft text-secondary-foreground hover:bg-secondary",
+        /* Principal : vert sauge profond, texte blanc */
+        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        /* Suppression : rouge fonctionnel, discret mais identifiable */
+        destructive: "border-destructive/35 bg-card text-destructive hover:bg-destructive-soft hover:border-destructive/60",
+        /* Secondaire : fond blanc, bordure lin, texte vert */
+        outline: "border-border-strong bg-card text-primary-ink hover:bg-hover hover:border-primary-light",
+        secondary: "bg-primary-subtle text-primary-ink hover:bg-primary-light/50",
+        /* Tertiaire : transparent, texte vert, vert brume au survol */
+        ghost: "text-primary-ink hover:bg-primary-subtle",
+        link: "h-auto px-0 text-link underline-offset-4 hover:text-link-hover hover:underline",
+        accent: "bg-primary-subtle text-primary-ink hover:bg-primary-light/50",
+        soft: "bg-hover text-primary-ink hover:bg-primary-subtle",
         // Ancienne variante conservée pour compatibilité
-        glass: "border-border bg-card/90 text-foreground hover:bg-secondary",
+        glass: "border-border-strong bg-card text-primary-ink hover:bg-hover",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 px-3",
-        lg: "h-12 px-6 text-base",
-        xl: "h-14 px-8 text-base",
-        icon: "h-10 w-10",
-        pill: "h-10 px-5",
+        /* Ordinateur 32–40 px ; un peu plus haut sur mobile pour le pouce */
+        default: "h-10 px-4 md:h-9 md:px-3.5",
+        sm: "h-9 px-3 text-[13px] md:h-8 md:px-2.5",
+        lg: "h-11 px-5 md:h-10 md:px-4",
+        xl: "h-12 px-6 text-[15px] md:h-11",
+        icon: "h-10 w-10 md:h-9 md:w-9",
+        pill: "h-10 px-4 md:h-9",
       },
     },
     defaultVariants: {
@@ -37,8 +42,8 @@ const buttonVariants = cva(
   }
 )
 
-/** Coins presque droits pour tous les boutons du site (choix de design) */
-const SQUARE = "rounded-[4px]"
+/** Rayon unique des boutons (Sage & Linen : 8 px, jamais de pilule) */
+const SQUARE = "rounded-lg"
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,

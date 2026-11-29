@@ -23,7 +23,7 @@ const AdminRdv = () => {
   if (!isAdmin) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl md:text-3xl font-extrabold">Accès non autorisé</h1>
+        <h1 className="text-xl md:text-2xl font-bold">Accès non autorisé</h1>
         <p>Vous devez être administrateur pour accéder à cette page.</p>
       </div>
     );
@@ -31,7 +31,7 @@ const AdminRdv = () => {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl md:text-3xl font-extrabold">Gestion des rendez-vous</h1>
+      <h1 className="text-xl md:text-2xl font-bold">Gestion des rendez-vous</h1>
 
       <div className="grid grid-cols-1 gap-4">
         {/* Add RDV Form */}

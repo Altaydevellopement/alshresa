@@ -69,7 +69,7 @@ export const DateSelector = ({
   return (
     <div className="space-y-4">
       <Label className="font-medium block">Sélectionner les dates</Label>
-      <div className="border rounded-lg p-4 bg-surface-muted">
+      <div className="border rounded-lg p-4 bg-surface">
         <div className="space-y-3 pl-4">
           {availableWednesdays.map((wednesday) => {
             const date = new Date(wednesday.date);

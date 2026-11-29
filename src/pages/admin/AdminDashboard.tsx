@@ -217,9 +217,9 @@ const AdminDashboard = () => {
                 <li key={to}>
                   <Link
                     to={to}
-                    className="group flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-semibold hover:bg-peach-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="group flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-semibold hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-peach text-primary" aria-hidden="true">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-subtle text-primary" aria-hidden="true">
                       <Icon className="h-4 w-4" />
                     </span>
                     {label}

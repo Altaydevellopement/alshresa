@@ -94,7 +94,7 @@ export const ReservationForm = ({
           const isSelected = !!selectedDate;
 
           return (
-            <div key={date.toISOString()} className="flex items-start space-x-2 p-2 rounded-lg hover:bg-surface-muted">
+            <div key={date.toISOString()} className="flex items-start space-x-2 p-2 rounded-lg hover:bg-surface">
               <div className="flex-1 space-y-2">
                 <div className="flex items-center space-x-2">
                   <Checkbox

@@ -100,7 +100,7 @@ export const HolidayReservationsDisplay = () => {
           </div>
           <div className="space-y-2">
             {reservations.map((reservation) => (
-              <div key={reservation.id} className="bg-surface-muted p-3 rounded-lg">
+              <div key={reservation.id} className="bg-surface p-3 rounded-lg">
                 <div className="flex justify-between items-start">
                   <div>
                     <p className="font-medium">

@@ -153,7 +153,7 @@ export const PeriodSelector = ({
             selected={selectedPeriod === period.id}
             onSelect={() => handlePeriodChange(period.id)}
             icon={
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sage-soft text-sage-foreground" aria-hidden="true">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-subtle text-primary-ink" aria-hidden="true">
                 <Palmtree className="h-5 w-5" />
               </span>
             }

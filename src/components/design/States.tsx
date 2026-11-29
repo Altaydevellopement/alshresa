@@ -16,12 +16,12 @@ interface EmptyStateProps {
 
 /** Écran « aucune donnée » homogène. */
 export const EmptyState = ({ icon: Icon = Inbox, title, description, action, className, compact }: EmptyStateProps) => (
-  <div className={cn("flex flex-col items-center justify-center text-center", compact ? "py-6 px-4" : "py-12 px-6", className)}>
-    <span className={cn("flex items-center justify-center rounded-2xl bg-peach-soft text-primary", compact ? "h-10 w-10 mb-3" : "h-14 w-14 mb-4")} aria-hidden="true">
-      <Icon className={compact ? "h-5 w-5" : "h-7 w-7"} />
+  <div className={cn("flex flex-col items-center justify-center text-center", compact ? "py-5 px-4" : "py-8 px-6", className)}>
+    <span className={cn("flex items-center justify-center rounded-lg bg-primary-subtle text-primary-ink", compact ? "h-9 w-9 mb-2.5" : "h-11 w-11 mb-3")} aria-hidden="true">
+      <Icon className={compact ? "h-4 w-4" : "h-5 w-5"} strokeWidth={1.75} />
     </span>
-    <p className="font-bold text-foreground">{title}</p>
-    {description && <div className="mt-1 max-w-md text-sm text-muted-foreground">{description}</div>}
+    <p className="text-sm font-semibold text-foreground">{title}</p>
+    {description && <div className="mt-1 max-w-md text-[13px] text-muted-foreground">{description}</div>}
     {action && <div className="mt-4">{action}</div>}
   </div>
 );
@@ -42,12 +42,12 @@ export const ErrorState = ({
   retryLabel = "Réessayer",
   className,
 }: ErrorStateProps) => (
-  <div role="alert" className={cn("flex flex-col items-center text-center py-10 px-6", className)}>
-    <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-destructive-soft text-destructive" aria-hidden="true">
-      <AlertTriangle className="h-6 w-6" />
+  <div role="alert" className={cn("flex flex-col items-center text-center py-8 px-6", className)}>
+    <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-destructive-soft text-destructive" aria-hidden="true">
+      <AlertTriangle className="h-5 w-5" strokeWidth={1.75} />
     </span>
-    <p className="font-bold">{title}</p>
-    <div className="mt-1 max-w-md text-sm text-muted-foreground">{description}</div>
+    <p className="text-sm font-semibold">{title}</p>
+    <div className="mt-1 max-w-md text-[13px] text-muted-foreground">{description}</div>
     {onRetry && (
       <Button variant="outline" className="mt-4" onClick={onRetry}>
         {retryLabel}
@@ -61,7 +61,7 @@ export const LoadingState = ({ rows = 3, label = "Chargement…", className }: {
   <div className={cn("space-y-3", className)} aria-busy="true" aria-live="polite">
     <span className="sr-only">{label}</span>
     {Array.from({ length: rows }).map((_, i) => (
-      <Skeleton key={i} className="h-14 w-full rounded-xl" />
+      <Skeleton key={i} className="h-11 w-full rounded-lg" />
     ))}
   </div>
 );
@@ -69,7 +69,7 @@ export const LoadingState = ({ rows = 3, label = "Chargement…", className }: {
 /** Chargement plein écran (vérification de session, droits…). */
 export const FullPageLoader = ({ label = "Chargement…" }: { label?: string }) => (
   <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3 text-muted-foreground" aria-busy="true" aria-live="polite">
-    <span className="h-10 w-10 rounded-full border-4 border-peach border-t-primary animate-spin" aria-hidden="true" />
+    <span className="h-8 w-8 rounded-full border-[3px] border-primary-subtle border-t-primary animate-spin" aria-hidden="true" />
     <p className="text-sm">{label}</p>
   </div>
 );

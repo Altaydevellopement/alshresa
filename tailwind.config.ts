@@ -20,39 +20,35 @@ export default {
     },
     extend: {
       colors: {
-        border: "hsl(var(--border))",
+        border: {
+          DEFAULT: "hsl(var(--border))",
+          strong: "hsl(var(--border-strong))",
+        },
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
+        foreground: {
+          DEFAULT: "hsl(var(--foreground))",
+          secondary: "hsl(var(--foreground-secondary))",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           hover: "hsl(var(--primary-hover))",
+          ink: "hsl(var(--primary-ink))",
+          light: "hsl(var(--primary-light))",
+          subtle: "hsl(var(--primary-subtle))",
           foreground: "hsl(var(--primary-foreground))",
-          glow: "hsl(var(--primary-glow))",
         },
-        button: {
-          DEFAULT: "hsl(var(--button))",
-          hover: "hsl(var(--button-hover))",
-          foreground: "hsl(var(--button-foreground))",
-          soft: "hsl(var(--button-soft))",
-        },
-        coral: {
-          DEFAULT: "hsl(var(--coral))",
-          dark: "hsl(var(--coral-dark))",
-        },
-        peach: {
-          DEFAULT: "hsl(var(--peach))",
-          soft: "hsl(var(--peach-soft))",
-        },
-        sage: {
-          DEFAULT: "hsl(var(--sage))",
-          soft: "hsl(var(--sage-soft))",
-          foreground: "hsl(var(--sage-foreground))",
+        link: {
+          DEFAULT: "hsl(var(--link))",
+          hover: "hsl(var(--link-hover))",
         },
         surface: {
-          muted: "hsl(var(--surface-muted))",
+          DEFAULT: "hsl(var(--surface))",
+          muted: "hsl(var(--surface))",
         },
+        hover: "hsl(var(--hover))",
+        selected: "hsl(var(--selected))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -78,6 +74,11 @@ export default {
           DEFAULT: "hsl(var(--info))",
           soft: "hsl(var(--info-soft))",
         },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          soft: "hsl(var(--success-soft))",
+          foreground: "hsl(var(--success-foreground))",
+        },
         muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
@@ -85,11 +86,6 @@ export default {
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
-        },
-        success: {
-          DEFAULT: "hsl(var(--success))",
-          soft: "hsl(var(--success-soft))",
-          foreground: "hsl(var(--success-foreground))",
         },
         popover: {
           DEFAULT: "hsl(var(--popover))",
@@ -101,11 +97,12 @@ export default {
         },
       },
       borderRadius: {
-        "2xl": "1.25rem",   /* 20 px : grandes cartes */
-        xl: "1rem",         /* 16 px : cartes */
-        lg: "0.875rem",     /* 14 px : boutons, champs */
-        md: "0.625rem",
-        sm: "0.5rem",
+        /* Sage & Linen : moins arrondi */
+        "2xl": "0.75rem",   /* 12 px : cartes */
+        xl: "0.75rem",      /* 12 px : cartes */
+        lg: "0.5rem",       /* 8 px : boutons, champs, menu */
+        md: "0.375rem",     /* 6 px */
+        sm: "0.25rem",      /* 4 px : badges */
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', "system-ui", "-apple-system", "Segoe UI", "sans-serif"],

@@ -30,7 +30,7 @@ const Notifications = () => {
               {notifications.map((n) => (
                 <li
                   key={n.id}
-                  className={cn("rounded-xl border p-4", !n.read_at ? "border-peach bg-peach-soft" : "border-border bg-card")}
+                  className={cn("rounded-xl border p-4", !n.read_at ? "border-primary-subtle bg-hover" : "border-border bg-card")}
                 >
                   <div className="flex items-start gap-3">
                     <span className={cn("mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full", !n.read_at ? "bg-primary" : "bg-border")} aria-hidden="true" />

@@ -17,7 +17,7 @@ const GROUPS = [
   { value: "adolescent", label: "Adolescent" },
 ];
 
-const control = "h-9 rounded-md text-[13px] bg-card";
+const control = "h-9 rounded-lg text-[13px] bg-card";
 const label = "mb-1 block text-xs font-medium text-muted-foreground";
 
 interface CompactFilterBarProps {
@@ -57,7 +57,7 @@ export const CompactFilterBar = ({
     resetPeriod?.();
   };
 
-  const exportBtn = "h-9 rounded-md px-3 text-[13px] font-semibold";
+  const exportBtn = "h-9 px-3 text-[13px] font-semibold";
 
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-border/80 bg-card p-3 shadow-xs xl:flex-row xl:items-end">
@@ -87,7 +87,7 @@ export const CompactFilterBar = ({
         <div>
           <label htmlFor="f-class" className={label}>Classe</label>
           <Select value={selectedClass} onValueChange={setSelectedClass}>
-            <SelectTrigger id="f-class" className={cn(control, "w-[112px] px-3", selectedClass !== "all" && "border-primary/50 bg-peach-soft")}>
+            <SelectTrigger id="f-class" className={cn(control, "w-[112px] px-3", selectedClass !== "all" && "border-primary bg-primary-subtle/50")}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -100,7 +100,7 @@ export const CompactFilterBar = ({
         <div>
           <label htmlFor="f-group" className={label}>Groupe</label>
           <Select value={selectedGroup} onValueChange={setSelectedGroup}>
-            <SelectTrigger id="f-group" className={cn(control, "w-[120px] px-3", selectedGroup !== "all" && "border-primary/50 bg-peach-soft")}>
+            <SelectTrigger id="f-group" className={cn(control, "w-[120px] px-3", selectedGroup !== "all" && "border-primary bg-primary-subtle/50")}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

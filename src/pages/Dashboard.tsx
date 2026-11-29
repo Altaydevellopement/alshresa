@@ -25,26 +25,25 @@ const QuickAction = ({
   <Link
     to={to}
     className={cn(
-      "group flex items-center gap-4 rounded-xl border border-border/80 bg-card p-4 shadow-xs transition-colors",
-      "hover:border-primary/40 hover:bg-peach-soft/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      "group flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-sm transition-colors",
+      "hover:border-primary-light hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
     )}
   >
     <span
       className={cn(
-        "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl",
-        tone === "coral" && "bg-peach text-primary",
-        tone === "sage" && "bg-sage-soft text-sage-foreground",
-        tone === "peach" && "bg-peach-soft text-secondary-foreground",
+        // Petite icône sur vert sauge pastel (même traitement pour les trois accès)
+        "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-subtle text-primary-ink",
+        tone === "peach" && "bg-primary-subtle",
       )}
       aria-hidden="true"
     >
-      <Icon className="h-5 w-5" />
+      <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
     </span>
     <span className="min-w-0 flex-1">
-      <span className="block font-bold">{title}</span>
-      <span className="block text-sm text-muted-foreground">{description}</span>
+      <span className="block text-sm font-semibold text-foreground">{title}</span>
+      <span className="block text-[13px] text-muted-foreground">{description}</span>
     </span>
-    <ChevronRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+    <ChevronRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" />
   </Link>
 );
 
@@ -69,24 +68,18 @@ const Dashboard = () => {
   const bookingNotOpen = profile.data?.is_waiting;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       {/* Bienvenue */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-warm border border-peach p-6 md:p-8">
-        <div className="relative z-10 max-w-2xl">
-          <p className="text-sm font-semibold text-primary">{format(new Date(), "EEEE d MMMM yyyy", { locale: fr })}</p>
-          <h1 className="mt-1 text-2xl md:text-3xl font-extrabold">
+      <section className="rounded-xl border border-border bg-primary-subtle/60 px-5 py-4 md:px-6 md:py-5">
+        <div className="max-w-2xl">
+          <p className="text-[13px] font-semibold text-primary-ink capitalize-first">{format(new Date(), "EEEE d MMMM yyyy", { locale: fr })}</p>
+          <h1 className="mt-0.5 text-xl md:text-2xl font-bold text-foreground">
             {!profile.isLoading && firstName ? `Bonjour ${firstName}` : "Bonjour"}
           </h1>
-          <p className="mt-2 text-muted-foreground">
+          <p className="mt-1 text-sm text-foreground-secondary">
             Retrouvez ici vos enfants, vos inscriptions en liste d'attente et les informations du centre.
           </p>
         </div>
-        <svg className="pointer-events-none absolute -right-10 -bottom-10 h-56 w-56 text-coral/25" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="100" fill="currentColor" />
-        </svg>
-        <svg className="pointer-events-none absolute right-24 -top-12 h-32 w-32 text-sage/50" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="100" fill="currentColor" />
-        </svg>
       </section>
 
       {(bookingClosed || bookingNotOpen) && (
@@ -101,8 +94,8 @@ const Dashboard = () => {
       )}
 
       {/* Accès rapides */}
-      <section aria-labelledby="quick-title" className="space-y-3">
-        <h2 id="quick-title" className="text-lg font-bold">Réserver</h2>
+      <section aria-labelledby="quick-title" className="space-y-2.5">
+        <h2 id="quick-title" className="text-base font-semibold">Réserver</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {canWednesday && (
             <QuickAction to="/wednesday-reservations" icon={Calendar} tone="coral" title="Mercredis" description="Maternelle et primaire" />
@@ -112,12 +105,12 @@ const Dashboard = () => {
         </div>
       </section>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         {/* Enfants */}
         <Card>
           <CardHeader className="flex-row flex-wrap items-center justify-between gap-x-3 gap-y-1 space-y-0">
             <CardTitle className="flex items-center gap-2">
-              <Baby className="h-5 w-5 text-primary" aria-hidden="true" />
+              <Baby className="h-4 w-4 text-primary-ink" strokeWidth={1.75} aria-hidden="true" />
               Mes enfants
             </CardTitle>
             <Button asChild variant="link" size="sm" className="px-0">
@@ -142,13 +135,13 @@ const Dashboard = () => {
                 }
               />
             ) : (
-              <ul className="space-y-3">
+              <ul className="space-y-2">
                 {children.data!.map((c) => (
                   <li key={c.id} className="flex items-center gap-3">
                     <InitialsAvatar name={`${c.first_name} ${c.last_name}`} />
                     <div className="min-w-0">
-                      <p className="font-semibold truncate">{c.first_name} {c.last_name}</p>
-                      <p className="text-sm text-muted-foreground">Classe : {c.school_class}</p>
+                      <p className="text-sm font-semibold truncate">{c.first_name} {c.last_name}</p>
+                      <p className="text-xs text-muted-foreground">Classe : {c.school_class}</p>
                     </div>
                   </li>
                 ))}
@@ -161,7 +154,7 @@ const Dashboard = () => {
         <Card>
           <CardHeader className="flex-row flex-wrap items-center justify-between gap-x-3 gap-y-1 space-y-0">
             <CardTitle className="flex items-center gap-2">
-              <Clock className="h-5 w-5 text-primary" aria-hidden="true" />
+              <Clock className="h-4 w-4 text-primary-ink" strokeWidth={1.75} aria-hidden="true" />
               Liste d'attente
             </CardTitle>
             <Button asChild variant="link" size="sm" className="px-0">
@@ -181,9 +174,9 @@ const Dashboard = () => {
                 description="Si un jour est complet, vous pourrez y inscrire votre enfant au moment de réserver."
               />
             ) : (
-              <ul className="space-y-3">
+              <ul className="space-y-2">
                 {waiting.slice(0, 4).map((w) => (
-                  <li key={w.id} className="flex items-center justify-between gap-2 text-sm">
+                  <li key={w.id} className="flex items-center justify-between gap-2 text-[13px]">
                     <span className="min-w-0">
                       <span className="block font-semibold truncate">{w.child_first_name}</span>
                       <span className="block text-muted-foreground capitalize-first">{fmtDay(w.date)}</span>
@@ -200,9 +193,9 @@ const Dashboard = () => {
         <Card>
           <CardHeader className="flex-row flex-wrap items-center justify-between gap-x-3 gap-y-1 space-y-0">
             <CardTitle className="flex items-center gap-2">
-              <Bell className="h-5 w-5 text-primary" aria-hidden="true" />
+              <Bell className="h-4 w-4 text-primary-ink" strokeWidth={1.75} aria-hidden="true" />
               Notifications
-              {unreadCount > 0 && <span className="rounded-full bg-primary px-2 text-xs text-primary-foreground">{unreadCount}</span>}
+              {unreadCount > 0 && <span className="rounded-md bg-primary px-1.5 text-xs font-semibold leading-5 text-primary-foreground">{unreadCount}</span>}
             </CardTitle>
             <Button asChild variant="link" size="sm" className="px-0">
               <Link to="/notifications">Tout voir</Link>
@@ -214,9 +207,9 @@ const Dashboard = () => {
             ) : notifications.length === 0 ? (
               <EmptyState compact icon={Bell} title="Aucune notification" description="Les messages importants du centre apparaîtront ici." />
             ) : (
-              <ul className="space-y-3">
+              <ul className="space-y-2">
                 {notifications.slice(0, 3).map((n) => (
-                  <li key={n.id} className={cn("rounded-lg p-3 text-sm", !n.read_at ? "bg-peach-soft" : "bg-surface-muted")}>
+                  <li key={n.id} className={cn("rounded-lg border px-3 py-2 text-[13px]", !n.read_at ? "border-primary-light/60 bg-primary-subtle/50" : "border-border bg-surface/60")}>
                     <p className="font-semibold">{n.title}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">
                       {formatDistanceToNow(new Date(n.created_at), { addSuffix: true, locale: fr })}
@@ -232,7 +225,7 @@ const Dashboard = () => {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Palmtree className="h-5 w-5 text-primary" aria-hidden="true" />
+              <Palmtree className="h-4 w-4 text-primary-ink" strokeWidth={1.75} aria-hidden="true" />
               Périodes de réservation
             </CardTitle>
           </CardHeader>
@@ -242,7 +235,7 @@ const Dashboard = () => {
             ) : periods.isError ? (
               <ErrorState onRetry={() => periods.refetch()} />
             ) : (
-              <ul className="space-y-3 text-sm">
+              <ul className="divide-y divide-border text-[13px] [&>li]:py-2 [&>li:first-child]:pt-0 [&>li:last-child]:pb-0">
                 {canWednesday && (
                   <li className="flex items-center justify-between gap-2">
                     <span>

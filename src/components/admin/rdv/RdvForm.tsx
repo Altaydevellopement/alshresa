@@ -220,7 +220,7 @@ const RdvForm: React.FC<RdvFormProps> = ({ onRdvAdded }) => {
                             e.preventDefault();
                             removeDate(date);
                           }}
-                          className="rounded-full hover:bg-gray-200 p-0.5"
+                          className="rounded-full hover:bg-surface p-0.5"
                         >
                           <X className="h-2.5 w-2.5" />
                         </button>

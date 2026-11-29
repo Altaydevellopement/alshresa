@@ -76,9 +76,9 @@ const AdminChildren = () => {
   return (
     <div>
       <div className="space-y-6">
-        <div className="flex justify-between items-center mb-8">
-          <h1 className="text-2xl md:text-3xl font-extrabold">Gestion des enfants</h1>
-          <div className="flex gap-2">
+        <div className="flex flex-wrap justify-between items-center gap-3 mb-5">
+          <h1 className="text-xl md:text-2xl font-bold">Gestion des enfants</h1>
+          <div className="flex flex-wrap gap-2">
             <Button 
               onClick={handleExportPdf}
               variant="outline"

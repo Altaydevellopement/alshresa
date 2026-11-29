@@ -105,7 +105,7 @@ const Index = () => {
         <div className="grid gap-6 md:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, text }) => (
             <article key={title} className="rounded-2xl border border-border/80 bg-card p-6 text-center shadow-sm">
-              <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-peach text-primary" aria-hidden="true">
+              <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-subtle text-primary" aria-hidden="true">
                 <Icon className="h-6 w-6" />
               </span>
               <h3 className="text-lg font-bold">{title}</h3>

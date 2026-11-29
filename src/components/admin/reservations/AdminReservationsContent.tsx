@@ -189,7 +189,7 @@ export const AdminReservationsContent = ({
 
   // Sélecteur d'onglet compact (remplace les onglets en cartes)
   const tabSwitch = (
-    <div role="tablist" aria-label="Type de réservation" className="inline-flex h-9 items-center rounded-[4px] border border-border bg-card p-0.5">
+    <div role="tablist" aria-label="Type de réservation" className="inline-flex h-9 items-center rounded-lg border border-border bg-surface p-0.5">
       {[
         { id: "wednesday", label: "Mercredis", count: wednesdayPagination.totalItems },
         { id: "holiday", label: "Vacances", count: holidayPagination.totalItems },
@@ -201,9 +201,9 @@ export const AdminReservationsContent = ({
           aria-selected={activeTab === tab.id}
           onClick={() => setActiveTab(tab.id)}
           className={cn(
-            "inline-flex h-full items-center gap-1.5 rounded-[3px] px-3 text-[13px] font-semibold transition-colors",
+            "inline-flex h-full items-center gap-1.5 rounded-md px-3 text-[13px] font-semibold transition-colors",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            activeTab === tab.id ? "bg-peach text-secondary-foreground" : "text-muted-foreground hover:text-foreground",
+            activeTab === tab.id ? "bg-card text-primary-ink shadow-xs" : "text-foreground-secondary hover:text-foreground",
           )}
         >
           {tab.label}

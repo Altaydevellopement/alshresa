@@ -33,7 +33,7 @@ export function DeleteChildDialog({
           <AlertDialogAction 
             onClick={onDelete}
             disabled={isDeleting}
-            className="bg-destructive hover:bg-red-700"
+            className="border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
             {isDeleting ? "Suppression..." : "Supprimer"}
           </AlertDialogAction>

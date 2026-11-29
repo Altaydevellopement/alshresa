@@ -51,7 +51,7 @@ export function ChildrenTable({
         </TableRow>
       </TableHeader>
       <TableBody>
-        {children && children.length > 0 ? children.map(child => <TableRow key={child.id} className="hover:bg-surface-muted dark:hover:bg-gray-800/50 transition-colors">
+        {children && children.length > 0 ? children.map(child => <TableRow key={child.id} className="hover:bg-surface dark:hover:bg-gray-800/50 transition-colors">
               <TableCell className="text-left">{child.last_name}</TableCell>
               <TableCell className="text-left">{child.first_name}</TableCell>
               <TableCell className="text-left">{child.school_class}</TableCell>

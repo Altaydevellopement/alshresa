@@ -88,7 +88,7 @@ const AdminHolidays = () => {
     return (
       <div className="space-y-6">
         <div className="p-6 bg-white rounded-lg shadow">
-          <h1 className="text-2xl md:text-3xl font-extrabold text-destructive">Accès refusé</h1>
+          <h1 className="text-xl md:text-2xl font-bold text-destructive">Accès refusé</h1>
           <p className="mt-2">Vous n'avez pas les droits nécessaires pour accéder à cette page.</p>
           <Button asChild className="mt-4">
             <Link to="/">Retour à l'accueil</Link>
@@ -100,14 +100,14 @@ const AdminHolidays = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-2 mb-4">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
         <Button asChild variant="outline" size="sm">
           <Link to="/admin">
             <ArrowLeft className="mr-1 h-4 w-4" />
             Retour à l'administration
           </Link>
         </Button>
-        <h1 className="text-2xl md:text-3xl font-extrabold">Gestion des vacances</h1>
+        <h1 className="text-xl md:text-2xl font-bold">Gestion des vacances</h1>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

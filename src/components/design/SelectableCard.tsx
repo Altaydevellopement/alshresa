@@ -20,17 +20,17 @@ export const SelectableCard = ({ selected, onSelect, title, subtitle, icon, disa
     disabled={disabled}
     onClick={onSelect}
     className={cn(
-      "group relative flex w-full items-center gap-3 rounded-xl border-2 bg-card p-4 text-left transition-[color,background-color,border-color,transform] duration-150 ease-soft motion-safe:active:scale-[0.98]",
+      "group relative flex w-full items-center gap-3 rounded-lg border bg-card px-3.5 py-3 text-left transition-[color,background-color,border-color,transform] duration-150 ease-soft motion-safe:active:scale-[0.98]",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-      selected ? "border-primary bg-peach-soft" : "border-border hover:border-primary/40 hover:bg-peach-soft/50",
+      selected ? "border-primary bg-selected shadow-[inset_0_0_0_1px_hsl(var(--primary))]" : "border-border hover:border-primary-light hover:bg-hover",
       disabled && "cursor-not-allowed opacity-50",
       className,
     )}
   >
     {icon && <span className="shrink-0">{icon}</span>}
     <span className="min-w-0 flex-1">
-      <span className="block font-bold text-foreground truncate">{title}</span>
-      {subtitle && <span className="block text-sm text-muted-foreground">{subtitle}</span>}
+      <span className="block text-sm font-semibold text-foreground truncate">{title}</span>
+      {subtitle && <span className="block text-[13px] text-muted-foreground">{subtitle}</span>}
     </span>
     <CheckCircle2
       className={cn("h-5 w-5 shrink-0 transition-[opacity,transform] duration-180 ease-soft", selected ? "scale-100 text-primary opacity-100" : "scale-[0.85] opacity-0")}
@@ -48,7 +48,7 @@ export const InitialsAvatar = ({ name, className }: { name: string; className?: 
     .map((p) => p[0]?.toUpperCase())
     .join("");
   return (
-    <span className={cn("flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground", className)} aria-hidden="true">
+    <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-xs font-semibold text-primary-ink", className)} aria-hidden="true">
       {initials || "?"}
     </span>
   );

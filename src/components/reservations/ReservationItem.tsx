@@ -28,7 +28,7 @@ export const ReservationItem = ({
   }
 
   return (
-    <div className="flex items-center justify-between p-3 transition-colors hover:bg-surface-muted">
+    <div className="flex items-center justify-between p-3 transition-colors hover:bg-surface">
       <div className="flex flex-col">
         <span className="text-sm font-medium text-foreground">
           {format(new Date(reservation.available_wednesdays.date), "EEEE d MMMM yyyy", { locale: fr })}

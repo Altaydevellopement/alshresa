@@ -32,7 +32,7 @@ if (missing.length > 0) {
   root.render(
     <main className="min-h-dvh flex items-center justify-center p-6">
       <div className="max-w-lg rounded-2xl border border-border bg-card p-8 shadow-md">
-        <h1 className="text-xl font-extrabold">Configuration manquante</h1>
+        <h1 className="text-xl font-bold">Configuration manquante</h1>
         <p className="mt-2 text-muted-foreground">
           Le site n'est pas relié à sa base de données. Variable(s) absente(s) pour ce déploiement :
         </p>

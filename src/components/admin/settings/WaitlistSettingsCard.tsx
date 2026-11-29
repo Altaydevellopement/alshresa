@@ -61,7 +61,7 @@ export const WaitlistSettingsCard = () => {
       </CardHeader>
       <CardContent className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
         <div className="space-y-5">
-          <div className="flex items-start gap-3 rounded-xl bg-surface-muted p-4">
+          <div className="flex items-start gap-3 rounded-xl bg-surface p-4">
             <Switch id="waitlist-enabled" checked={enabled} onCheckedChange={setEnabled} disabled={isLoading} />
             <div>
               <Label htmlFor="waitlist-enabled" className="font-semibold">Réservation automatique</Label>

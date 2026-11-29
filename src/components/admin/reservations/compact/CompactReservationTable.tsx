@@ -57,7 +57,7 @@ const TableCheckbox = ({
     onCheckedChange={(v) => onCheckedChange(v === true)}
     aria-label={label}
     className={cn(
-      "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[4px] border-[1.5px] border-input bg-card transition-colors",
+      "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[4px] border border-border-strong bg-card transition-colors",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
       "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
       "data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
@@ -80,11 +80,11 @@ const RowAction = ({
         onClick={onClick}
         aria-label={label}
         className={cn(
-          "inline-flex h-[30px] w-[30px] items-center justify-center rounded-[4px] border bg-card transition-colors",
+          "inline-flex h-[30px] w-[30px] items-center justify-center rounded-md border bg-card transition-colors",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           tone === "danger"
             ? "border-destructive/40 text-destructive hover:bg-destructive-soft"
-            : "border-border text-foreground hover:border-primary/40 hover:bg-peach-soft",
+            : "border-border text-foreground-secondary hover:border-primary-light hover:bg-hover hover:text-primary-ink",
         )}
       >
         {children}
@@ -97,8 +97,8 @@ const RowAction = ({
 const OptionTag = ({ children, tone }: { children: ReactNode; tone: "coral" | "neutral" }) => (
   <span
     className={cn(
-      "inline-flex h-6 items-center whitespace-nowrap rounded-[5px] px-2 text-xs font-medium",
-      tone === "coral" ? "bg-peach text-secondary-foreground" : "bg-peach-soft text-foreground",
+      "inline-flex h-6 items-center whitespace-nowrap rounded-md px-2 text-xs font-medium",
+      tone === "coral" ? "bg-primary-subtle text-primary-ink" : "bg-surface text-foreground-secondary",
     )}
   >
     {children}
@@ -116,7 +116,7 @@ const SortHeader = ({
   >
     {label}
     {active ? (
-      dir === "asc" ? <ArrowUp className="h-3.5 w-3.5 text-primary" aria-hidden="true" /> : <ArrowDown className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+      dir === "asc" ? <ArrowUp className="h-3.5 w-3.5 text-primary-ink" aria-hidden="true" /> : <ArrowDown className="h-3.5 w-3.5 text-primary-ink" aria-hidden="true" />
     ) : (
       <ArrowUpDown className="h-3.5 w-3.5 opacity-50" aria-hidden="true" />
     )}
@@ -157,14 +157,14 @@ export const CompactReservationTable = <T extends Reservation>({
       {/* Barre : compteur, filtre complémentaire, sélection */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex h-9 items-center rounded-lg bg-peach px-4 text-sm font-bold text-secondary-foreground tabular-nums" aria-live="polite">
+          <span className="inline-flex h-8 items-center rounded-md bg-primary-subtle px-3 text-[13px] font-semibold text-primary-ink tabular-nums" aria-live="polite">
             {total} réservation{total > 1 ? "s" : ""}
             {selectedInFilter > 0 && <span className="ml-1.5 font-semibold">· {selectedInFilter} sélectionnée{selectedInFilter > 1 ? "s" : ""}</span>}
           </span>
           {extraFilter}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" onClick={onSelectAll} disabled={filteredIds.length === 0} className="h-9 rounded-md px-3 text-[13px] font-semibold">
+          <Button variant="outline" onClick={onSelectAll} disabled={filteredIds.length === 0} className="h-8 rounded-md px-3 text-[13px] font-semibold">
             <CheckSquare className="!size-4" aria-hidden="true" />
             {allSelected ? "Tout désélectionner" : "Tout sélectionner"}
           </Button>
@@ -181,7 +181,7 @@ export const CompactReservationTable = <T extends Reservation>({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] border-collapse text-[13px]">
             <thead>
-              <tr className="h-10 border-b border-border/70 bg-peach-soft/60 text-left text-[13px] text-foreground">
+              <tr className="h-9 border-b border-border bg-surface/70 text-left text-xs text-foreground-secondary">
                 <th scope="col" className="w-12 pl-4 pr-1">
                   <TableCheckbox
                     checked={headerState}
@@ -216,7 +216,7 @@ export const CompactReservationTable = <T extends Reservation>({
                       key={r.id}
                       className={cn(
                         "h-[42px] border-b border-border/50 transition-colors last:border-b-0",
-                        selected ? "bg-peach-soft shadow-[inset_3px_0_0_hsl(var(--primary))]" : "hover:bg-surface-muted/40",
+                        selected ? "bg-selected shadow-[inset_3px_0_0_hsl(var(--primary))]" : "hover:bg-hover",
                       )}
                     >
                       <td className="pl-4 pr-1">
@@ -224,7 +224,7 @@ export const CompactReservationTable = <T extends Reservation>({
                       </td>
                       <td className="max-w-[280px] truncate px-3 font-bold text-foreground">{name}</td>
                       <td className="px-3">
-                        <span className="inline-flex h-6 min-w-[36px] items-center justify-center rounded-[5px] bg-peach-soft px-2 text-xs font-bold text-foreground">
+                        <span className="inline-flex h-6 min-w-[36px] items-center justify-center rounded-md bg-surface px-2 text-xs font-semibold text-foreground">
                           {r.children.school_class}
                         </span>
                       </td>
@@ -264,7 +264,7 @@ export const CompactReservationTable = <T extends Reservation>({
               <span aria-hidden="true">·</span>
               <label htmlFor="rows-per-page">Lignes par page</label>
               <Select value={String(pagination.itemsPerPage)} onValueChange={(v) => pagination.setItemsPerPage(Number(v))}>
-                <SelectTrigger id="rows-per-page" className="h-7 w-[70px] rounded-[5px] px-2 text-xs">
+                <SelectTrigger id="rows-per-page" className="h-7 w-[70px] rounded-md px-2 text-xs">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
