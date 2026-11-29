@@ -1,10 +1,14 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
-      "package_name": "fr.e2rives.reservations",
-      "sha256_cert_fingerprints": []
+      "package_name": "app.vercel.alshresa.twa",
+      "sha256_cert_fingerprints": [
+        "3A:5A:81:C9:21:F6:5A:76:F0:07:B5:41:31:9B:1E:46:38:86:8D:EA:25:5F:7E:32:4E:F4:71:51:5D:E5:FE:F6"
+      ]
     }
   }
 ]
