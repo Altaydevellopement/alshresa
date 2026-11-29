@@ -33,7 +33,7 @@ export const SelectableCard = ({ selected, onSelect, title, subtitle, icon, disa
       {subtitle && <span className="block text-sm text-muted-foreground">{subtitle}</span>}
     </span>
     <CheckCircle2
-      className={cn("h-5 w-5 shrink-0 transition-[opacity,transform] duration-[180ms] ease-soft", selected ? "scale-100 text-primary opacity-100" : "scale-[0.85] opacity-0")}
+      className={cn("h-5 w-5 shrink-0 transition-[opacity,transform] duration-180 ease-soft", selected ? "scale-100 text-primary opacity-100" : "scale-[0.85] opacity-0")}
       aria-hidden="true"
     />
   </button>

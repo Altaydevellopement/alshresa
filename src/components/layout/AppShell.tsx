@@ -163,7 +163,7 @@ export const AppShell = (props: AppShellProps) => {
       </aside>
 
       {/* Barre supérieure mobile / tablette */}
-      <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-border bg-card/95 px-4 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-30 flex h-16 items-center gap-2 material material-edge-bottom px-4 lg:hidden">
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" aria-label="Ouvrir le menu">
@@ -182,13 +182,13 @@ export const AppShell = (props: AppShellProps) => {
 
       {/* Barre supérieure desktop (actions) */}
       {topbarExtras && (
-        <div className="sticky top-0 z-30 hidden h-16 items-center justify-end gap-2 border-b border-border/60 bg-background/90 px-8 backdrop-blur lg:ml-72 lg:flex">
+        <div className="sticky top-0 z-30 hidden h-16 items-center justify-end gap-2 material material-edge-bottom px-8 lg:ml-72 lg:flex">
           {topbarExtras}
         </div>
       )}
 
       <main id="contenu" tabIndex={-1} className={cn("lg:ml-72 focus:outline-none", mobileTabs && "pb-24 lg:pb-0")}>
-        <div className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8 md:py-8 animate-fade-in" key={pathname}>
+        <div className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8 md:py-8 animate-page-in" key={pathname}>
           {children}
         </div>
       </main>
@@ -197,7 +197,7 @@ export const AppShell = (props: AppShellProps) => {
       {mobileTabs && (
         <nav
           aria-label="Raccourcis"
-          className="fixed inset-x-0 bottom-0 z-30 grid border-t border-border bg-card/95 backdrop-blur lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 grid material material-edge-top lg:hidden"
           style={{ gridTemplateColumns: `repeat(${mobileTabs.length}, minmax(0, 1fr))`, paddingBottom: "env(safe-area-inset-bottom)" }}
         >
           {mobileTabs.map((tab) => {
@@ -209,12 +209,12 @@ export const AppShell = (props: AppShellProps) => {
                 to={tab.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold",
+                  "relative flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold transition-transform duration-100 ease-soft motion-safe:active:scale-[0.94]",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
                   active ? "text-primary" : "text-muted-foreground",
                 )}
               >
-                <span className={cn("relative flex h-7 w-12 items-center justify-center rounded-full", active && "bg-peach")}>
+                <span className={cn("relative flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-200 ease-soft", active && "bg-peach")}>
                   <tab.icon className="h-5 w-5" aria-hidden="true" />
                   {count ? <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-card" aria-hidden="true" /> : null}
                 </span>

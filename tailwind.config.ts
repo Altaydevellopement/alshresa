@@ -116,9 +116,17 @@ export default {
         md: "var(--shadow-md)",
         lg: "var(--shadow-lg)",
       },
+      transitionDuration: {
+        160: "160ms",
+        180: "180ms",
+        250: "250ms",
+        400: "400ms",
+      },
       transitionTimingFunction: {
         // Démarre vite puis freine doucement : sensation de réactivité
         soft: "cubic-bezier(0.23, 1, 0.32, 1)",
+        // Courbe des tiroirs iOS
+        drawer: "cubic-bezier(0.32, 0.72, 0, 1)",
       },
       keyframes: {
         "accordion-down": {
@@ -133,6 +141,10 @@ export default {
           from: { opacity: "0", transform: "translateY(4px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        "page-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
         shake: {
           "0%, 100%": { transform: "translateX(0)" },
           "10%, 30%, 50%, 70%, 90%": { transform: "translateX(-2px)" },
@@ -145,8 +157,11 @@ export default {
         "shake": "shake 0.5s ease-in-out",
         "fade-in": "fade-in 0.25s cubic-bezier(0.23, 1, 0.32, 1)",
         "fade-in-fast": "fade-in 0.2s cubic-bezier(0.23, 1, 0.32, 1)",
+        "page-in": "page-in 0.16s cubic-bezier(0.23, 1, 0.32, 1)",
       },
     },
   },
   plugins: [require("tailwindcss-animate")],
+  // Survol appliqué seulement sur les appareils qui ont une souris (pas d'état « collé » au doigt)
+  future: { hoverOnlyWhenSupported: true },
 } satisfies Config;
