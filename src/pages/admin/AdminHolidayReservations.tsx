@@ -60,7 +60,7 @@ const AdminHolidayReservations = () => {
             <CalendarPlus className="!size-4" aria-hidden="true" />
             Réserver des vacances
           </Button>
-          <Button onClick={() => navigate('/admin/reservations/new-teen-holiday')} className="h-9 rounded-md bg-button px-3.5 text-[13px] font-semibold text-button-foreground hover:bg-button-hover">
+          <Button onClick={() => navigate('/admin/reservations/new-teen-holiday')} className="btn-relief h-9 rounded-md bg-button px-3.5 text-[13px] font-semibold text-button-foreground hover:bg-button-hover">
             <Users className="!size-4" aria-hidden="true" />
             Réserver Club Ado
           </Button>

@@ -10,14 +10,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-button text-button-foreground border-button-hover/60 hover:bg-button-hover",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border-input bg-card text-foreground hover:bg-secondary hover:text-secondary-foreground hover:border-primary/30",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-peach",
+        default: "btn-relief bg-button text-button-foreground border-button-hover/60 hover:bg-button-hover",
+        destructive: "btn-relief-soft bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        outline: "btn-relief-soft border-input bg-card text-foreground hover:bg-secondary hover:text-secondary-foreground hover:border-primary/30",
+        secondary: "btn-relief-soft bg-secondary text-secondary-foreground hover:bg-peach",
         ghost: "text-foreground hover:bg-secondary hover:text-secondary-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        accent: "bg-sage text-accent-foreground hover:bg-sage/80",
-        soft: "bg-peach-soft text-secondary-foreground hover:bg-secondary",
+        accent: "btn-relief-soft bg-sage text-accent-foreground hover:bg-sage/80",
+        soft: "btn-relief-soft bg-peach-soft text-secondary-foreground hover:bg-secondary",
         // Ancienne variante conservée pour compatibilité
         glass: "border-border bg-card/90 text-foreground hover:bg-secondary",
       },
