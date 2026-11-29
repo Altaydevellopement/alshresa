@@ -56,7 +56,7 @@ const HELP: Record<HelpKind, { title: string; steps: { icon: typeof Share; text:
   samsung: {
     title: "Installer avec Samsung Internet",
     steps: [
-      { icon: EllipsisVertical, text: <>Touchez le <strong>menu</strong> (⋮) en bas à droite de l'écran.</> },
+      { icon: EllipsisVertical, text: <>Touchez le <strong>menu</strong> (⋮) en bas à droite ou en haut à droite de l'écran.</> },
       { icon: SquarePlus, text: <>Choisissez <strong>Ajouter la page à</strong> (ou <strong>Ajouter à</strong>), puis <strong>Écran d'accueil</strong>.</> },
     ],
     note: "Vous pouvez aussi ouvrir le site dans Chrome : l'installation s'y fait en un seul geste.",
@@ -64,7 +64,7 @@ const HELP: Record<HelpKind, { title: string; steps: { icon: typeof Share; text:
   firefox: {
     title: "Installer avec Firefox",
     steps: [
-      { icon: EllipsisVertical, text: <>Touchez le <strong>menu</strong> (⋮) du navigateur.</> },
+      { icon: EllipsisVertical, text: <>Touchez le <strong>menu</strong> (⋮) en haut à droite ou en bas à droite de l'écran.</> },
       { icon: SquarePlus, text: <>Choisissez <strong>Installer</strong> ou <strong>Ajouter à l'écran d'accueil</strong>.</> },
     ],
     note: "L'application s'ouvrira ensuite depuis son icône.",
@@ -72,7 +72,7 @@ const HELP: Record<HelpKind, { title: string; steps: { icon: typeof Share; text:
   android: {
     title: "Installer sur Android",
     steps: [
-      { icon: EllipsisVertical, text: <>Touchez le <strong>menu</strong> (⋮) en haut à droite de Chrome.</> },
+      { icon: EllipsisVertical, text: <>Touchez le <strong>menu</strong> (⋮) en haut à droite ou en bas à droite de l'écran.</> },
       { icon: SquarePlus, text: <>Choisissez <strong>Installer l'application</strong> ou <strong>Ajouter à l'écran d'accueil</strong>.</> },
     ],
     note: "L'application s'ouvrira ensuite en plein écran depuis son icône.",
