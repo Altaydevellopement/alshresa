@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, Users, Trees, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/ui/navbar";
+import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 import { useNavbarData } from "@/components/ui/nav/hooks/useNavbarData";
 
 const FEATURES = [
@@ -90,6 +91,9 @@ const Index = () => {
               </Button>
             </div>
           )}
+          <div className="mt-3 flex justify-center">
+            <InstallAppButton size="sm" className="bg-card/95" />
+          </div>
         </div>
       </section>
 

@@ -16,6 +16,7 @@ import {
   parseDay, useFamilyChildren, useUpcomingPeriods,
 } from "@/hooks/family/useFamilyReservations";
 import { cn } from "@/lib/utils";
+import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 
 const fmtDay = (day: string) => format(parseDay(day), "EEEE d MMMM", { locale: fr });
 
@@ -70,7 +71,7 @@ const Dashboard = () => {
   return (
     <div className="space-y-5">
       {/* Bienvenue */}
-      <section className="rounded-xl border border-border bg-primary-subtle/60 px-5 py-4 md:px-6 md:py-5">
+      <section className="flex flex-col gap-3 rounded-xl border border-border bg-primary-subtle/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6 md:py-5">
         <div className="max-w-2xl">
           <p className="text-[13px] font-semibold text-primary-ink capitalize-first">{format(new Date(), "EEEE d MMMM yyyy", { locale: fr })}</p>
           <h1 className="mt-0.5 text-xl md:text-2xl font-bold text-foreground">
@@ -80,6 +81,7 @@ const Dashboard = () => {
             Retrouvez ici vos enfants, vos inscriptions en liste d'attente et les informations du centre.
           </p>
         </div>
+        <InstallAppButton size="sm" className="self-start sm:self-auto" />
       </section>
 
       {(bookingClosed || bookingNotOpen) && (

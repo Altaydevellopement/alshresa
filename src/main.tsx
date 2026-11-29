@@ -22,6 +22,15 @@ window.addEventListener('vite:preloadError', (event) => {
   window.location.reload()
 })
 
+// Page « Pas de connexion » : enregistrée seulement en production (pas en développement local)
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Sans service worker, le site fonctionne normalement
+    })
+  })
+}
+
 // Sans configuration Supabase, l'application ne peut pas fonctionner :
 // on affiche un message explicite au lieu d'une page blanche.
 const missing = ['VITE_SUPABASE_URL', 'VITE_SUPABASE_PUBLISHABLE_KEY'].filter(
