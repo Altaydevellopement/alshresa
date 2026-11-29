@@ -17,6 +17,12 @@ export const EmailForm = ({ email, isLoading, onEmailChange, onSubmit }: EmailFo
         <Input
           id="email"
           type="email"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="send"
           placeholder="exemple@email.com"
           value={email}
           onChange={(e) => onEmailChange(e.target.value)}

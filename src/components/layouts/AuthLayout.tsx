@@ -17,7 +17,7 @@ const POINTS = [
 
 /** Écrans de connexion / inscription / mot de passe : panneau de marque + formulaire. */
 export const AuthLayout = ({ children, title, description, subDescription }: AuthLayoutProps) => (
-  <div className="min-h-screen bg-background lg:grid lg:grid-cols-[1.05fr_1fr]">
+  <div className="min-h-dvh bg-background lg:grid lg:grid-cols-[1.05fr_1fr]">
     <aside className="relative hidden overflow-hidden bg-gradient-warm lg:flex lg:flex-col lg:justify-between lg:p-12">
       <BrandMark to="/" subtitle="Centre social de Pîtres et du Manoir-sur-Seine" />
       <div className="relative z-10 max-w-md space-y-6">
@@ -40,7 +40,7 @@ export const AuthLayout = ({ children, title, description, subDescription }: Aut
       <span className="pointer-events-none absolute -top-16 right-20 h-40 w-40 rounded-full bg-sage/50" aria-hidden="true" />
     </aside>
 
-    <main className="flex min-h-screen flex-col px-4 py-6 sm:px-8 lg:min-h-0 lg:justify-center lg:py-12">
+    <main className="flex min-h-dvh flex-col px-4 py-6 sm:px-8 lg:min-h-0 lg:justify-center lg:py-12">
       <div className="lg:hidden">
         <BrandMark to="/" />
       </div>

@@ -20,7 +20,7 @@ export const PersonalInfoFields = ({
           <FormItem>
             <FormLabel>Prénom</FormLabel>
             <FormControl>
-              <Input {...field} />
+              <Input autoComplete="given-name" autoCapitalize="words" enterKeyHint="next" {...field} />
             </FormControl>
             <FormMessage className="text-destructive" />
           </FormItem>
@@ -34,7 +34,7 @@ export const PersonalInfoFields = ({
           <FormItem>
             <FormLabel>Nom</FormLabel>
             <FormControl>
-              <Input {...field} />
+              <Input autoComplete="family-name" autoCapitalize="words" enterKeyHint="next" {...field} />
             </FormControl>
             <FormMessage className="text-destructive" />
           </FormItem>
@@ -48,7 +48,7 @@ export const PersonalInfoFields = ({
           <FormItem>
             <FormLabel>Email</FormLabel>
             <FormControl>
-              <Input type="email" {...field} />
+              <Input type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" {...field} />
             </FormControl>
             <FormMessage className="text-destructive" />
           </FormItem>
@@ -62,7 +62,7 @@ export const PersonalInfoFields = ({
           <FormItem>
             <FormLabel>Mot de passe</FormLabel>
             <FormControl>
-              <PasswordInput {...field} />
+              <PasswordInput autoComplete="new-password" {...field} />
             </FormControl>
             <FormMessage className="text-destructive" />
           </FormItem>

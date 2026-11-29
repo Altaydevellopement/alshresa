@@ -185,6 +185,9 @@ export function AddChildForm({
         <Label htmlFor="first_name">Prénom</Label>
         <Input 
           id="first_name" 
+          autoComplete="off"
+          autoCapitalize="words"
+          enterKeyHint="next"
           {...register("first_name", {
             required: "Le prénom est requis",
             validate: value => value.trim() !== "" || "Le prénom ne peut pas être vide"
@@ -197,6 +200,9 @@ export function AddChildForm({
         <Label htmlFor="last_name">Nom</Label>
         <Input 
           id="last_name" 
+          autoComplete="off"
+          autoCapitalize="words"
+          enterKeyHint="next"
           {...register("last_name", {
             required: "Le nom est requis",
             validate: value => value.trim() !== "" || "Le nom ne peut pas être vide"

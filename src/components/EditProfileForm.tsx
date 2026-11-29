@@ -62,7 +62,7 @@ export function EditProfileForm({ initialData, onSuccess }: EditProfileFormProps
               <FormItem>
                 <FormLabel>Prénom</FormLabel>
                 <FormControl>
-                  <Input {...field} />
+                  <Input autoComplete="given-name" autoCapitalize="words" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -75,7 +75,7 @@ export function EditProfileForm({ initialData, onSuccess }: EditProfileFormProps
               <FormItem>
                 <FormLabel>Nom</FormLabel>
                 <FormControl>
-                  <Input {...field} />
+                  <Input autoComplete="family-name" autoCapitalize="words" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -88,7 +88,7 @@ export function EditProfileForm({ initialData, onSuccess }: EditProfileFormProps
               <FormItem>
                 <FormLabel>Email</FormLabel>
                 <FormControl>
-                  <Input type="email" {...field} />
+                  <Input type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

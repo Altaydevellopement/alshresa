@@ -53,6 +53,8 @@ export function QFInput({
           <Input 
             id="qf" 
             type="number" 
+            inputMode="numeric"
+            enterKeyHint="done"
             min={MIN_QF} 
             max={MAX_QF} 
             value={inputValue} 

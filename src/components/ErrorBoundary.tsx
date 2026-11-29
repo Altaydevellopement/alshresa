@@ -29,7 +29,7 @@ class ErrorBoundaryClass extends Component<ErrorBoundaryProps, ErrorBoundaryStat
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-surface-muted">
+        <div className="min-h-dvh flex items-center justify-center bg-surface-muted">
           <div className="text-center p-8 bg-white rounded-lg shadow-lg">
             <h1 className="text-2xl font-bold text-foreground mb-4">Oops!</h1>
             <p className="text-muted-foreground mb-4">

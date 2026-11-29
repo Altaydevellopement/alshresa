@@ -37,7 +37,7 @@ export function ProtectedRoute({ children, requireAdmin = false }: ProtectedRout
     // Pour toutes les autres routes protégées, afficher un message ou un bouton de redirection
     // sans faire de redirection automatique
     return (
-      <div className="min-h-screen bg-gradient-warm flex items-center justify-center p-4">
+      <div className="min-h-dvh bg-gradient-warm flex items-center justify-center p-4">
         <div className="w-full max-w-md rounded-2xl border border-border bg-card shadow-md">
           <EmptyState
             icon={Lock}

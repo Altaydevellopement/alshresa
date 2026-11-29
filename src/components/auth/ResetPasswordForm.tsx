@@ -28,6 +28,8 @@ export const ResetPasswordForm = ({
         <Input
           id="secretAnswer"
           type="text"
+          autoComplete="off"
+          enterKeyHint="go"
           value={secretAnswer}
           onChange={(e) => onSecretAnswerChange(e.target.value)}
           required

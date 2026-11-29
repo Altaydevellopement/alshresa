@@ -17,7 +17,7 @@ export const Layout = () => {
   }, [location]);
   
   return (
-    <div className="min-h-screen bg-background" id="app-layout">
+    <div className="min-h-dvh bg-background" id="app-layout">
       <Outlet />
     </div>
   );

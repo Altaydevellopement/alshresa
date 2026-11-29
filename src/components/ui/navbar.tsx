@@ -46,7 +46,7 @@ const Navbar = () => {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-card/90 backdrop-blur">
+    <header className="sticky top-0 z-40 material material-edge-bottom pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 md:px-8">
         <BrandMark to="/" />
         <nav aria-label="Informations" className="ml-auto hidden items-center gap-1 lg:flex">

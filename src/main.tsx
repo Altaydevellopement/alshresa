@@ -30,7 +30,7 @@ const missing = ['VITE_SUPABASE_URL', 'VITE_SUPABASE_PUBLISHABLE_KEY'].filter(
 
 if (missing.length > 0) {
   root.render(
-    <main className="min-h-screen flex items-center justify-center p-6">
+    <main className="min-h-dvh flex items-center justify-center p-6">
       <div className="max-w-lg rounded-2xl border border-border bg-card p-8 shadow-md">
         <h1 className="text-xl font-extrabold">Configuration manquante</h1>
         <p className="mt-2 text-muted-foreground">

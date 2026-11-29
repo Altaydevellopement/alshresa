@@ -24,7 +24,7 @@ const TermsOfService = () => {
   const showBackButton = location.state?.from === "/register";
   
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-dvh bg-white">
       <Navbar />
       <div className="container mx-auto px-4 py-8 max-w-4xl">
         {showBackButton && (

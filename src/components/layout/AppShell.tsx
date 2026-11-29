@@ -45,7 +45,7 @@ const SideLink = ({ item, onNavigate, badge }: { item: NavLinkItem; onNavigate?:
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors",
+        "flex select-none items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors [-webkit-touch-callout:none]",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         active
           ? "bg-sidebar-accent text-sidebar-accent-foreground"
@@ -149,7 +149,7 @@ export const AppShell = (props: AppShellProps) => {
   const { pathname } = useLocation();
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <a
         href="#contenu"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:shadow-lg"
@@ -163,14 +163,15 @@ export const AppShell = (props: AppShellProps) => {
       </aside>
 
       {/* Barre supérieure mobile / tablette */}
-      <header className="sticky top-0 z-30 flex h-16 items-center gap-2 material material-edge-bottom px-4 lg:hidden">
+      <header className="sticky top-0 z-30 material material-edge-bottom pt-[env(safe-area-inset-top)] lg:hidden">
+        <div className="flex h-16 items-center gap-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" aria-label="Ouvrir le menu">
               <Menu className="h-5 w-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-[85vw] max-w-xs p-0">
+          <SheetContent side="left" className="w-[85vw] max-w-xs overscroll-contain p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
             <SheetTitle className="sr-only">Menu</SheetTitle>
             <SheetDescription className="sr-only">Navigation de l'application</SheetDescription>
             <SidebarContent {...props} onNavigate={() => setMobileOpen(false)} />
@@ -178,6 +179,7 @@ export const AppShell = (props: AppShellProps) => {
         </Sheet>
         <div className="min-w-0 flex-1">{brand}</div>
         {topbarExtras}
+      </div>
       </header>
 
       {/* Barre supérieure desktop (actions) */}
@@ -187,7 +189,7 @@ export const AppShell = (props: AppShellProps) => {
         </div>
       )}
 
-      <main id="contenu" tabIndex={-1} className={cn("lg:ml-72 focus:outline-none", mobileTabs && "pb-24 lg:pb-0")}>
+      <main id="contenu" tabIndex={-1} className={cn("lg:ml-72 focus:outline-none", mobileTabs && "pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0")}>
         <div className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8 md:py-8 animate-page-in" key={pathname}>
           {children}
         </div>
@@ -209,7 +211,7 @@ export const AppShell = (props: AppShellProps) => {
                 to={tab.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold transition-transform duration-100 ease-soft motion-safe:active:scale-[0.94]",
+                  "relative flex select-none flex-col items-center gap-1 py-2.5 text-[11px] font-semibold [-webkit-touch-callout:none] transition-transform duration-100 ease-soft motion-safe:active:scale-[0.94]",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
                   active ? "text-primary" : "text-muted-foreground",
                 )}
