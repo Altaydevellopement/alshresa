@@ -20,7 +20,7 @@ export const SelectableCard = ({ selected, onSelect, title, subtitle, icon, disa
     disabled={disabled}
     onClick={onSelect}
     className={cn(
-      "group relative flex w-full items-center gap-3 rounded-xl border-2 bg-card p-4 text-left transition-colors",
+      "group relative flex w-full items-center gap-3 rounded-xl border-2 bg-card p-4 text-left transition-[color,background-color,border-color,transform] duration-150 ease-soft motion-safe:active:scale-[0.98]",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
       selected ? "border-primary bg-peach-soft" : "border-border hover:border-primary/40 hover:bg-peach-soft/50",
       disabled && "cursor-not-allowed opacity-50",
@@ -33,7 +33,7 @@ export const SelectableCard = ({ selected, onSelect, title, subtitle, icon, disa
       {subtitle && <span className="block text-sm text-muted-foreground">{subtitle}</span>}
     </span>
     <CheckCircle2
-      className={cn("h-5 w-5 shrink-0 transition-opacity", selected ? "text-primary opacity-100" : "opacity-0")}
+      className={cn("h-5 w-5 shrink-0 transition-[opacity,transform] duration-[180ms] ease-soft", selected ? "scale-100 text-primary opacity-100" : "scale-[0.85] opacity-0")}
       aria-hidden="true"
     />
   </button>

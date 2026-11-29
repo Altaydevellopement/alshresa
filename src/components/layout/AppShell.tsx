@@ -90,15 +90,23 @@ const SideGroup = ({ group, onNavigate, badges }: { group: NavGroup; onNavigate?
       >
         {GroupIcon && <GroupIcon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />}
         <span>{group.label}</span>
-        <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", open ? "rotate-0" : "-rotate-90")} aria-hidden="true" />
+        <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform duration-200 ease-soft", open ? "rotate-0" : "-rotate-90")} aria-hidden="true" />
       </button>
-      {open && (
-        <div className="mt-1 ml-[1.15rem] space-y-1 border-l-2 border-sidebar-border pl-3">
-          {group.items.map((item) => (
-            <SideLink key={item.href} item={item} onNavigate={onNavigate} badge={item.badge ? badges?.[item.badge] : undefined} />
-          ))}
+      {/* Dépliage en douceur (grille 0fr → 1fr) ; « invisible » retire les liens du parcours clavier une fois replié */}
+      <div
+        className={cn(
+          "grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-soft",
+          open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="mt-1 ml-[1.15rem] space-y-1 border-l-2 border-sidebar-border pl-3">
+            {group.items.map((item) => (
+              <SideLink key={item.href} item={item} onNavigate={onNavigate} badge={item.badge ? badges?.[item.badge] : undefined} />
+            ))}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 };

@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { WednesdayReservationWithChild, HolidayReservationWithChild } from "@/types/reservations";
 import { cn } from "@/lib/utils";
+import { HoldToDeleteButton } from "./HoldToDeleteButton";
 
 type Reservation = WednesdayReservationWithChild | HolidayReservationWithChild;
 
@@ -167,14 +168,12 @@ export const CompactReservationTable = <T extends Reservation>({
             <CheckSquare className="!size-4" aria-hidden="true" />
             {allSelected ? "Tout désélectionner" : "Tout sélectionner"}
           </Button>
-          <Button
-            onClick={onDeleteSelected}
+          <HoldToDeleteButton
+            onConfirm={onDeleteSelected}
             disabled={selectedInFilter === 0 || isDeletingMultiple}
-            className="h-9 rounded-md bg-button px-3 text-[13px] font-semibold text-button-foreground hover:bg-button-hover disabled:opacity-45"
           >
-            <Trash2 className="!size-4" aria-hidden="true" />
             {isDeletingMultiple ? "Suppression…" : selectedInFilter > 0 ? `Supprimer la sélection (${selectedInFilter})` : "Supprimer la sélection"}
-          </Button>
+          </HoldToDeleteButton>
         </div>
       </div>
 

@@ -176,7 +176,7 @@ export const WednesdayDateSelector = ({
               </div>
             </div>
             {selectedDateOption && !isDisabled && (
-              <div className="mt-2 pl-7">
+              <div className="mt-2 pl-7 animate-fade-in-fast">
                 <WednesdayOptions
                   date={date}
                   withoutMeal={selectedDateOption.withoutMeal}

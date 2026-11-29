@@ -116,6 +116,10 @@ export default {
         md: "var(--shadow-md)",
         lg: "var(--shadow-lg)",
       },
+      transitionTimingFunction: {
+        // Démarre vite puis freine doucement : sensation de réactivité
+        soft: "cubic-bezier(0.23, 1, 0.32, 1)",
+      },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
@@ -139,7 +143,8 @@ export default {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "shake": "shake 0.5s ease-in-out",
-        "fade-in": "fade-in 0.25s ease-out",
+        "fade-in": "fade-in 0.25s cubic-bezier(0.23, 1, 0.32, 1)",
+        "fade-in-fast": "fade-in 0.2s cubic-bezier(0.23, 1, 0.32, 1)",
       },
     },
   },
