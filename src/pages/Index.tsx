@@ -116,13 +116,26 @@ const Index = () => {
       </section>
 
       <footer className="border-t border-border bg-card">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between md:px-8">
-          <p>Espace des 2 Rives — accueil@e2rives.fr · 02 32 68 32 10</p>
-          <nav className="flex gap-4" aria-label="Liens légaux">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-6 text-center text-sm text-muted-foreground md:flex-row md:justify-between md:px-8 md:text-left">
+          <p className="flex flex-col items-center gap-0.5 md:flex-row md:gap-0">
+            <span className="font-medium text-foreground">Espace des 2 Rives</span>
+            <span className="hidden md:inline">&nbsp;—&nbsp;</span>
+            <span>
+              <a href="mailto:accueil@e2rives.fr" className="hover:text-foreground">accueil@e2rives.fr</a>
+              <span aria-hidden="true"> · </span>
+              <a href="tel:+33232683210" className="whitespace-nowrap hover:text-foreground">02 32 68 32 10</a>
+            </span>
+          </p>
+          <nav className="flex gap-5" aria-label="Liens légaux">
             <Link to="/terms-of-operation" className="hover:text-foreground">Règlement</Link>
             <Link to="/terms-of-service" className="hover:text-foreground">CGU</Link>
             <Link to="/prices" className="hover:text-foreground">Tarifs</Link>
           </nav>
+        </div>
+        <div className="border-t border-border">
+          <p className="mx-auto max-w-6xl px-4 py-3 text-center text-xs text-muted-foreground md:px-8">
+            Application développée par Ali Kayrak
+          </p>
         </div>
       </footer>
     </div>
