@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import {
-  Baby, Calendar, CalendarPlus, ClipboardList, Clock, LayoutDashboard, Mail, Palmtree, Settings2, Users, Gauge, ChevronRight,
+  Baby, Calendar, CalendarPlus, ClipboardList, Clock, LayoutDashboard, Mail, Palmtree, Users, Gauge, ChevronRight, Calculator,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -98,8 +98,8 @@ const QUICK = [
   { to: "/admin/wednesdayreservations", icon: Calendar, label: "Réservations mercredis" },
   { to: "/admin/holidayreservations", icon: Palmtree, label: "Réservations vacances" },
   { to: "/admin/reservations/new", icon: CalendarPlus, label: "Nouvelle réservation" },
-  { to: "/admin/children", icon: Baby, label: "Enfants" },
-  { to: "/admin/holidays", icon: Settings2, label: "Périodes et capacités" },
+  { to: "/admin/spots/wednesday", icon: Calculator, label: "Places mercredis" },
+  { to: "/admin/spots/holiday", icon: Calculator, label: "Places vacances" },
   { to: "/admin/authorized-emails", icon: Mail, label: "Emails autorisés" },
 ];
 
