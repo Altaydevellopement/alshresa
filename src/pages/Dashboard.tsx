@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { format, formatDistanceToNow } from "date-fns";
 import { fr } from "date-fns/locale";
 import {
-  Baby, Bell, Calendar, ChevronRight, Clock, Palmtree, Users, Info,
+  Baby, Bell, Calendar, CalendarCheck, ChevronRight, Clock, Palmtree, Users, Info,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,7 +13,7 @@ import { EmptyState, ErrorState, InitialsAvatar, LoadingState, StatusBadge } fro
 import { useFamilyProfile } from "@/components/layout/useFamilyProfile";
 import { useNotifications } from "@/hooks/notifications/useNotifications";
 import {
-  parseDay, useFamilyChildren, useUpcomingPeriods,
+  parseDay, todayKey, useFamilyChildren, useFamilyReservations, type FamilyReservation,
 } from "@/hooks/family/useFamilyReservations";
 import { cn } from "@/lib/utils";
 import { InstallAppButton } from "@/components/pwa/InstallAppButton";
@@ -48,10 +48,60 @@ const QuickAction = ({
   </Link>
 );
 
+const MAX_DAYS = 8;
+
+/** Prochaines journées réservées d'un enfant (ou de toute la famille) */
+const UpcomingCard = ({ title, items, childName }: { title: string; items: FamilyReservation[]; childName?: string }) => (
+  <Card>
+    <CardHeader className="flex-row flex-wrap items-center justify-between gap-x-3 gap-y-1 space-y-0">
+      <CardTitle className="flex min-w-0 items-center gap-2">
+        {childName ? (
+          <InitialsAvatar name={childName} className="h-7 w-7 text-[11px]" />
+        ) : (
+          <CalendarCheck className="h-4 w-4 text-primary-ink" strokeWidth={1.75} aria-hidden="true" />
+        )}
+        <span className="truncate">{title}</span>
+      </CardTitle>
+      <span className="rounded-md bg-primary-subtle px-1.5 text-xs font-semibold leading-5 text-primary-ink">
+        {items.length} journée{items.length > 1 ? "s" : ""}
+      </span>
+    </CardHeader>
+    <CardContent>
+      <ul className="divide-y divide-border text-[13px] [&>li]:py-2 [&>li:first-child]:pt-0 [&>li:last-child]:pb-0">
+        {items.slice(0, MAX_DAYS).map((r) => (
+          <li key={`${r.kind}-${r.id}`} className="flex items-start justify-between gap-3">
+            <span className="min-w-0">
+              <span className="block font-semibold text-foreground capitalize-first">{fmtDay(r.date)}</span>
+              <span className="block text-xs text-muted-foreground">
+                {r.kind === "wednesday" ? "Mercredi" : r.periodName ? `Vacances · ${r.periodName}` : "Vacances"}
+              </span>
+            </span>
+            {(r.earlyDropoff || r.withoutMeal) && (
+              <span className="flex shrink-0 flex-wrap justify-end gap-1">
+                {r.earlyDropoff && (
+                  <span className="rounded-md bg-primary-subtle px-1.5 py-px text-[11px] font-medium text-primary-ink">Avant 8h30</span>
+                )}
+                {r.withoutMeal && (
+                  <span className="rounded-md bg-surface px-1.5 py-px text-[11px] font-medium text-foreground-secondary">Sans repas</span>
+                )}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+      {items.length > MAX_DAYS && (
+        <p className="mt-2 text-xs text-muted-foreground">
+          … et {items.length - MAX_DAYS} autre{items.length - MAX_DAYS > 1 ? "s" : ""} journée{items.length - MAX_DAYS > 1 ? "s" : ""}
+        </p>
+      )}
+    </CardContent>
+  </Card>
+);
+
 const Dashboard = () => {
   const profile = useFamilyProfile();
   const children = useFamilyChildren();
-  const periods = useUpcomingPeriods();
+  const reservations = useFamilyReservations();
   const { notifications, unreadCount, isLoading: notifLoading } = useNotifications(true);
   const waitlist = useQuery({
     queryKey: ["waitlist", "mine"],
@@ -63,6 +113,17 @@ const Dashboard = () => {
   });
 
   const waiting = (waitlist.data ?? []).filter((w) => w.status === "waiting");
+
+  // Journées à venir (hors annulées), regroupées par enfant
+  const today = todayKey();
+  const upcoming = (reservations.data ?? []).filter((r) => r.date >= today && r.status !== "cancelled");
+  const byChild = new Map<string, { id: string; name: string; items: FamilyReservation[] }>();
+  for (const r of upcoming) {
+    const g = byChild.get(r.childId) ?? { id: r.childId, name: r.childName, items: [] };
+    g.items.push(r);
+    byChild.set(r.childId, g);
+  }
+  const groups = [...byChild.values()];
   const firstName = profile.data?.first_name;
   const canWednesday = !profile.data?.hide_wednesday_access;
   const bookingClosed = profile.data?.is_closed;
@@ -107,7 +168,34 @@ const Dashboard = () => {
         </div>
       </section>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      {/* Prochaines réservations : un panneau par enfant s'il y en a plusieurs */}
+      <section aria-labelledby="upcoming-title" className="space-y-2.5">
+        <h2 id="upcoming-title" className="text-base font-semibold">Prochaines réservations</h2>
+        {reservations.isLoading ? (
+          <LoadingState rows={2} />
+        ) : reservations.isError ? (
+          <Card><ErrorState onRetry={() => reservations.refetch()} /></Card>
+        ) : groups.length === 0 ? (
+          <Card>
+            <EmptyState
+              compact
+              icon={CalendarCheck}
+              title="Aucune journée réservée à venir"
+              description="Vos prochaines journées réservées apparaîtront ici."
+            />
+          </Card>
+        ) : groups.length === 1 ? (
+          <UpcomingCard title={groups[0].name} childName={groups[0].name} items={groups[0].items} />
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2">
+            {groups.map((g) => (
+              <UpcomingCard key={g.id} title={g.name} childName={g.name} items={g.items} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <div className={cn("grid gap-4 md:grid-cols-2", waiting.length > 0 && "xl:grid-cols-3")}>
         {/* Enfants */}
         <Card>
           <CardHeader className="flex-row flex-wrap items-center justify-between gap-x-3 gap-y-1 space-y-0">
@@ -152,30 +240,19 @@ const Dashboard = () => {
           </CardContent>
         </Card>
 
-        {/* Liste d'attente */}
-        <Card>
-          <CardHeader className="flex-row flex-wrap items-center justify-between gap-x-3 gap-y-1 space-y-0">
-            <CardTitle className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-primary-ink" strokeWidth={1.75} aria-hidden="true" />
-              Liste d'attente
-            </CardTitle>
-            <Button asChild variant="link" size="sm" className="px-0">
-              <Link to="/waitlist">Voir</Link>
-            </Button>
-          </CardHeader>
-          <CardContent>
-            {waitlist.isLoading ? (
-              <LoadingState rows={2} />
-            ) : waitlist.isError ? (
-              <ErrorState onRetry={() => waitlist.refetch()} />
-            ) : waiting.length === 0 ? (
-              <EmptyState
-                compact
-                icon={Clock}
-                title="Aucune inscription en attente"
-                description="Si un jour est complet, vous pourrez y inscrire votre enfant au moment de réserver."
-              />
-            ) : (
+        {/* Liste d'attente : affichée seulement si un enfant y est inscrit */}
+        {waiting.length > 0 && (
+          <Card>
+            <CardHeader className="flex-row flex-wrap items-center justify-between gap-x-3 gap-y-1 space-y-0">
+              <CardTitle className="flex items-center gap-2">
+                <Clock className="h-4 w-4 text-primary-ink" strokeWidth={1.75} aria-hidden="true" />
+                Liste d'attente
+              </CardTitle>
+              <Button asChild variant="link" size="sm" className="px-0">
+                <Link to="/waitlist">Voir</Link>
+              </Button>
+            </CardHeader>
+            <CardContent>
               <ul className="space-y-2">
                 {waiting.slice(0, 4).map((w) => (
                   <li key={w.id} className="flex items-center justify-between gap-2 text-[13px]">
@@ -187,9 +264,9 @@ const Dashboard = () => {
                   </li>
                 ))}
               </ul>
-            )}
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Notifications */}
         <Card>
@@ -223,60 +300,6 @@ const Dashboard = () => {
           </CardContent>
         </Card>
 
-        {/* Périodes */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Palmtree className="h-4 w-4 text-primary-ink" strokeWidth={1.75} aria-hidden="true" />
-              Périodes de réservation
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {periods.isLoading ? (
-              <LoadingState rows={2} />
-            ) : periods.isError ? (
-              <ErrorState onRetry={() => periods.refetch()} />
-            ) : (
-              <ul className="divide-y divide-border text-[13px] [&>li]:py-2 [&>li:first-child]:pt-0 [&>li:last-child]:pb-0">
-                {canWednesday && (
-                  <li className="flex items-center justify-between gap-2">
-                    <span>
-                      <span className="block font-semibold">Mercredis</span>
-                      <span className="block text-muted-foreground">
-                        {periods.data!.wednesdayCount > 0
-                          ? `Prochain : ${fmtDay(periods.data!.nextWednesday!)}`
-                          : "Aucun mercredi programmé"}
-                      </span>
-                    </span>
-                    <StatusBadge
-                      status={periods.data!.wednesdayCount > 0 ? "confirmed" : "closed"}
-                      label={periods.data!.wednesdayCount > 0 ? `${periods.data!.wednesdayCount} ouverts` : "Aucun"}
-                    />
-                  </li>
-                )}
-                {periods.data!.periods.length === 0 ? (
-                  <li className="text-muted-foreground">Aucune période de vacances programmée.</li>
-                ) : (
-                  periods.data!.periods.map((p) => (
-                    <li key={p.id} className="flex items-center justify-between gap-2">
-                      <span className="min-w-0">
-                        <span className="block font-semibold truncate">{p.name}</span>
-                        <span className="block text-muted-foreground">
-                          du {format(parseDay(p.start_date), "d MMM", { locale: fr })} au {format(parseDay(p.end_date), "d MMM yyyy", { locale: fr })}
-                        </span>
-                      </span>
-                      {bookingClosed || bookingNotOpen ? (
-                        <StatusBadge status="closed" label={bookingNotOpen ? "Bientôt" : "Clôturé"} />
-                      ) : (
-                        <StatusBadge status="confirmed" label="Ouvert" />
-                      )}
-                    </li>
-                  ))
-                )}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
       </div>
     </div>
   );
