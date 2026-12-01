@@ -348,6 +348,9 @@ export type Database = {
           email_error: string | null
           email_sent_at: string | null
           email_status: string
+          push_claimed_at: string | null
+          push_sent_at: string | null
+          push_status: string
           id: string
           link: string | null
           read_at: string | null
@@ -363,6 +366,9 @@ export type Database = {
           email_error?: string | null
           email_sent_at?: string | null
           email_status?: string
+          push_claimed_at?: string | null
+          push_sent_at?: string | null
+          push_status?: string
           id?: string
           link?: string | null
           read_at?: string | null
@@ -378,6 +384,9 @@ export type Database = {
           email_error?: string | null
           email_sent_at?: string | null
           email_status?: string
+          push_claimed_at?: string | null
+          push_sent_at?: string | null
+          push_status?: string
           id?: string
           link?: string | null
           read_at?: string | null
@@ -952,6 +961,11 @@ export type Database = {
         }[]
       }
       admin_delete_announcement: { Args: { p_announcement_id: string }; Returns: number }
+      register_push_subscription: {
+        Args: { p_endpoint: string; p_p256dh: string; p_auth: string; p_user_agent?: string | null }
+        Returns: undefined
+      }
+      unregister_push_subscription: { Args: { p_endpoint: string }; Returns: undefined }
     }
     Enums: {
       school_class_group: "kindergarten" | "primary" | "teen"

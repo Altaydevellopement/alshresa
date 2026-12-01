@@ -17,6 +17,7 @@ import {
 } from "@/hooks/family/useFamilyReservations";
 import { cn } from "@/lib/utils";
 import { InstallAppButton } from "@/components/pwa/InstallAppButton";
+import { PushToggle } from "@/components/pwa/PushToggle";
 
 const fmtDay = (day: string) => format(parseDay(day), "EEEE d MMMM", { locale: fr });
 
@@ -144,6 +145,8 @@ const Dashboard = () => {
         </div>
         <InstallAppButton size="sm" className="self-start sm:self-auto" />
       </section>
+
+      <PushToggle variant="banner" />
 
       {(bookingClosed || bookingNotOpen) && (
         <Alert variant="info">

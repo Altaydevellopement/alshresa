@@ -94,6 +94,21 @@ Cette tâche prévient l'accueil par email quand une place est attribuée depuis
 d'attente (aucun email n'est envoyé aux familles) et clôture les listes d'attente
 des jours passés.
 
+### 3 bis. Notifications sur les téléphones (push)
+
+1. SQL Editor : exécuter `supabase/migrations/20261201000000_notifications_push.sql`.
+2. *Edge Functions → Deploy a new function → Via Editor* : nom `send-push`, coller
+   `supabase/editeur-dashboard/send-push.ts`, **Verify JWT désactivé**.
+3. *Edge Functions → Secrets* : `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`,
+   `VAPID_SUBJECT=mailto:accueil@e2rives.fr`. La clé publique est aussi dans
+   `src/lib/push.ts` ; la clé privée ne doit jamais être dans le code.
+4. *Integrations → Cron → Create job* : nom `send-push`, `* * * * *`, type
+   **Supabase Edge Function**, fonction `send-push`, méthode POST.
+
+Les annonces publiées depuis *Administration › Notifications* et les « Place obtenue »
+de la liste d'attente partent sur les téléphones des familles qui ont activé les
+notifications (bouton sur le tableau de bord, la page Notifications et Mon compte).
+
 ### 4. Vercel
 
 1. *Add New → Project* → importer ce dépôt GitHub (framework **Vite** détecté).

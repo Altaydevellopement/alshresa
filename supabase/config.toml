@@ -23,3 +23,8 @@ verify_jwt = true
 # des emails en attente, sans paramètre ni donnée renvoyée sensible.
 [functions.send-notifications]
 verify_jwt = false
+
+# Notifications sur les téléphones : traite la file (Cron + page Notifications admin),
+# sans paramètre ni donnée sensible renvoyée.
+[functions.send-push]
+verify_jwt = false

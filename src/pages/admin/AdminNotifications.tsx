@@ -5,6 +5,7 @@ import { fr } from "date-fns/locale";
 import { toast } from "sonner";
 import { Bell, ChevronRight, Megaphone, Send, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { flushPushQueue } from "@/lib/push";
 import { EmptyState, ErrorState, LoadingState, PageHeader } from "@/components/design";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -82,6 +83,8 @@ const AdminNotifications = () => {
       setLink("none");
       setAudience("all");
       qc.invalidateQueries({ queryKey: ["admin-announcements"] });
+      // Envoi immédiat sur les téléphones (la tâche planifiée prend le relais sinon)
+      void flushPushQueue();
       if (count === 0) toast.info("Annonce publiée, mais aucune famille ne correspond à ce public.");
       else toast.success(`Annonce publiée pour ${count} famille${count > 1 ? "s" : ""}.`);
     },
@@ -117,7 +120,7 @@ const AdminNotifications = () => {
       <PageHeader
         icon={Megaphone}
         title="Notifications aux familles"
-        description="Rédigez un message et publiez-le : il apparaît dans l'onglet Notifications et sur la cloche de l'espace familles. Aucun email n'est envoyé."
+        description="Rédigez un message et publiez-le : il apparaît dans l'onglet Notifications de l'espace familles et sur les téléphones des familles qui ont activé les notifications. Aucun email n'est envoyé."
       />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">

@@ -5,6 +5,7 @@ import { fr } from "date-fns/locale";
 import { Bell, ChevronRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState, LoadingState, PageHeader } from "@/components/design";
+import { PushToggle } from "@/components/pwa/PushToggle";
 import { useNotifications } from "@/hooks/notifications/useNotifications";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,7 @@ const Notifications = () => {
   return (
     <div className="space-y-6">
       <PageHeader icon={Bell} title="Notifications" description="Les messages du centre : places obtenues en liste d'attente, informations importantes." />
+      <PushToggle />
       <Card>
         <CardContent className="pt-5 md:pt-6">
           {isLoading ? (

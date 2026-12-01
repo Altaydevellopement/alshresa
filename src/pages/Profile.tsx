@@ -9,6 +9,7 @@ import { ProfileData, Child } from "@/types/profile";
 import { Card } from "@/components/ui/card";
 import { UserCircle } from "lucide-react";
 import { EmptyState, ErrorState, LoadingState, PageHeader } from "@/components/design";
+import { PushToggle } from "@/components/pwa/PushToggle";
 
 const Profile = () => {
   // Pas de redirection automatique ici
@@ -109,6 +110,7 @@ const Profile = () => {
     <div className="space-y-8">
       {header}
       <ProfileSection profile={profile} />
+      <PushToggle />
       <ChildrenList children={children} />
     </div>
   );
