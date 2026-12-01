@@ -934,6 +934,24 @@ export type Database = {
       mark_notifications_read: { Args: { p_ids?: string[] }; Returns: number }
       is_email_authorized: { Args: { p_email: string }; Returns: boolean }
       waitlist_is_open: { Args: { p_date: string }; Returns: boolean }
+      admin_publish_notification: {
+        Args: { p_title: string; p_body: string; p_link?: string | null; p_audience?: string }
+        Returns: { announcement_id: string; recipients: number }[]
+      }
+      admin_list_announcements: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          announcement_id: string
+          title: string
+          body: string
+          link: string | null
+          audience: string
+          created_at: string
+          recipients: number
+          read_count: number
+        }[]
+      }
+      admin_delete_announcement: { Args: { p_announcement_id: string }; Returns: number }
     }
     Enums: {
       school_class_group: "kindergarten" | "primary" | "teen"

@@ -52,6 +52,7 @@ const AdminLoginPage = lazy(() => import("./pages/admin/AdminLoginPage"));
 const AdminWednesdayReservations = lazy(() => import("./pages/admin/AdminWednesdayReservations"));
 const AdminHolidayReservations = lazy(() => import("./pages/admin/AdminHolidayReservations"));
 const AdminWaitlist = lazy(() => import("./pages/admin/AdminWaitlist"));
+const AdminNotifications = lazy(() => import("./pages/admin/AdminNotifications"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -133,6 +134,7 @@ const App = () => (
               <Route path="spots/wednesday" element={<AdminWednesdaySpots />} />
               <Route path="spots/holiday" element={<AdminHolidaySpots />} />
               <Route path="listeattente" element={<AdminWaitlist />} />
+              <Route path="notifications" element={<AdminNotifications />} />
               <Route path="settings" element={<AdminSettings />} />
             </Route>
           </Routes>

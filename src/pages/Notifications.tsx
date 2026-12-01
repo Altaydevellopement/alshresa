@@ -39,7 +39,7 @@ const Notifications = () => {
                         {!n.read_at && <span className="sr-only">Non lue : </span>}
                         {n.title}
                       </p>
-                      <p className="mt-1 text-sm text-muted-foreground">{n.body}</p>
+                      <p className="mt-1 whitespace-pre-line break-words text-sm text-muted-foreground">{n.body}</p>
                       <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
                         <span>{format(new Date(n.created_at), "d MMMM yyyy 'à' HH:mm", { locale: fr })}</span>
                         {n.link && (
