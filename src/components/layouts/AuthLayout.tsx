@@ -1,3 +1,4 @@
+import { DevCredit } from "@/components/layout/DevCredit";
 import { ReactNode } from "react";
 import { CalendarCheck, Clock, ShieldCheck } from "lucide-react";
 import { BrandMark } from "@/components/layout/BrandMark";
@@ -52,6 +53,7 @@ export const AuthLayout = ({ children, title, description, subDescription }: Aut
           {children}
         </div>
       </div>
+      <DevCredit className="px-0" />
     </main>
   </div>
 );

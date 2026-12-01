@@ -1,4 +1,5 @@
 
+import { DevCredit } from "@/components/layout/DevCredit";
 import { Navbar } from "@/components/ui/navbar";
 import { PriceSimulator } from "@/components/prices/PriceSimulator";
 const Prices = () => {
@@ -104,6 +105,7 @@ const Prices = () => {
           </div>
         </div>
       </div>
+      <DevCredit />
     </div>;
 };
 export default Prices;

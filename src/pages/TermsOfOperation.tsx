@@ -1,3 +1,4 @@
+import { DevCredit } from "@/components/layout/DevCredit";
 import { Navbar } from "@/components/ui/navbar";
 import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -40,6 +41,7 @@ const TermsOfOperation = () => {
           Validé Bureau 17-09-2026
         </p>
       </div>
+      <DevCredit />
     </div>
   );
 };

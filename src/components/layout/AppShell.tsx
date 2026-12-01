@@ -1,3 +1,4 @@
+import { DevCredit } from "./DevCredit";
 import { useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ChevronDown, LogOut, Menu } from "lucide-react";
@@ -196,6 +197,7 @@ export const AppShell = (props: AppShellProps) => {
         <div className="mx-auto w-full max-w-[1320px] px-4 py-5 md:px-6 md:py-6 xl:px-8 animate-page-in" key={pathname}>
           {children}
         </div>
+        <DevCredit className="pb-5" />
       </main>
 
       {/* Onglets mobiles */}
