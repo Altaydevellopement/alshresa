@@ -135,7 +135,8 @@ export const ChildSelector = ({
 
   // Si l'enfant sélectionné n'est plus dans la liste filtrée, le désélectionner
   useEffect(() => {
-    if (selectedChild && sortedChildren) {
+    // Liste vide = encore en chargement (ou en erreur) : on garde la sélection
+    if (selectedChild && sortedChildren && sortedChildren.length > 0) {
       const isChildInFilteredList = sortedChildren.some(child => child.id === selectedChild);
       if (!isChildInFilteredList) {
         setSelectedChild("");

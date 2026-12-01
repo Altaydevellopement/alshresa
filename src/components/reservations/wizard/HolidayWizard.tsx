@@ -48,7 +48,8 @@ export const HolidayWizard = ({
   activityLabel, periodSelector, childSelector, dateSelector, selectedPeriod, selectedChild, selectedDates,
   period, childLabel, showOptions = true, validateDates, onConfirm, isSubmitting, succeeded, datesHint,
 }: HolidayWizardProps) => {
-  const [step, setStep] = useState(0);
+  // Période et enfant déjà connus (lien ou rechargement) : reprise directement au choix des dates
+  const [step, setStep] = useState(() => (selectedPeriod && selectedChild ? 2 : selectedPeriod ? 1 : 0));
   const count = selectedDates.filter((d) => d.date instanceof Date && !isNaN(d.date.getTime())).length;
 
   // Cohérence : on ne peut pas rester sur une étape dont le prérequis a disparu

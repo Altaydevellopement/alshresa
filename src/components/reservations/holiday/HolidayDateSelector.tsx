@@ -8,6 +8,7 @@ import { TeenClassDateSelector } from "./TeenClassDateSelector";
 import { WorkdayDateSelector } from "./WorkdayDateSelector";
 import { EmptyHolidayState } from "./EmptyHolidayState";
 import { useSchoolClassUtils } from "@/hooks/useSchoolClassUtils";
+import { ErrorState, LoadingState } from "@/components/design";
 
 interface DateOption {
   date: Date;
@@ -39,7 +40,12 @@ export const HolidayDateSelector = ({
 }: HolidayDateSelectorProps) => {
   const [isCM2SummerPeriod, setIsCM2SummerPeriod] = useState(false);
   
-  const { data: holidayPeriod } = useQuery({
+  const {
+    data: holidayPeriod,
+    isLoading: isPeriodLoading,
+    isError: isPeriodError,
+    refetch: refetchPeriod,
+  } = useQuery({
     queryKey: ["holiday_period", periodId],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -55,7 +61,13 @@ export const HolidayDateSelector = ({
   });
 
   // Récupérer les informations de l'enfant, y compris la classe
-  const { data: childInfo, isError: isChildInfoError } = useQuery({
+  const {
+    data: childInfo,
+    isLoading: isChildInfoLoading,
+    isError: isChildInfoError,
+    error: childInfoError,
+    refetch: refetchChildInfo,
+  } = useQuery({
     queryKey: ["child", selectedChild],
     queryFn: async () => {
       if (!selectedChild) return null;
@@ -133,11 +145,39 @@ export const HolidayDateSelector = ({
     setSelectedDates([]);
   }, [selectedChild, periodId, setSelectedDates]);
 
-  if (!holidayPeriod || !selectedChild) {
+  if (!periodId || !selectedChild) {
     return (
       <EmptyHolidayState 
         message="Sélection requise"
         subtitle="Veuillez sélectionner une période et un enfant."
+      />
+    );
+  }
+
+  // Erreur réseau ou de session : message explicite, la sélection est conservée
+  const missingClass = (childInfoError as Error | null)?.message === "La classe scolaire est manquante";
+  if (isPeriodError || (isChildInfoError && !missingClass)) {
+    return (
+      <ErrorState
+        title="Impossible de charger les journées"
+        description="La connexion au serveur a échoué. Votre période et votre enfant restent sélectionnés : réessayez dans un instant."
+        onRetry={() => {
+          if (isPeriodError) refetchPeriod();
+          if (isChildInfoError) refetchChildInfo();
+        }}
+      />
+    );
+  }
+
+  if (isPeriodLoading || isChildInfoLoading) {
+    return <LoadingState rows={4} label="Chargement des journées…" />;
+  }
+
+  if (!holidayPeriod) {
+    return (
+      <EmptyHolidayState 
+        message="Période indisponible"
+        subtitle="Cette période n'est plus ouverte à la réservation. Choisissez-en une autre."
       />
     );
   }
