@@ -138,7 +138,10 @@ const Index = () => {
         </div>
         <div className="border-t border-border">
           <p className="mx-auto max-w-6xl px-4 py-3 text-center text-xs text-muted-foreground md:px-8">
-            Application développée par Ali Kayrak
+            Application développée par Ali Kayrak ·{" "}
+            <a href="mailto:altaydeveloppement@gmail.com" className="break-all underline-offset-2 hover:text-foreground hover:underline">
+              altaydeveloppement@gmail.com
+            </a>
           </p>
         </div>
       </footer>
