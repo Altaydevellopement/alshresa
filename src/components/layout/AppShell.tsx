@@ -16,6 +16,8 @@ interface AppShellProps {
   userLabel: string;
   userSubLabel?: string;
   onLogout: () => void;
+  /** Actions affichées au-dessus de « Se déconnecter » (ex. activer les notifications) */
+  footerActions?: ReactNode;
   /** Éléments affichés à droite de la barre supérieure (ex. cloche) */
   topbarExtras?: ReactNode;
   /** Onglets de la barre inférieure mobile (familles) */
@@ -112,7 +114,7 @@ const SideGroup = ({ group, onNavigate, badges }: { group: NavGroup; onNavigate?
 };
 
 const SidebarContent = ({
-  brand, groups, secondaryLinks, secondaryTitle, userLabel, userSubLabel, onLogout, onNavigate, badges,
+  brand, groups, secondaryLinks, secondaryTitle, userLabel, userSubLabel, onLogout, footerActions, onNavigate, badges,
 }: Omit<AppShellProps, "children" | "topbarExtras" | "mobileTabs"> & { onNavigate?: () => void }) => (
   <div className="flex h-full flex-col">
     <div className="border-b border-sidebar-border px-4 py-3.5">{brand}</div>
@@ -134,6 +136,7 @@ const SidebarContent = ({
         <p className="truncate text-[13px] font-semibold text-foreground">{userLabel}</p>
         {userSubLabel && <p className="truncate text-xs text-muted-foreground">{userSubLabel}</p>}
       </div>
+      {footerActions}
       <Button variant="outline" size="sm" className="w-full justify-start" onClick={onLogout}>
         <LogOut aria-hidden="true" />
         Se déconnecter
