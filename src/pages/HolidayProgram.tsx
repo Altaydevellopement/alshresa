@@ -1,3 +1,4 @@
+import { DevCredit } from "@/components/layout/DevCredit";
 import { Facebook, Info } from "lucide-react";
 import { Navbar } from "@/components/ui/navbar";
 import { Card, CardContent } from "@/components/ui/card";
@@ -40,6 +41,7 @@ const HolidayProgram = () => {
           </CardContent>
         </Card>
       </div>
+      <DevCredit />
     </>
   );
 };

@@ -7,6 +7,7 @@ import { useFamilyProfile } from "./useFamilyProfile";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { useNotifications } from "@/hooks/notifications/useNotifications";
 import { useAuth } from "@/hooks/useAuth";
+import { PushMenuButton } from "@/components/pwa/PushMenuButton";
 
 /** Layout de l'espace familles (toutes les pages après connexion). */
 export const FamilyLayout = () => {
@@ -41,6 +42,7 @@ export const FamilyLayout = () => {
       userLabel={fullName || profile?.email || "Mon compte"}
       userSubLabel={fullName ? profile?.email : undefined}
       onLogout={handleLogout}
+      footerActions={<PushMenuButton />}
       topbarExtras={<NotificationBell />}
       mobileTabs={MOBILE_TABS}
       badges={{ notifications: unreadCount }}

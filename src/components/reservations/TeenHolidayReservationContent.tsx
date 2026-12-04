@@ -25,6 +25,9 @@ export const TeenHolidayReservationContent = () => {
     setSelectedChild,
     setSelectedPeriod,
     holidayPeriods,
+    holidayPeriodsLoading,
+    holidayPeriodsError,
+    refetchHolidayPeriods,
     handleDateToggle,
     handleOptionChange,
     handleSubmit,
@@ -93,6 +96,9 @@ export const TeenHolidayReservationContent = () => {
             setSelectedPeriod={setSelectedPeriod}
             holidayPeriods={holidayPeriods}
             filterTeenOnly={true}
+            loading={holidayPeriodsLoading}
+            error={holidayPeriodsError}
+            onRetry={() => refetchHolidayPeriods()}
           />
         }
         childSelector={

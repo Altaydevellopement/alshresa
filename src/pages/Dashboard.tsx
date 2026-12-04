@@ -72,8 +72,9 @@ const UpcomingCard = ({ title, items, childName }: { title: string; items: Famil
         {items.slice(0, MAX_DAYS).map((r) => (
           <li key={`${r.kind}-${r.id}`} className="flex items-start justify-between gap-3">
             <span className="min-w-0">
-              <span className="block font-semibold text-foreground capitalize-first">{fmtDay(r.date)}</span>
-              <span className="block text-xs text-muted-foreground">
+              {/* Journées du mercredi en rouge pour les distinguer des vacances */}
+              <span className={cn("block font-semibold capitalize-first", r.kind === "wednesday" ? "text-destructive" : "text-foreground")}>{fmtDay(r.date)}</span>
+              <span className={cn("block text-xs", r.kind === "wednesday" ? "text-destructive" : "text-muted-foreground")}>
                 {r.kind === "wednesday" ? "Mercredi" : r.periodName ? `Vacances · ${r.periodName}` : "Vacances"}
               </span>
             </span>

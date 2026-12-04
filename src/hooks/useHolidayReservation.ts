@@ -1,5 +1,6 @@
 import { format } from "date-fns";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Tables } from "@/integrations/supabase/types";
@@ -17,8 +18,25 @@ interface DateOption {
 
 export const useHolidayReservation = () => {
   const [selectedDates, setSelectedDates] = useState<DateOption[]>([]);
-  const [selectedChild, setSelectedChild] = useState<string | null>(null);
-  const [selectedPeriod, setSelectedPeriod] = useState<string | null>(null);
+  // La période et l'enfant choisis sont gardés dans l'URL (?periodId=…&childId=…) :
+  // un rechargement de la page ou un remontage du formulaire ne les perd plus.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [selectedChild, setSelectedChild] = useState<string | null>(() => searchParams.get("childId"));
+  const [selectedPeriod, setSelectedPeriod] = useState<string | null>(() => searchParams.get("periodId"));
+
+  useEffect(() => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (selectedPeriod) next.set("periodId", selectedPeriod);
+        else next.delete("periodId");
+        if (selectedChild) next.set("childId", selectedChild);
+        else next.delete("childId");
+        return next.toString() === prev.toString() ? prev : next;
+      },
+      { replace: true }
+    );
+  }, [selectedPeriod, selectedChild, setSearchParams]);
   const [showSuccessDialog, setShowSuccessDialog] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [noSpotsDialog, setNoSpotsDialog] = useState({
@@ -47,7 +65,12 @@ export const useHolidayReservation = () => {
   });
 
   // Charger les périodes de vacances
-  const { data: holidayPeriods } = useQuery<Tables<"available_holiday_periods">[]>({
+  const {
+    data: holidayPeriods,
+    isLoading: holidayPeriodsLoading,
+    isError: holidayPeriodsError,
+    refetch: refetchHolidayPeriods,
+  } = useQuery<Tables<"available_holiday_periods">[]>({
     queryKey: ["available_holiday_periods"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -109,26 +132,22 @@ export const useHolidayReservation = () => {
       );
 
       if (result.success) {
-        // Envoi de l'email
-        try {
-          const childFullName = `${result.childData?.first_name} ${result.childData?.last_name}`;
-          const bookedDays = new Set((result.successfulReservations ?? []).map((r) => r.reservation_date));
-          await sendHolidayReservationEmail(
-            childFullName,
-            selectedDates.filter((d) => bookedDays.has(format(d.date, "yyyy-MM-dd"))),
-            result.periodName || "",
-            result.reservationNumber || "",
-            result.periodId || "",
-            timestamp,
-            result.childData?.school_class || ""
-          );
-        } catch (emailErr) {
-          console.error("Erreur envoi email vacances:", emailErr);
-        }
+        // Envoi de l'email en arrière-plan : la confirmation n'attend pas l'envoi
+        const childFullName = `${result.childData?.first_name} ${result.childData?.last_name}`;
+        const bookedDays = new Set((result.successfulReservations ?? []).map((r) => r.reservation_date));
+        sendHolidayReservationEmail(
+          childFullName,
+          selectedDates.filter((d) => bookedDays.has(format(d.date, "yyyy-MM-dd"))),
+          result.periodName || "",
+          result.reservationNumber || "",
+          result.periodId || "",
+          timestamp,
+          result.childData?.school_class || ""
+        ).catch((emailErr) => console.error("Erreur envoi email vacances:", emailErr));
 
-        // Vide la sélection et rafraîchit tout :
+        // Vide la sélection et rafraîchit tout (sans bloquer la confirmation) :
         setSelectedDates([]);
-        await refetchExisting(); // met à jour le badge "déjà réservé"
+        refetchExisting(); // met à jour le badge "déjà réservé"
         
         // Invalider toutes les requêtes liées aux réservations avec une approche plus ciblée
         queryClient.invalidateQueries({
@@ -178,6 +197,9 @@ export const useHolidayReservation = () => {
   return {
     children,
     holidayPeriods,
+    holidayPeriodsLoading,
+    holidayPeriodsError,
+    refetchHolidayPeriods,
     selectedDates,
     setSelectedDates,
     selectedChild,

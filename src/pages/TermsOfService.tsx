@@ -1,4 +1,5 @@
 
+import { DevCredit } from "@/components/layout/DevCredit";
 import { Navbar } from "@/components/ui/navbar";
 import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -102,6 +103,7 @@ const TermsOfService = () => {
           </div>
         </div>
       </div>
+      <DevCredit />
     </div>
   );
 };

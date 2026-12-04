@@ -5,7 +5,7 @@ import { CalendarClock, CalendarX, Info, Lock, Palmtree, Users } from "lucide-re
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { EmptyState, ErrorState, LoadingState, PageHeader } from "@/components/design";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -14,14 +14,16 @@ const HolidayReservations = () => {
   const {
     user,
     loading,
-    initialized,
-    session
+    initialized
   } = useAuth();
   const navigate = useNavigate();
   const [isWaiting, setIsWaiting] = useState(false);
   const [isClosed, setIsClosed] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [profileError, setProfileError] = useState<string | null>(null);
+  // Compte déjà vérifié : un rafraîchissement de session (changement d'onglet, jeton renouvelé)
+  // ne doit pas relancer la vérification, sinon le formulaire est démonté et la sélection perdue.
+  const checkedUserId = useRef<string | null>(null);
   useEffect(() => {
 
     const checkAccess = async () => {
@@ -29,6 +31,7 @@ const HolidayReservations = () => {
         setIsLoading(false);
         return;
       }
+      if (checkedUserId.current === user.id) return;
       setIsLoading(true);
       try {
 
@@ -50,6 +53,7 @@ const HolidayReservations = () => {
         setIsWaiting(data.is_waiting || false);
         setIsClosed(data.is_closed || false);
         setProfileError(null);
+        checkedUserId.current = user.id;
       } catch (error: any) {
         console.error("[HolidayReservations] Erreur inattendue lors de la récupération des données:", error);
         setProfileError(`Erreur inattendue: ${error.message}`);
@@ -63,7 +67,7 @@ const HolidayReservations = () => {
       checkAccess();
     }
 
-  }, [user, loading, initialized, session]);
+  }, [user?.id, loading, initialized]);
 
   const header = (
     <PageHeader

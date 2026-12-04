@@ -68,29 +68,35 @@ export const createHolidayReservations = async (
 
     // Chaque date est vérifiée ET réservée côté serveur en une seule opération :
     // impossible de dépasser la capacité, même si plusieurs familles réservent en même temps.
-    for (const dateOption of selectedDates) {
-      if (!(dateOption.date instanceof Date) || isNaN(dateOption.date.getTime())) {
-        failures++;
-        continue;
-      }
-      const dateStr = format(dateOption.date, "yyyy-MM-dd");
-      const period = holidayPeriods?.find(
-        (p) => dateStr >= p.start_date && dateStr <= p.end_date
-      );
-      if (!period) {
-        failures++;
-        continue;
-      }
+    // Les dates sont envoyées en parallèle (une seule attente réseau au lieu d'une par date).
+    const bookings = await Promise.all(
+      selectedDates.map(async (dateOption) => {
+        if (!(dateOption.date instanceof Date) || isNaN(dateOption.date.getTime())) return null;
+        const dateStr = format(dateOption.date, "yyyy-MM-dd");
+        const period = holidayPeriods?.find(
+          (p) => dateStr >= p.start_date && dateStr <= p.end_date
+        );
+        if (!period) return null;
 
-      const { data, error } = await supabase.rpc("book_holiday_day", {
-        p_child_id: selectedChild,
-        p_period_id: period.id,
-        p_date: dateStr,
-        p_without_meal: dateOption.withoutMeal,
-        p_early_dropoff: dateOption.earlyDropoff,
-        p_reservation_number: reservationNumber,
-      });
-      if (error) throw error;
+        const { data, error } = await supabase.rpc("book_holiday_day", {
+          p_child_id: selectedChild,
+          p_period_id: period.id,
+          p_date: dateStr,
+          p_without_meal: dateOption.withoutMeal,
+          p_early_dropoff: dateOption.earlyDropoff,
+          p_reservation_number: reservationNumber,
+        });
+        if (error) throw error;
+        return { dateOption, dateStr, period, data };
+      })
+    );
+
+    for (const booking of bookings) {
+      if (!booking) {
+        failures++;
+        continue;
+      }
+      const { dateOption, dateStr, period, data } = booking;
 
       const result = data as unknown as { status: string; reservation_id?: string };
       if (result.status === "booked" && result.reservation_id) {

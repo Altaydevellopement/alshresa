@@ -9,7 +9,6 @@ import { SuccessReservationDialog } from "./SuccessReservationDialog";
 import { NoSpotsDialog } from "./NoSpotsDialog";
 import { MinimumDaysDialog } from "./dialogs/MinimumDaysDialog";
 import { useChildrenData } from "@/hooks/useChildrenData";
-import { useLocation } from "react-router-dom";
 import { useCategoryFiltering } from "@/hooks/useCategoryFiltering";
 import { Tables } from "@/integrations/supabase/types";
 import { useExistingHolidayReservations } from "@/hooks/useExistingHolidayReservations";
@@ -40,6 +39,9 @@ export const HolidayReservationContent: React.FC<HolidayReservationContentProps>
     setSelectedChild,
     setSelectedPeriod,
     holidayPeriods,
+    holidayPeriodsLoading,
+    holidayPeriodsError,
+    refetchHolidayPeriods,
     handleDateToggle,
     handleOptionChange,
     handleSubmit: originalHandleSubmit,
@@ -56,7 +58,6 @@ export const HolidayReservationContent: React.FC<HolidayReservationContentProps>
   const { isDateAlreadyReserved } = useExistingHolidayReservations(selectedChild || '');
   const [storedChild, setStoredChild] = useState<string | null>(null);
   const { children: allChildren } = useChildrenData();
-  const location = useLocation();
   const { getClosedDatesInRange } = useClosedPeriods();
 
   // Vérifier si on est en mode admin (enfants avec informations des parents)
@@ -102,16 +103,6 @@ export const HolidayReservationContent: React.FC<HolidayReservationContentProps>
       }
     }
   }, [childrenToDisplay, selectedChild, storedChild, setSelectedChild]);
-
-  useEffect(() => {
-    try {
-      const searchParams = new URLSearchParams(location.search);
-      const periodId = searchParams.get("periodId");
-      if (periodId && periodId !== selectedPeriod) {
-        setSelectedPeriod(periodId);
-      }
-    } catch {}
-  }, [location.search, selectedPeriod, setSelectedPeriod]);
 
   // Get excluded dates for the selected period to adjust minimum validation
   const periodForValidation = holidayPeriods?.find(p => p.id === selectedPeriod);
@@ -173,6 +164,9 @@ export const HolidayReservationContent: React.FC<HolidayReservationContentProps>
             setSelectedPeriod={setSelectedPeriod}
             holidayPeriods={holidayPeriods}
             filterTeenOnly={filterTeenPeriods}
+            loading={holidayPeriodsLoading}
+            error={holidayPeriodsError}
+            onRetry={() => refetchHolidayPeriods()}
           />
         }
         childSelector={renderChildSelector()}

@@ -7,7 +7,7 @@ import { useEffect, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Palmtree } from "lucide-react";
-import { EmptyState, SelectableCard } from "@/components/design";
+import { EmptyState, ErrorState, LoadingState, SelectableCard } from "@/components/design";
 
 interface PeriodSelectorProps {
   selectedPeriod: string;
@@ -16,6 +16,11 @@ interface PeriodSelectorProps {
   filterTeenOnly?: boolean;
   /** "cards" : cartes sélectionnables (assistant de réservation) */
   variant?: "select" | "cards";
+  /** Périodes en cours de chargement : évite d'afficher « Aucune période ouverte » trop tôt */
+  loading?: boolean;
+  /** Échec du chargement des périodes */
+  error?: boolean;
+  onRetry?: () => void;
 }
 
 export const PeriodSelector = ({
@@ -24,12 +29,15 @@ export const PeriodSelector = ({
   holidayPeriods,
   filterTeenOnly = false,
   variant = "select",
+  loading = false,
+  error = false,
+  onRetry,
 }: PeriodSelectorProps) => {
   const [filteredPeriods, setFilteredPeriods] = useState<Tables<"available_holiday_periods">[] | null | undefined>(holidayPeriods);
   const valueChangeBlocked = useRef(false);
 
   // Récupérer les mappings de classes pour filtrer les périodes
-  const { data: classMappings } = useQuery({
+  const { data: classMappings, isLoading: classMappingsLoading, isError: classMappingsError, refetch: refetchMappings } = useQuery({
     queryKey: ["class_mappings_teen"],
     queryFn: async () => {
       if (!filterTeenOnly) return null;
@@ -136,6 +144,20 @@ export const PeriodSelector = ({
   };
 
   if (variant === "cards") {
+    if (error || (filterTeenOnly && classMappingsError)) {
+      return (
+        <ErrorState
+          title="Impossible de charger les périodes"
+          onRetry={() => {
+            onRetry?.();
+            if (filterTeenOnly) refetchMappings();
+          }}
+        />
+      );
+    }
+    if (loading || (filterTeenOnly && classMappingsLoading)) {
+      return <LoadingState rows={2} label="Chargement des périodes…" />;
+    }
     if (!filteredPeriods || filteredPeriods.length === 0) {
       return (
         <EmptyState

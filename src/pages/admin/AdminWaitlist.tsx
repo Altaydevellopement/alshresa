@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
@@ -44,6 +45,12 @@ const fmtDate = (d: string) => format(new Date(d), "EEE d MMM yyyy", { locale: f
 
 const AdminWaitlist = () => {
   const qc = useQueryClient();
+  const { hash } = useLocation();
+
+  // Accès rapide « Ajouter en liste d'attente » : amène directement au formulaire.
+  useEffect(() => {
+    if (hash === "#ajout") document.getElementById("ajout")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [hash]);
 
   // ---------------------------------------------------------------- Liste
   const [includePast, setIncludePast] = useState(false);
@@ -188,7 +195,7 @@ const AdminWaitlist = () => {
 
       <WaitlistSettingsCard />
 
-      <Card>
+      <Card id="ajout" className="scroll-mt-20">
         <CardHeader>
           <CardTitle>Inscrire un enfant</CardTitle>
           <CardDescription>Uniquement possible lorsque le jour est complet pour le groupe de l'enfant.</CardDescription>

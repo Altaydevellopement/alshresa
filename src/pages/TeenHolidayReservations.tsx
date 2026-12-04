@@ -6,19 +6,22 @@ import { CalendarClock, CalendarX, Info, Lock, Palmtree, Users } from "lucide-re
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { EmptyState, ErrorState, LoadingState, PageHeader } from "@/components/design";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 
 const TeenHolidayReservations = () => {
-  const { user, loading, initialized, session } = useAuth();
+  const { user, loading, initialized } = useAuth();
   const navigate = useNavigate();
   const [isWaiting, setIsWaiting] = useState(false);
   const [isClosed, setIsClosed] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [profileError, setProfileError] = useState<string | null>(null);
+  // Compte déjà vérifié : un rafraîchissement de session (changement d'onglet, jeton renouvelé)
+  // ne doit pas relancer la vérification, sinon le formulaire est démonté et la sélection perdue.
+  const checkedUserId = useRef<string | null>(null);
 
   useEffect(() => {
       
@@ -27,6 +30,7 @@ const TeenHolidayReservations = () => {
         setIsLoading(false);
         return;
       }
+      if (checkedUserId.current === user.id) return;
       
       setIsLoading(true);
 
@@ -53,6 +57,7 @@ const TeenHolidayReservations = () => {
         setIsWaiting(data.is_waiting || false);
         setIsClosed(data.is_closed || false);
         setProfileError(null);
+        checkedUserId.current = user.id;
       } catch (error: any) {
         console.error("[TeenHolidayReservations] Erreur inattendue lors de la récupération des données:", error);
         setProfileError(`Erreur inattendue: ${error.message}`);
@@ -65,7 +70,7 @@ const TeenHolidayReservations = () => {
     if (initialized && !loading) {
       checkAccess();
     }
-  }, [user, loading, initialized, session]);
+  }, [user?.id, loading, initialized]);
 
   const header = (
     <PageHeader
