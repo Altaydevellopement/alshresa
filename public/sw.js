@@ -1,12 +1,12 @@
 /*
- * Service worker de l'Espace des 2 Rives.
+ * Service worker de l'Espace des 2 rives.
  * 1. Affiche une page « Pas de connexion » quand le réseau est coupé.
  *    Il ne met AUCUNE donnée en cache (réservations, comptes, API Supabase) :
  *    tout passe toujours par le réseau, en direct.
  * 2. Affiche les notifications push envoyées par la fonction send-push et
  *    ouvre la bonne page quand on les touche.
  */
-const CACHE = "e2r-offline-v3";
+const CACHE = "e2r-offline-v4";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [OFFLINE_URL];
 
@@ -45,7 +45,7 @@ self.addEventListener("push", (event) => {
   } catch {
     data = { body: event.data ? event.data.text() : "" };
   }
-  const title = data.title || "Espace des 2 Rives";
+  const title = data.title || "Espace des 2 rives";
   event.waitUntil(
     self.registration.showNotification(title, {
       body: data.body || "",

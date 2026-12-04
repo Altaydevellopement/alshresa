@@ -35,7 +35,7 @@ export const AuthLayout = ({ children, title, description, subDescription }: Aut
           ))}
         </ul>
       </div>
-      <p className="text-[13px] text-muted-foreground">Espace des 2 Rives · 02 32 68 32 10</p>
+      <p className="text-[13px] text-muted-foreground">Espace des 2 rives · 02 32 68 32 10</p>
     </aside>
 
     <main className="flex min-h-dvh flex-col px-4 py-6 sm:px-8 lg:min-h-0 lg:justify-center lg:py-12">

@@ -39,7 +39,7 @@ const Index = () => {
           <source srcSet="/images/accueil-aquarelle.webp" type="image/webp" />
           <img
             src="/images/accueil-aquarelle.jpg"
-            alt="Aquarelle du bâtiment de l'Espace des 2 Rives"
+            alt="Aquarelle du bâtiment de l'Espace des 2 rives"
             className="absolute inset-0 -z-20 h-full w-full object-cover object-[10%_center] md:object-center"
             fetchPriority="high"
           />
@@ -52,14 +52,14 @@ const Index = () => {
           {logoOk ? (
             <img
               src="/images/Logolong.png"
-              alt="Espace des 2 Rives — Centre social intercommunal Pîtres - Le Manoir-sur-Seine"
+              alt="Espace des 2 rives — Centre social intercommunal Pîtres - Le Manoir-sur-Seine"
               className="mx-auto h-20 w-auto md:h-28"
               onError={() => setLogoOk(false)}
             />
           ) : (
             <div className="text-center">
               <h1 className="text-4xl font-extrabold tracking-tight text-foreground drop-shadow-sm md:text-6xl">
-                Espace des 2 Rives
+                Espace des 2 rives
               </h1>
               <p className="mt-2 text-base font-semibold text-foreground/80 md:text-lg">
                 <span className="block sm:inline">Centre social intercommunal</span>
@@ -105,7 +105,7 @@ const Index = () => {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-14 md:px-8" aria-labelledby="features-title">
-        <h2 id="features-title" className="sr-only">Pourquoi l'Espace des 2 Rives</h2>
+        <h2 id="features-title" className="sr-only">Pourquoi l'Espace des 2 rives</h2>
         <div className="grid gap-6 md:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, text }) => (
             <article key={title} className="rounded-2xl border border-border/80 bg-card p-6 text-center shadow-sm">
@@ -122,7 +122,7 @@ const Index = () => {
       <footer className="border-t border-border bg-card">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-6 text-center text-sm text-muted-foreground md:flex-row md:justify-between md:px-8 md:text-left">
           <p className="flex flex-col items-center gap-0.5 md:flex-row md:gap-0">
-            <span className="font-medium text-foreground">Espace des 2 Rives</span>
+            <span className="font-medium text-foreground">Espace des 2 rives</span>
             <span className="hidden md:inline">&nbsp;—&nbsp;</span>
             <span>
               <a href="mailto:accueil@e2rives.fr" className="hover:text-foreground">accueil@e2rives.fr</a>

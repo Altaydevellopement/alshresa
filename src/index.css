@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   Design system « Sage & Linen » — Espace des 2 Rives
+   Design system « Sage & Linen » — Espace des 2 rives
    Vert sauge, lin naturel, blanc et gris végétal. Tous les tokens sont ici
    (HSL sans hsl()) et exposés à Tailwind dans tailwind.config.ts.
    Ne pas coder de couleurs en dur dans les composants.

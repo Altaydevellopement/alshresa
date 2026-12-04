@@ -2,7 +2,7 @@
 //
 // Secrets (Supabase > Edge Functions > Secrets) :
 //   BREVO_API_KEY  clé API Brevo (SMTP & API > Clés API)
-//   EMAIL_FROM     expéditeur, ex. "Espace des 2 Rives <reservation@e2rives.fr>"
+//   EMAIL_FROM     expéditeur, ex. "Espace des 2 rives <reservation@e2rives.fr>"
 //                  (l'adresse doit être un expéditeur validé dans Brevo)
 //   EMAIL_TO       secrétariat, ex. "accueil@e2rives.fr"
 

@@ -1,7 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 
 /**
- * Clé publique VAPID (non secrète) : identifie l'Espace des 2 Rives auprès des
+ * Clé publique VAPID (non secrète) : identifie l'Espace des 2 rives auprès des
  * services de notifications. La clé privée correspondante est uniquement dans
  * les secrets Supabase (VAPID_PRIVATE_KEY).
  */

@@ -12,7 +12,7 @@ export const BrandMark = ({ to = "/", subtitle, className }: { to?: string; subt
       className="h-9 w-9 shrink-0 rounded-lg border border-border bg-white object-contain"
     />
     <span className="leading-tight">
-      <span className="block text-sm font-bold text-foreground">Espace des 2 Rives</span>
+      <span className="block text-sm font-bold text-foreground">Espace des 2 rives</span>
       <span className="block text-xs text-muted-foreground">{subtitle ?? "Réservations"}</span>
     </span>
   </Link>

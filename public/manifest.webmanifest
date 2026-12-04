@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Espace des 2 Rives – Réservations",
+  "name": "Espace des 2 rives – Réservations",
   "short_name": "E2R Réservations",
-  "description": "Réservations accueil de loisirs – Espace des 2 Rives",
+  "description": "Réservations accueil de loisirs – Espace des 2 rives",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "/dashboard",

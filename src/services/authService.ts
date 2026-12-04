@@ -14,7 +14,7 @@ export const registerUser = async (formData: RegisterFormData) => {
   
   if (!isAuthorized) {
     throw new Error(
-      "Vous n'êtes pas encore inscrit à l'espace des Deux Rives, merci de nous contacter au 02 32 68 32 10 afin de prendre rendez-vous."
+      "Vous n'êtes pas encore inscrit à l'Espace des 2 rives, merci de nous contacter au 02 32 68 32 10 afin de prendre rendez-vous."
     );
   }
 

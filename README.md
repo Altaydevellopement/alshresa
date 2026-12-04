@@ -1,4 +1,4 @@
-# Réservations – Espace des 2 Rives
+# Réservations – Espace des 2 rives
 
 Application de réservation (mercredis, vacances, club ado, rendez-vous) :
 React + Vite + Tailwind/shadcn, base de données **Supabase**, hébergement **Vercel**.
@@ -76,7 +76,7 @@ passe habituel.
 npx supabase login
 npx supabase link --project-ref VOTRE_NOUVEAU_PROJECT_ID
 npx supabase secrets set BREVO_API_KEY=xkeysib-xxx \
-  EMAIL_FROM="Espace des 2 Rives <reservation@e2rives.fr>" \
+  EMAIL_FROM="Espace des 2 rives <reservation@e2rives.fr>" \
   EMAIL_TO=accueil@e2rives.fr \
   SITE_URL=https://VOTRE-DOMAINE
 npx supabase functions deploy send-reservation-email
