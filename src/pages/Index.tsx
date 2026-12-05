@@ -95,10 +95,24 @@ const Index = () => {
             </div>
           )}
           {festivalVisible && (
-            <Button asChild size="lg" variant="outline" className="mt-3 w-full bg-card/95 shadow-lg">
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="mt-3 h-auto w-full flex-col gap-0.5 bg-card/95 py-2.5 shadow-lg sm:h-11 sm:flex-row sm:gap-1 sm:py-0"
+            >
+              {/* Téléphone : « Festival » puis l'invitation sur une deuxième ligne ; ordinateur : une seule ligne */}
               <Link to="/festival">
-                <Theater aria-hidden="true" />
-                Festival : réserver des places pour les spectacles
+                <span className="flex items-center gap-2 text-[16px] font-bold sm:text-sm sm:font-semibold">
+                  <Theater aria-hidden="true" />
+                  <span>
+                    Festival<span className="hidden sm:inline">&nbsp;:</span>
+                  </span>
+                </span>
+                <span className="text-[13px] font-medium text-foreground-secondary sm:hidden">
+                  Réserver des places pour les spectacles
+                </span>
+                <span className="hidden sm:inline">réserver des places pour les spectacles</span>
               </Link>
             </Button>
           )}
