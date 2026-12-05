@@ -8,12 +8,15 @@ import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { useNotifications } from "@/hooks/notifications/useNotifications";
 import { useAuth } from "@/hooks/useAuth";
 import { PushMenuButton } from "@/components/pwa/PushMenuButton";
+import { useFestivalVisible } from "@/hooks/festival/useFestivalPublic";
 
 /** Layout de l'espace familles (toutes les pages après connexion). */
 export const FamilyLayout = () => {
   const { signOut } = useAuth();
   const { data: profile } = useFamilyProfile();
   const { unreadCount } = useNotifications(true);
+  // Le lien Festival n'apparaît que lorsqu'un spectacle est à l'affiche
+  const { data: festivalVisible } = useFestivalVisible();
 
   // La navigation suit les droits réels du compte (accès mercredis / rendez-vous)
   const groups: NavGroup[] = useMemo(
@@ -23,10 +26,11 @@ export const FamilyLayout = () => {
         items: group.items.filter((item) => {
           if (item.requires === "wednesday") return !profile?.hide_wednesday_access;
           if (item.requires === "rdv") return !profile?.hide_rdv_access;
+          if (item.requires === "festival") return !!festivalVisible;
           return true;
         }),
       })),
-    [profile],
+    [profile, festivalVisible],
   );
 
   const fullName = [profile?.first_name, profile?.last_name].filter(Boolean).join(" ");

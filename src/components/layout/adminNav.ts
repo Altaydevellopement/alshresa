@@ -1,6 +1,7 @@
 import {
   LayoutDashboard, ClipboardList, Calendar, Palmtree, CalendarPlus, Users, Baby, UserCheck,
   Settings2, CalendarDays, Clock, ListOrdered, MessageCircle, Mail, SlidersHorizontal, Megaphone,
+  Theater, Ticket, HardDrive,
 } from "lucide-react";
 import type { NavGroup } from "./familyNav";
 
@@ -35,6 +36,15 @@ export const ADMIN_NAV: NavGroup[] = [
       { label: "Vacances", href: "/admin/holidays", icon: Palmtree },
       { label: "Places mercredis", href: "/admin/spots/wednesday", icon: Clock },
       { label: "Places vacances", href: "/admin/spots/holiday", icon: Clock },
+    ],
+  },
+  {
+    label: "Festival",
+    icon: Theater,
+    items: [
+      { label: "Spectacles", href: "/admin/festival", icon: Theater },
+      { label: "Réservations", href: "/admin/festival/reservations", icon: Ticket },
+      { label: "Stockage et maintenance", href: "/admin/festival/storage", icon: HardDrive },
     ],
   },
   {

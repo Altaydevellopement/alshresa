@@ -20,6 +20,12 @@ export default defineConfig(({ mode }) => ({
 
   plugins: [react()],
 
+  // Encodeur WebP (WebAssembly) des affiches du Festival : Vite doit laisser le
+  // module tel quel pour qu'il retrouve son fichier .wasm.
+  optimizeDeps: {
+    exclude: ["@jsquash/webp"],
+  },
+
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

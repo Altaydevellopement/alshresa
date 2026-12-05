@@ -1,0 +1,307 @@
+import { useMemo, useState } from "react";
+import { nanoid } from "nanoid";
+import { Loader2, Plus, Ticket, Trash2, UserRound } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
+import { bookShow, type SpectatorInput } from "@/lib/festival/api";
+import { errorMessage, plural } from "@/lib/festival/format";
+
+export interface BookingShow {
+  id: string;
+  title: string;
+  remaining: number;
+  max_per_reservation: number;
+}
+
+/** Personne de la famille proposée dans la liste déroulante */
+export interface FamilyPerson {
+  key: string;
+  first_name: string;
+  last_name: string;
+  kind: "adult" | "child";
+  child_id?: string | null;
+}
+
+export interface BookingSuccess {
+  reservation_number: string;
+  remaining: number;
+  email: string;
+  spectators: SpectatorInput[];
+}
+
+interface BookingFormProps {
+  show: BookingShow;
+  mode: "public" | "family" | "admin";
+  defaults?: { first_name?: string; last_name?: string; email?: string; city?: string };
+  people?: FamilyPerson[];
+  onSuccess: (result: BookingSuccess) => void;
+  onCancel?: () => void;
+}
+
+const MANUAL = "manual";
+const CITY_KEY = "festival-last-city";
+
+interface Row {
+  id: string;
+  person: string;
+  first_name: string;
+  last_name: string;
+  kind: "adult" | "child" | "";
+}
+
+const emptyRow = (): Row => ({ id: nanoid(6), person: MANUAL, first_name: "", last_name: "", kind: "" });
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const INPUT = "h-9 rounded-md px-2.5 text-[14px] md:h-8 md:text-[13px]";
+
+/** Formulaire de réservation (visiteurs, familles connectées et accueil). */
+export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCancel }: BookingFormProps) => {
+  const [contact, setContact] = useState(() => ({
+    first_name: defaults?.first_name ?? "",
+    last_name: defaults?.last_name ?? "",
+    email: defaults?.email ?? "",
+    city: defaults?.city ?? (mode !== "admin" ? localStorage.getItem(CITY_KEY) ?? "" : ""),
+  }));
+  const [rows, setRows] = useState<Row[]>([emptyRow()]);
+  const [honeypot, setHoneypot] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const maxSeats = Math.max(0, mode === "admin" ? show.remaining : Math.min(show.max_per_reservation, show.remaining));
+  const peopleByKey = useMemo(() => new Map(people.map((p) => [p.key, p])), [people]);
+
+  const updateRow = (id: string, patch: Partial<Row>) => setRows((rs) => rs.map((r) => (r.id === id ? { ...r, ...patch } : r)));
+
+  const choosePerson = (id: string, key: string) => {
+    if (key === MANUAL) {
+      updateRow(id, { person: MANUAL, first_name: "", last_name: "", kind: "" });
+      return;
+    }
+    const p = peopleByKey.get(key);
+    if (p) updateRow(id, { person: key, first_name: p.first_name, last_name: p.last_name, kind: p.kind });
+  };
+
+  const contactErrors = {
+    first_name: !contact.first_name.trim() ? "Prénom requis" : null,
+    last_name: !contact.last_name.trim() ? "Nom requis" : null,
+    email: !EMAIL_RE.test(contact.email.trim()) ? "Adresse email valide requise" : null,
+    city: !contact.city.trim() ? "Commune requise" : null,
+  };
+  const rowError = (r: Row) =>
+    !r.first_name.trim() || !r.last_name.trim() ? "Nom et prénom requis" : !r.kind ? "Adulte ou enfant ?" : null;
+  const hasErrors = Object.values(contactErrors).some(Boolean) || rows.some((r) => rowError(r));
+
+  const submit = async () => {
+    setSubmitted(true);
+    setError(null);
+    if (hasErrors || rows.length === 0) return;
+    if (honeypot) return; // robot
+    if (rows.length > maxSeats) {
+      setError(`Il reste ${plural(maxSeats, "place")} réservable${maxSeats > 1 ? "s" : ""}.`);
+      return;
+    }
+    setSending(true);
+    try {
+      const spectators: SpectatorInput[] = rows.map((r) => ({
+        first_name: r.first_name,
+        last_name: r.last_name,
+        kind: r.kind as "adult" | "child",
+        child_id: r.person !== MANUAL ? peopleByKey.get(r.person)?.child_id ?? null : null,
+      }));
+      const res = await bookShow({ showId: show.id, contact, spectators });
+      if (mode !== "admin") localStorage.setItem(CITY_KEY, contact.city.trim());
+      onSuccess({ reservation_number: res.reservation_number, remaining: res.remaining, email: contact.email.trim(), spectators });
+    } catch (e) {
+      setError(errorMessage(e, "La réservation n'a pas pu être enregistrée."));
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const err = (msg: string | null) =>
+    submitted && msg ? <p className="text-[12px] text-destructive" role="alert">{msg}</p> : null;
+
+  const usedPeople = new Set(rows.map((r) => r.person).filter((k) => k !== MANUAL));
+
+  return (
+    <form
+      noValidate
+      className="space-y-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        void submit();
+      }}
+    >
+      {/* Piège à robots : champ invisible pour les humains */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>
+          Site web
+          <input tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+        </label>
+      </div>
+
+      <fieldset className="space-y-2">
+        <legend className="mb-1 text-[13px] font-bold">{mode === "admin" ? "Personne qui réserve" : "Vos coordonnées"}</legend>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <div className="space-y-1">
+            <Label htmlFor="bk-first" className="text-[12px] font-semibold">Prénom</Label>
+            <Input id="bk-first" autoComplete="given-name" className={INPUT} value={contact.first_name} maxLength={100}
+              onChange={(e) => setContact((c) => ({ ...c, first_name: e.target.value }))} />
+            {err(contactErrors.first_name)}
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="bk-last" className="text-[12px] font-semibold">Nom</Label>
+            <Input id="bk-last" autoComplete="family-name" className={INPUT} value={contact.last_name} maxLength={100}
+              onChange={(e) => setContact((c) => ({ ...c, last_name: e.target.value }))} />
+            {err(contactErrors.last_name)}
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="bk-email" className="text-[12px] font-semibold">Email</Label>
+            <Input id="bk-email" type="email" inputMode="email" autoComplete="email" className={INPUT} value={contact.email} maxLength={254}
+              onChange={(e) => setContact((c) => ({ ...c, email: e.target.value }))} />
+            {err(contactErrors.email)}
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="bk-city" className="text-[12px] font-semibold">Commune</Label>
+            <Input id="bk-city" autoComplete="address-level2" className={INPUT} value={contact.city} maxLength={120}
+              onChange={(e) => setContact((c) => ({ ...c, city: e.target.value }))} />
+            {err(contactErrors.city)}
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset className="space-y-2">
+        <legend className="mb-1 flex w-full items-baseline justify-between gap-2 text-[13px] font-bold">
+          Spectateurs
+          <span className="text-[12px] font-normal text-muted-foreground">
+            {rows.length} / {plural(maxSeats, "place")} maximum
+          </span>
+        </legend>
+        {mode === "family" && people.length > 0 && (
+          <p className="text-[12px] text-muted-foreground">
+            Choisissez une personne de votre famille dans la liste (adulte ou enfant est indiqué automatiquement), ou saisissez un nom.
+          </p>
+        )}
+
+        <ul className="space-y-2">
+          {rows.map((r, index) => {
+            const fromList = r.person !== MANUAL;
+            return (
+              <li key={r.id} className="rounded-md border border-border/80 bg-surface/30 p-2">
+                <div className="mb-1.5 flex items-center justify-between">
+                  <span className="flex items-center gap-1.5 text-[12px] font-semibold text-foreground-secondary">
+                    <UserRound className="h-3.5 w-3.5" aria-hidden="true" /> Spectateur {index + 1}
+                  </span>
+                  {rows.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setRows((rs) => rs.filter((x) => x.id !== r.id))}
+                      className="inline-flex h-7 items-center gap-1 rounded-md px-1.5 text-[12px] text-destructive hover:bg-destructive-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      aria-label={`Retirer le spectateur ${index + 1}`}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Retirer
+                    </button>
+                  )}
+                </div>
+                <div className={cn("grid gap-2", mode === "family" && people.length ? "sm:grid-cols-[1.2fr_1fr_1fr_auto]" : "sm:grid-cols-[1fr_1fr_auto]")}>
+                  {mode === "family" && people.length > 0 && (
+                    <Select value={r.person} onValueChange={(v) => choosePerson(r.id, v)}>
+                      <SelectTrigger className={cn(INPUT, "w-full")} aria-label={`Personne pour le spectateur ${index + 1}`}>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value={MANUAL}>Saisir un nom</SelectItem>
+                        {people.map((p) => (
+                          <SelectItem key={p.key} value={p.key} disabled={usedPeople.has(p.key) && r.person !== p.key}>
+                            {p.first_name} {p.last_name} · {p.kind === "child" ? "Enfant" : "Adulte"}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                  <Input
+                    aria-label={`Prénom du spectateur ${index + 1}`}
+                    placeholder="Prénom"
+                    className={INPUT}
+                    value={r.first_name}
+                    maxLength={100}
+                    readOnly={fromList}
+                    onChange={(e) => updateRow(r.id, { first_name: e.target.value })}
+                  />
+                  <Input
+                    aria-label={`Nom du spectateur ${index + 1}`}
+                    placeholder="Nom"
+                    className={INPUT}
+                    value={r.last_name}
+                    maxLength={100}
+                    readOnly={fromList}
+                    onChange={(e) => updateRow(r.id, { last_name: e.target.value })}
+                  />
+                  <div
+                    role="radiogroup"
+                    aria-label={`Adulte ou enfant, spectateur ${index + 1}`}
+                    className="inline-flex h-9 items-center rounded-md border border-border bg-card p-0.5 md:h-8"
+                  >
+                    {(["adult", "child"] as const).map((k) => (
+                      <button
+                        key={k}
+                        type="button"
+                        role="radio"
+                        aria-checked={r.kind === k}
+                        disabled={fromList}
+                        onClick={() => updateRow(r.id, { kind: k })}
+                        className={cn(
+                          "h-full flex-1 rounded-[4px] px-2.5 text-[12px] font-semibold transition-colors disabled:cursor-not-allowed",
+                          r.kind === k ? "bg-primary text-primary-foreground" : "text-foreground-secondary hover:bg-hover",
+                        )}
+                      >
+                        {k === "adult" ? "Adulte" : "Enfant"}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                {err(rowError(r))}
+              </li>
+            );
+          })}
+        </ul>
+
+        <Button
+          type="button"
+          variant="outline"
+          className="h-8 rounded-md px-2.5 text-[13px] md:h-8"
+          disabled={rows.length >= maxSeats}
+          onClick={() => setRows((rs) => [...rs, emptyRow()])}
+        >
+          <Plus aria-hidden="true" /> Ajouter un spectateur
+        </Button>
+      </fieldset>
+
+      {mode !== "admin" && (
+        <p className="text-[11px] leading-relaxed text-muted-foreground">
+          Vos informations servent uniquement à gérer cette réservation et à vous prévenir en cas de changement
+          (par exemple une annulation). Elles ne sont jamais publiées ni transmises à des tiers.
+        </p>
+      )}
+
+      {error && (
+        <p className="rounded-md bg-destructive-soft px-3 py-2 text-[13px] font-semibold text-destructive" role="alert">{error}</p>
+      )}
+
+      <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-3">
+        {onCancel && (
+          <Button type="button" variant="ghost" className="h-9 rounded-md px-3 text-[13px] md:h-8" onClick={onCancel} disabled={sending}>
+            Annuler
+          </Button>
+        )}
+        <Button type="submit" className="h-9 rounded-md px-3 text-[13px] md:h-8" disabled={sending || maxSeats === 0}>
+          {sending ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Ticket aria-hidden="true" />}
+          {sending ? "Réservation…" : `Réserver ${plural(rows.length, "place")}`}
+        </Button>
+      </div>
+    </form>
+  );
+};

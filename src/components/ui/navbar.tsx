@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 import { BrandMark } from "@/components/layout/BrandMark";
 import { useNavbarData } from "./nav/hooks/useNavbarData";
 import { cn } from "@/lib/utils";
+import { useFestivalVisible } from "@/hooks/festival/useFestivalPublic";
 
 const PUBLIC_LINKS = [
   { label: "Programme des vacances", href: "/holiday-program" },
@@ -20,6 +21,9 @@ const PUBLIC_LINKS = [
 const Navbar = () => {
   const { isAuthenticated } = useNavbarData();
   const [open, setOpen] = useState(false);
+  // Lien « Festival » visible seulement quand un spectacle est à l'affiche
+  const { data: festivalVisible } = useFestivalVisible();
+  const links = festivalVisible ? [{ label: "Festival", href: "/festival" }, ...PUBLIC_LINKS] : PUBLIC_LINKS;
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
@@ -50,7 +54,7 @@ const Navbar = () => {
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 md:px-8">
         <BrandMark to="/" />
         <nav aria-label="Informations" className="ml-auto hidden items-center gap-1 lg:flex">
-          {PUBLIC_LINKS.map((l) => (
+          {links.map((l) => (
             <NavLink key={l.href} to={l.href} className={linkClass}>
               {l.label}
             </NavLink>
@@ -67,7 +71,7 @@ const Navbar = () => {
             <SheetTitle className="sr-only">Menu</SheetTitle>
             <SheetDescription className="sr-only">Liens d'information et connexion</SheetDescription>
             <nav className="mt-8 flex flex-col gap-1" aria-label="Informations">
-              {PUBLIC_LINKS.map((l) => (
+              {links.map((l) => (
                 <NavLink key={l.href} to={l.href} className={linkClass} onClick={() => setOpen(false)}>
                   {l.label}
                 </NavLink>

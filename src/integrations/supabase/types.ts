@@ -14,6 +14,239 @@ export type Database = {
   }
   public: {
     Tables: {
+      festival_shows: {
+        Row: {
+          id: string
+          title: string
+          description: string | null
+          starts_at: string
+          duration_minutes: number | null
+          venue: string
+          age_recommendation: string | null
+          price: string | null
+          capacity: number
+          max_per_reservation: number
+          status: "draft" | "published"
+          booking_open: boolean
+          cancelled_at: string | null
+          archived_at: string | null
+          image_path: string | null
+          image_size: number | null
+          image_width: number | null
+          image_height: number | null
+          image_updated_at: string | null
+          created_at: string
+          updated_at: string
+          created_by: string | null
+        }
+        Insert: {
+          id?: string
+          title: string
+          description?: string | null
+          starts_at: string
+          duration_minutes?: number | null
+          venue: string
+          age_recommendation?: string | null
+          price?: string | null
+          capacity: number
+          max_per_reservation?: number
+          status?: "draft" | "published"
+          booking_open?: boolean
+          cancelled_at?: string | null
+          archived_at?: string | null
+          image_path?: string | null
+          image_size?: number | null
+          image_width?: number | null
+          image_height?: number | null
+          image_updated_at?: string | null
+          created_at?: string
+          updated_at?: string
+          created_by?: string | null
+        }
+        Update: {
+          id?: string
+          title?: string
+          description?: string | null
+          starts_at?: string
+          duration_minutes?: number | null
+          venue?: string
+          age_recommendation?: string | null
+          price?: string | null
+          capacity?: number
+          max_per_reservation?: number
+          status?: "draft" | "published"
+          booking_open?: boolean
+          cancelled_at?: string | null
+          archived_at?: string | null
+          image_path?: string | null
+          image_size?: number | null
+          image_width?: number | null
+          image_height?: number | null
+          image_updated_at?: string | null
+          created_at?: string
+          updated_at?: string
+          created_by?: string | null
+        }
+        Relationships: []
+      }
+      festival_reservations: {
+        Row: {
+          id: string
+          show_id: string
+          reservation_number: string
+          contact_first_name: string
+          contact_last_name: string
+          contact_email: string
+          contact_city: string
+          profile_id: string | null
+          created_by_admin: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          show_id: string
+          reservation_number: string
+          contact_first_name: string
+          contact_last_name: string
+          contact_email: string
+          contact_city: string
+          profile_id?: string | null
+          created_by_admin?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          show_id?: string
+          reservation_number?: string
+          contact_first_name?: string
+          contact_last_name?: string
+          contact_email?: string
+          contact_city?: string
+          profile_id?: string | null
+          created_by_admin?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "festival_reservations_show_id_fkey"
+            columns: ["show_id"]
+            isOneToOne: false
+            referencedRelation: "festival_shows"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      festival_spectators: {
+        Row: {
+          id: string
+          reservation_id: string
+          show_id: string
+          first_name: string
+          last_name: string
+          kind: "adult" | "child"
+          child_id: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          reservation_id: string
+          show_id: string
+          first_name: string
+          last_name: string
+          kind: "adult" | "child"
+          child_id?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          reservation_id?: string
+          show_id?: string
+          first_name?: string
+          last_name?: string
+          kind?: "adult" | "child"
+          child_id?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "festival_spectators_reservation_id_show_id_fkey"
+            columns: ["reservation_id", "show_id"]
+            isOneToOne: false
+            referencedRelation: "festival_reservations"
+            referencedColumns: ["id", "show_id"]
+          },
+          {
+            foreignKeyName: "festival_spectators_show_id_fkey"
+            columns: ["show_id"]
+            isOneToOne: false
+            referencedRelation: "festival_shows"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      festival_storage_cleanup: {
+        Row: {
+          path: string
+          reason: string
+          attempts: number
+          last_error: string | null
+          created_at: string
+          last_attempt_at: string | null
+        }
+        Insert: {
+          path: string
+          reason: string
+          attempts?: number
+          last_error?: string | null
+          created_at?: string
+          last_attempt_at?: string | null
+        }
+        Update: {
+          path?: string
+          reason?: string
+          attempts?: number
+          last_error?: string | null
+          created_at?: string
+          last_attempt_at?: string | null
+        }
+        Relationships: []
+      }
+      festival_emailings: {
+        Row: {
+          id: string
+          show_id: string
+          subject: string
+          recipients: number
+          sent: number
+          failed: number
+          created_at: string
+          created_by: string | null
+        }
+        Insert: {
+          id?: string
+          show_id: string
+          subject: string
+          recipients?: number
+          sent?: number
+          failed?: number
+          created_at?: string
+          created_by?: string | null
+        }
+        Update: {
+          id?: string
+          show_id?: string
+          subject?: string
+          recipients?: number
+          sent?: number
+          failed?: number
+          created_at?: string
+          created_by?: string | null
+        }
+        Relationships: []
+      }
       authorized_emails: {
         Row: {
           created_at: string
@@ -966,6 +1199,158 @@ export type Database = {
         Returns: undefined
       }
       unregister_push_subscription: { Args: { p_endpoint: string }; Returns: undefined }
+      festival_public_shows: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          title: string
+          description: string | null
+          starts_at: string
+          duration_minutes: number | null
+          venue: string
+          age_recommendation: string | null
+          price: string | null
+          capacity: number
+          max_per_reservation: number
+          image_path: string | null
+          image_width: number | null
+          image_height: number | null
+          remaining: number
+          state: string
+        }[]
+      }
+      festival_has_public_shows: { Args: Record<PropertyKey, never>; Returns: boolean }
+      festival_book: {
+        Args: {
+          p_show_id: string
+          p_contact_first_name: string
+          p_contact_last_name: string
+          p_contact_email: string
+          p_contact_city: string
+          p_spectators: Json
+        }
+        Returns: { reservation_id: string; reservation_number: string; remaining: number }[]
+      }
+      festival_my_reservations: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          reservation_id: string
+          reservation_number: string
+          created_at: string
+          show_id: string
+          show_title: string
+          starts_at: string
+          venue: string
+          show_state: string
+          spectators: Json
+        }[]
+      }
+      festival_admin_shows: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          title: string
+          description: string | null
+          starts_at: string
+          duration_minutes: number | null
+          venue: string
+          age_recommendation: string | null
+          price: string | null
+          capacity: number
+          max_per_reservation: number
+          status: "draft" | "published"
+          booking_open: boolean
+          cancelled_at: string | null
+          archived_at: string | null
+          image_path: string | null
+          image_size: number | null
+          image_width: number | null
+          image_height: number | null
+          image_updated_at: string | null
+          created_at: string
+          updated_at: string
+          reservations: number
+          spectators: number
+          adults: number
+          children: number
+          remaining: number
+          state: string
+          last_emailing_at: string | null
+        }[]
+      }
+      festival_deletion_summary: {
+        Args: { p_show_ids: string[] }
+        Returns: {
+          show_id: string
+          title: string
+          starts_at: string
+          reservations: number
+          spectators: number
+          adults: number
+          children: number
+          contacts: number
+          cities: number
+          image_path: string | null
+          image_size: number | null
+        }[]
+      }
+      festival_delete_shows: {
+        Args: { p_show_ids: string[] }
+        Returns: {
+          deleted_shows: number
+          deleted_reservations: number
+          deleted_spectators: number
+          queued_paths: string[]
+        }[]
+      }
+      festival_delete_spectators: {
+        Args: { p_spectator_ids: string[] }
+        Returns: { deleted_spectators: number; deleted_reservations: number }[]
+      }
+      festival_delete_reservations: {
+        Args: { p_reservation_ids: string[] }
+        Returns: { deleted_spectators: number; deleted_reservations: number }[]
+      }
+      festival_clear_show_spectators: {
+        Args: { p_show_ids: string[] }
+        Returns: { deleted_spectators: number; deleted_reservations: number }[]
+      }
+      festival_duplicate_show: { Args: { p_show_id: string }; Returns: string }
+      festival_set_show_image: {
+        Args: { p_show_id: string; p_path: string; p_size: number; p_width: number; p_height: number }
+        Returns: string | null
+      }
+      festival_storage_files: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          name: string
+          size: number
+          created_at: string
+          show_id: string | null
+          show_title: string | null
+          show_archived: boolean | null
+          in_use: boolean
+          pending_cleanup: boolean
+          cleanup_attempts: number
+          cleanup_error: string | null
+        }[]
+      }
+      festival_queue_orphans: { Args: { p_paths: string[] }; Returns: string[] }
+      festival_cleanup_pending: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          path: string
+          reason: string
+          attempts: number
+          last_error: string | null
+          created_at: string
+        }[]
+      }
+      festival_cleanup_report: { Args: { p_paths: string[]; p_error?: string | null }; Returns: string[] }
+      festival_emailing_recipients: {
+        Args: { p_show_id: string }
+        Returns: { email: string; first_name: string; last_name: string }[]
+      }
     }
     Enums: {
       school_class_group: "kindergarten" | "primary" | "teen"

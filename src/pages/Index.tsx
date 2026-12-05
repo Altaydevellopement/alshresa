@@ -1,11 +1,12 @@
 import { DevCredit } from "@/components/layout/DevCredit";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Calendar, Users, Trees, LayoutDashboard } from "lucide-react";
+import { ArrowRight, Calendar, Users, Trees, LayoutDashboard, Theater } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/ui/navbar";
 import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 import { useNavbarData } from "@/components/ui/nav/hooks/useNavbarData";
+import { useFestivalVisible } from "@/hooks/festival/useFestivalPublic";
 
 const FEATURES = [
   {
@@ -27,6 +28,7 @@ const FEATURES = [
 
 const Index = () => {
   const { isAuthenticated } = useNavbarData();
+  const { data: festivalVisible } = useFestivalVisible();
   // Logo officiel (public/images/Logolong.png) s'il est présent, sinon titre texte
   const [logoOk, setLogoOk] = useState(true);
 
@@ -91,6 +93,14 @@ const Index = () => {
                 <Link to="/register">Créer un compte</Link>
               </Button>
             </div>
+          )}
+          {festivalVisible && (
+            <Button asChild size="lg" variant="outline" className="mt-3 w-full bg-card/95 shadow-lg">
+              <Link to="/festival">
+                <Theater aria-hidden="true" />
+                Festival : réserver des places pour les spectacles
+              </Link>
+            </Button>
           )}
           <div className="mt-3 flex justify-center">
             <InstallAppButton size="sm" className="bg-card/95" />

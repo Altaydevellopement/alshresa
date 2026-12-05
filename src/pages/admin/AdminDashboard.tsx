@@ -4,6 +4,7 @@ import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import {
   Baby, Calendar, ClipboardList, ListPlus, Clock, LayoutDashboard, Mail, Megaphone, Palmtree, Users, Gauge, ChevronRight,
+  Theater, Ticket, HardDrive,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState, ErrorState, LoadingState, PageHeader, StatCard } from "@/components/design";
 import { parseDay, todayKey } from "@/hooks/family/useFamilyReservations";
 import { cn } from "@/lib/utils";
+import { FestivalDashboardCard } from "@/components/festival/admin/FestivalDashboardCard";
 
 const count = async (query: PromiseLike<{ count: number | null; error: unknown }>) => {
   const { count: c, error } = await query;
@@ -100,6 +102,9 @@ const QUICK = [
   { to: "/admin/listeattente#ajout", icon: ListPlus, label: "Ajouter en liste d'attente" },
   { to: "/admin/spots/wednesday", icon: Clock, label: "Places mercredis" },
   { to: "/admin/spots/holiday", icon: Clock, label: "Places vacances" },
+  { to: "/admin/festival", icon: Theater, label: "Festival — spectacles" },
+  { to: "/admin/festival/reservations", icon: Ticket, label: "Festival — réservations" },
+  { to: "/admin/festival/storage", icon: HardDrive, label: "Festival — stockage" },
   { to: "/admin/notifications", icon: Megaphone, label: "Notifications" },
   { to: "/admin/authorized-emails", icon: Mail, label: "Emails autorisés" },
 ];
@@ -232,6 +237,8 @@ const AdminDashboard = () => {
           </CardContent>
         </Card>
       </div>
+
+      <FestivalDashboardCard />
     </div>
   );
 };

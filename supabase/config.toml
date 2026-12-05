@@ -28,3 +28,8 @@ verify_jwt = false
 # sans paramètre ni donnée sensible renvoyée.
 [functions.send-push]
 verify_jwt = false
+
+# Emailing du Festival (Administration › Festival) : utilisateur connecté requis,
+# le rôle administrateur est vérifié par la base.
+[functions.festival-emailing]
+verify_jwt = true

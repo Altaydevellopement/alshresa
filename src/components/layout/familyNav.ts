@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, CalendarPlus, Calendar, Palmtree, Users, Baby,
-  Clock, Bell, CalendarDays, UserCircle, FileText, Euro, BookOpen, type LucideIcon,
+  Clock, Bell, CalendarDays, UserCircle, FileText, Euro, BookOpen, Theater, type LucideIcon,
 } from "lucide-react";
 
 export interface NavLinkItem {
@@ -8,7 +8,7 @@ export interface NavLinkItem {
   href: string;
   icon: LucideIcon;
   /** clé de droit : l'entrée est masquée si le droit est absent */
-  requires?: "wednesday" | "rdv";
+  requires?: "wednesday" | "rdv" | "festival";
   badge?: "notifications";
 }
 
@@ -27,6 +27,7 @@ export const FAMILY_NAV: NavGroup[] = [
       { label: "Mercredis", href: "/wednesday-reservations", icon: Calendar, requires: "wednesday" },
       { label: "Vacances scolaires", href: "/holiday-reservations", icon: Palmtree },
       { label: "Club Ado", href: "/teenholiday-reservations", icon: Users },
+      { label: "Festival", href: "/festival-reservations", icon: Theater, requires: "festival" },
     ],
   },
   {

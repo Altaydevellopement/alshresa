@@ -22,12 +22,19 @@ React + Vite + Tailwind/shadcn, base de données **Supabase**, hébergement **Ve
   ex. CM2 → adolescent l'été) ; noms avec apostrophe acceptés.
 - Notifications sur le site (cloche), page « Liste d'attente » pour les familles,
   site plus léger (pages admin chargées à la demande).
+- **Festival** : programme des spectacles et réservation en ligne (avec ou sans compte),
+  entièrement géré depuis *Administration › Festival* : affiches, réservations,
+  exports, emailing et nettoyage du stockage, sans passer par Supabase. Remplace
+  l'ancien livret (`/festival-program` redirige vers `/festival`).
 
 ## Interface (design « Coral Soft »)
 
 - Espace familles : `/dashboard` (accueil après connexion), réservations guidées (mercredis, vacances, Club Ado),
   Mes enfants, Liste d'attente, Notifications, Rendez-vous, Mon compte.
 - Administration : `/admin` (tableau de bord), navigation latérale groupée, `/admin/settings`.
+- Festival : `/festival` (public, et pré-rempli pour les familles connectées),
+  `/festival-reservations` (espace familles), `/admin/festival`,
+  `/admin/festival/reservations`, `/admin/festival/storage`.
 - Design system : tokens dans `src/index.css`, composants communs dans `src/components/design`,
   layouts dans `src/components/layout`. Détails et choix : `docs/refonte-coral-soft.md`.
 
@@ -109,6 +116,39 @@ Les annonces publiées depuis *Administration › Notifications* et les « Place
 de la liste d'attente partent sur les téléphones des familles qui ont activé les
 notifications (bouton sur le tableau de bord, la page Notifications et Mon compte).
 
+### 3 ter. Festival (une seule fois)
+
+1. SQL Editor : exécuter `supabase/migrations/20261205000000_festival.sql`.
+   Le script crée les tables, les règles d'accès et le stockage `festival-images`
+   (public, WebP uniquement, 1 Mo maximum par fichier) avec ses autorisations :
+   tout le monde voit les affiches, seuls les administrateurs les déposent et les suppriment.
+2. Fonction d'emailing (prévenir les spectateurs, par exemple en cas d'annulation) :
+   `npx supabase functions deploy festival-emailing`, ou *Edge Functions → Deploy a new
+   function → Via Editor* : nom `festival-emailing`, coller
+   `supabase/editeur-dashboard/festival-emailing.ts`, **Verify JWT activé**.
+   Elle réutilise les secrets `BREVO_API_KEY`, `EMAIL_FROM` et `EMAIL_TO` (réponses).
+   Aucune clé `service_role` n'est utilisée : la fonction agit avec les droits de
+   l'administrateur connecté.
+
+Ensuite tout se fait dans *Administration › Festival* :
+
+- **Spectacles** : créer, modifier, dupliquer (copie en brouillon avec sa propre affiche),
+  publier, ouvrir ou fermer les réservations, annuler (le spectacle reste visible avec la
+  mention « Annulé », les réservations sont conservées), archiver (masqué du site),
+  supprimer définitivement. La suppression définitive efface le spectacle, ses réservations,
+  spectateurs, coordonnées et son affiche ; elle exige un export Excel ou PDF puis la saisie
+  du mot SUPPRIMER.
+- **Affiches** : choisies depuis l'ordinateur ou le téléphone (JPEG, PNG ou WebP), elles sont
+  converties dans le navigateur en WebP de 1 600 px maximum (environ 100 à 300 Ko, jamais plus
+  de 1 Mo). L'original n'est pas conservé ; l'ancienne affiche est effacée une fois la
+  nouvelle enregistrée.
+- **Réservations** : par réservation ou par spectateur, export Excel/PDF, emailing,
+  suppression d'un ou plusieurs spectateurs ou réservations, ou de tous les spectateurs
+  d'un spectacle. Les places libérées redeviennent aussitôt réservables.
+- **Stockage et maintenance** : espace occupé, images inutilisées, nettoyage. Si une
+  suppression de fichier échoue (coupure réseau…), elle est gardée en attente et
+  retentée automatiquement.
+
 ### 4. Vercel
 
 1. *Add New → Project* → importer ce dépôt GitHub (framework **Vite** détecté).
@@ -141,4 +181,9 @@ select id, email, 'admin' from auth.users where email = 'votre@email.fr';
 | `process_waitlist_slot` | Réservation automatique du premier inscrit (déclenchée à chaque place libérée ou hausse de capacité) |
 | `notifications` | Notifications du site ; `email_status` suivi par la fonction `send-notifications` |
 | `global_settings.waitlist_enabled / waitlist_cutoff_hours` | Activation et délai de clôture de la liste d'attente |
+| `festival_shows`, `festival_reservations`, `festival_spectators` | Festival : spectacles, réservations (contact) et spectateurs nommés (adulte ou enfant, une place chacun) |
+| `festival_book` | Réservation Festival atomique (places restantes, maximum par réservation, spectacle ouvert) |
+| `festival_delete_shows`, `festival_delete_reservations`, `festival_delete_spectators`, `festival_clear_show_spectators` | Suppressions réservées aux administrateurs, vérifiées côté serveur |
+| `festival_storage_cleanup` | Fichiers d'affiches à effacer (remplacées, retirées ou spectacle supprimé) ; vidée au fur et à mesure, retentée en cas d'échec |
+| `festival_emailings` | Historique des emailings Festival (nombre de destinataires, envois, échecs) |
 | `supabase/legacy_migrations/` | Anciennes migrations Lovable (archive, ne pas exécuter) |

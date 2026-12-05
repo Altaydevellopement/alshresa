@@ -23,7 +23,8 @@ const Rdv = lazy(() => import("./pages/Rdv"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const TermsOfOperation = lazy(() => import("./pages/TermsOfOperation"));
 const HolidayProgram = lazy(() => import("./pages/HolidayProgram"));
-const FestivalProgram = lazy(() => import("./pages/FestivalProgram"));
+const Festival = lazy(() => import("./pages/Festival"));
+const FamilyFestival = lazy(() => import("./pages/FamilyFestival"));
 const Prices = lazy(() => import("./pages/Prices"));
 const MyWaitlist = lazy(() => import("./pages/MyWaitlist"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
@@ -53,6 +54,9 @@ const AdminWednesdayReservations = lazy(() => import("./pages/admin/AdminWednesd
 const AdminHolidayReservations = lazy(() => import("./pages/admin/AdminHolidayReservations"));
 const AdminWaitlist = lazy(() => import("./pages/admin/AdminWaitlist"));
 const AdminNotifications = lazy(() => import("./pages/admin/AdminNotifications"));
+const AdminFestivalShows = lazy(() => import("./pages/admin/festival/AdminFestivalShows"));
+const AdminFestivalReservations = lazy(() => import("./pages/admin/festival/AdminFestivalReservations"));
+const AdminFestivalStorage = lazy(() => import("./pages/admin/festival/AdminFestivalStorage"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -83,7 +87,9 @@ const App = () => (
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/terms-of-operation" element={<TermsOfOperation />} />
             <Route path="/holiday-program" element={<HolidayProgram />} />
-            {/* <Route path="/festival-program" element={<FestivalProgram />} /> */}
+            <Route path="/festival" element={<Festival />} />
+            {/* Ancien livret du festival (images) remplacé par le module Festival */}
+            <Route path="/festival-program" element={<Navigate to="/festival" replace />} />
             <Route path="/prices" element={<Prices />} />
             
             {/* Espace familles : toutes les pages partagent le même layout */}
@@ -105,6 +111,7 @@ const App = () => (
               <Route path="/waitlist" element={<MyWaitlist />} />
               <Route path="/notifications" element={<Notifications />} />
               <Route path="/rdv" element={<Rdv />} />
+              <Route path="/festival-reservations" element={<FamilyFestival />} />
             </Route>
 
             {/* Admin routes */}
@@ -136,6 +143,9 @@ const App = () => (
               <Route path="listeattente" element={<AdminWaitlist />} />
               <Route path="notifications" element={<AdminNotifications />} />
               <Route path="settings" element={<AdminSettings />} />
+              <Route path="festival" element={<AdminFestivalShows />} />
+              <Route path="festival/reservations" element={<AdminFestivalReservations />} />
+              <Route path="festival/storage" element={<AdminFestivalStorage />} />
             </Route>
           </Routes>
           </Suspense>
