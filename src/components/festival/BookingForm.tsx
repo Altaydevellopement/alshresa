@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { nanoid } from "nanoid";
 import { Loader2, Plus, Ticket, Trash2, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { bookShow, type SpectatorInput } from "@/lib/festival/api";
-import { errorMessage, plural } from "@/lib/festival/format";
+import { errorMessage, FESTIVAL_CITIES, matchFestivalCity, plural } from "@/lib/festival/format";
 
 export interface BookingShow {
   id: string;
@@ -43,6 +43,7 @@ interface BookingFormProps {
 
 const MANUAL = "manual";
 const CITY_KEY = "festival-last-city";
+const OTHER_CITY = "other";
 
 interface Row {
   id: string;
@@ -58,12 +59,24 @@ const INPUT = "h-9 rounded-md px-2.5 text-[14px] md:h-8 md:text-[13px]";
 
 /** Formulaire de réservation (visiteurs, familles connectées et accueil). */
 export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCancel }: BookingFormProps) => {
+  const initialCity = (defaults?.city ?? (mode !== "admin" ? localStorage.getItem(CITY_KEY) ?? "" : "")).trim();
   const [contact, setContact] = useState(() => ({
     first_name: defaults?.first_name ?? "",
     last_name: defaults?.last_name ?? "",
     email: defaults?.email ?? "",
-    city: defaults?.city ?? (mode !== "admin" ? localStorage.getItem(CITY_KEY) ?? "" : ""),
+    city: matchFestivalCity(initialCity) ?? initialCity,
   }));
+  // Commune choisie dans la liste : l'une des communes, « autre » (saisie libre) ou rien
+  const [cityChoice, setCityChoice] = useState<string>(() =>
+    !initialCity ? "" : matchFestivalCity(initialCity) ?? OTHER_CITY,
+  );
+  const otherCityRef = useRef<HTMLInputElement>(null);
+  const focusOtherCity = useRef(false);
+  const chooseCity = (value: string) => {
+    focusOtherCity.current = value === OTHER_CITY;
+    setCityChoice(value);
+    setContact((c) => ({ ...c, city: value === OTHER_CITY ? (matchFestivalCity(c.city) ? "" : c.city) : value }));
+  };
   const [rows, setRows] = useState<Row[]>([emptyRow()]);
   const [honeypot, setHoneypot] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -88,7 +101,7 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
     first_name: !contact.first_name.trim() ? "Prénom requis" : null,
     last_name: !contact.last_name.trim() ? "Nom requis" : null,
     email: !EMAIL_RE.test(contact.email.trim()) ? "Adresse email valide requise" : null,
-    city: !contact.city.trim() ? "Commune requise" : null,
+    city: !cityChoice ? "Choisissez votre commune" : !contact.city.trim() ? "Indiquez le nom de votre commune" : null,
   };
   const rowError = (r: Row) =>
     !r.first_name.trim() || !r.last_name.trim() ? "Nom et prénom requis" : !r.kind ? "Adulte ou enfant ?" : null;
@@ -166,8 +179,39 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
           </div>
           <div className="space-y-1">
             <Label htmlFor="bk-city" className="text-[12px] font-semibold">Commune</Label>
-            <Input id="bk-city" autoComplete="address-level2" className={INPUT} value={contact.city} maxLength={120}
-              onChange={(e) => setContact((c) => ({ ...c, city: e.target.value }))} />
+            <Select value={cityChoice} onValueChange={chooseCity}>
+              <SelectTrigger id="bk-city" className={cn(INPUT, "w-full")}>
+                <SelectValue placeholder="Choisir une commune" />
+              </SelectTrigger>
+              <SelectContent
+                onCloseAutoFocus={(e) => {
+                  // « Autre commune » : placer directement le curseur dans le champ de saisie
+                  if (focusOtherCity.current) {
+                    e.preventDefault();
+                    focusOtherCity.current = false;
+                    otherCityRef.current?.focus();
+                  }
+                }}
+              >
+                {FESTIVAL_CITIES.map((c) => (
+                  <SelectItem key={c} value={c}>{c}</SelectItem>
+                ))}
+                <SelectItem value={OTHER_CITY}>Autre commune</SelectItem>
+              </SelectContent>
+            </Select>
+            {cityChoice === OTHER_CITY && (
+              <Input
+                ref={otherCityRef}
+                id="bk-city-other"
+                aria-label="Nom de votre commune"
+                placeholder="Nom de votre commune"
+                autoComplete="address-level2"
+                className={INPUT}
+                value={contact.city}
+                maxLength={120}
+                onChange={(e) => setContact((c) => ({ ...c, city: e.target.value }))}
+              />
+            )}
             {err(contactErrors.city)}
           </div>
         </div>

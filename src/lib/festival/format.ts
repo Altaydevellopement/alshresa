@@ -50,6 +50,16 @@ export const asShowState = (s: string): ShowState =>
 
 export const KIND_LABEL = { adult: "Adulte", child: "Enfant" } as const;
 
+/** Communes proposées dans le formulaire de réservation (« Autre commune » permet la saisie libre) */
+export const FESTIVAL_CITIES = ["Amfreville-sous-les-Monts", "Igoville", "Le Manoir-sur-Seine", "Pîtres"] as const;
+
+const normalizeCity = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+
+/** Retrouve l'une des communes de la liste à partir d'une saisie (accents, tirets et majuscules ignorés). */
+export const matchFestivalCity = (s: string): string | null =>
+  FESTIVAL_CITIES.find((c) => normalizeCity(c) === normalizeCity(s)) ?? null;
+
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n > 1 ? many : one}`;
 
 /** Message lisible pour une erreur Supabase / réseau */
