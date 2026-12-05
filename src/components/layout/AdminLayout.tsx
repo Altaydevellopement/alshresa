@@ -4,18 +4,14 @@ import { AppShell } from "./AppShell";
 import { BrandMark } from "./BrandMark";
 import { ADMIN_NAV } from "./adminNav";
 import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
+import { forceSignOut } from "@/lib/forceLocalSignOut";
 
 /** Layout de l'administration (distinct de l'espace familles). */
 export const AdminLayout = () => {
-  // Comportement d'origine : retour vers la page de connexion admin
+  // Déconnexion : retour à la page d'accueil (même si la session avait déjà expiré)
   const handleLogout = async () => {
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      toast.error("Erreur lors de la déconnexion");
-      return;
-    }
-    window.location.href = "/admin-login";
+    await forceSignOut();
+    window.location.replace("/");
   };
   const { data: email } = useQuery({
     queryKey: ["admin-current-email"],
