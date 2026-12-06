@@ -10,21 +10,21 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /* Principal : violet signature, texte blanc (7.2:1) */
-        default: "bg-primary text-primary-foreground shadow-xs hover:bg-primary-hover",
+        /* Principal : violet pastel, texte encre (9.3:1). Aucun violet vif sur les boutons */
+        default: "bg-primary-pastel text-foreground shadow-xs hover:bg-primary-pastel-hover",
         /* Suppression : rouge fonctionnel, discret mais identifiable */
         destructive: "border-destructive/35 bg-card text-destructive hover:bg-destructive-soft hover:border-destructive/60",
-        /* Secondaire : fond blanc, bordure fine, texte violet */
-        outline: "border-border-strong bg-card text-primary-ink hover:bg-hover hover:border-primary-light",
-        secondary: "bg-primary-subtle text-primary-ink hover:bg-primary-light/50",
-        /* Tertiaire : transparent, texte violet, lavande au survol */
-        ghost: "text-primary-ink hover:bg-primary-subtle",
+        /* Secondaire : fond blanc, bordure fine, texte encre */
+        outline: "border-border-strong bg-card text-foreground hover:bg-hover hover:border-primary-light",
+        secondary: "bg-primary-subtle text-foreground hover:bg-primary-light/50",
+        /* Tertiaire : transparent, texte encre, lavande au survol */
+        ghost: "text-foreground hover:bg-primary-subtle",
         link: "h-auto px-0 text-link underline-offset-4 hover:text-link-hover hover:underline",
         /* Accent chaleureux : jaune solaire, texte encre (9.8:1) — appels à l'action secondaires */
         accent: "bg-sun text-foreground shadow-xs hover:bg-sun/85",
-        soft: "bg-hover text-primary-ink hover:bg-primary-subtle",
+        soft: "bg-hover text-foreground hover:bg-primary-subtle",
         // Ancienne variante conservée pour compatibilité
-        glass: "border-border-strong bg-card text-primary-ink hover:bg-hover",
+        glass: "border-border-strong bg-card text-foreground hover:bg-hover",
       },
       size: {
         /* Mobile : cibles ≥ 40 px. Ordinateur : hauteurs pilotées par la densité

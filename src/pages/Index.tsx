@@ -140,7 +140,7 @@ const Index = () => {
                 { label: "Stages créatifs", dot: "bg-coral" },
                 { label: "Multisports", dot: "bg-mint-ink" },
                 { label: "Sorties", dot: "bg-azure-ink" },
-                { label: "Grands jeux", dot: "bg-primary" },
+                { label: "Grands jeux", dot: "bg-blush-ink" },
                 { label: "Repas sur place", dot: "bg-sun-ink" },
               ].map((chip) => (
                 <li key={chip.label} className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-[13px] font-semibold text-foreground shadow-xs">
@@ -207,20 +207,20 @@ const Index = () => {
 
       {/* Contact */}
       <section className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-16" aria-labelledby="contact-title">
-        <div className="relative isolate overflow-hidden rounded-2xl bg-primary px-6 py-8 text-primary-foreground md:px-10 md:py-10">
-          {/* Plus petit sur mobile : ne passe jamais sous le texte blanc */}
-          <span className="absolute -right-10 -top-10 -z-10 h-24 w-24 rounded-full bg-sun sm:-right-12 sm:-top-12 sm:h-44 sm:w-44" aria-hidden="true" />
+        <div className="relative isolate overflow-hidden rounded-2xl bg-lilac px-6 py-8 text-foreground md:px-10 md:py-10">
+          {/* Formes pastel décoratives, plus petites sur mobile pour laisser respirer le texte */}
+          <span className="absolute -right-10 -top-10 -z-10 h-24 w-24 rounded-full bg-azure sm:-right-12 sm:-top-12 sm:h-44 sm:w-44" aria-hidden="true" />
           <span className="absolute -bottom-20 right-32 -z-10 h-36 w-36 rounded-full bg-coral" aria-hidden="true" />
-          <span className="absolute -bottom-6 left-1/2 -z-10 h-16 w-16 rotate-12 rounded-2xl bg-primary-hover" aria-hidden="true" />
+          <span className="absolute -bottom-6 left-1/2 -z-10 h-16 w-16 rotate-12 rounded-2xl bg-mint" aria-hidden="true" />
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-lg">
-              <h2 id="contact-title" className="pr-10 text-2xl font-extrabold text-primary-foreground sm:pr-0 md:text-3xl">Une question ? L'accueil vous répond.</h2>
-              <p className="mt-2 text-[15px] text-primary-foreground/90">
+              <h2 id="contact-title" className="pr-10 text-2xl font-extrabold text-foreground sm:pr-0 md:text-3xl">Une question ? L'accueil vous répond.</h2>
+              <p className="mt-2 text-[15px] text-foreground-secondary">
                 Inscriptions, adresse email autorisée, liste d'attente : le secrétariat de l'Espace des 2 rives vous accompagne.
               </p>
             </div>
             <div className="flex flex-col gap-2.5 sm:flex-row md:flex-col lg:flex-row">
-              <Button asChild size="lg" variant="outline" className="border-transparent bg-card text-primary-ink hover:bg-lavender">
+              <Button asChild size="lg" variant="outline" className="border-transparent bg-card hover:bg-lavender">
                 <a href="mailto:accueil@e2rives.fr">
                   <Mail aria-hidden="true" />
                   accueil@e2rives.fr

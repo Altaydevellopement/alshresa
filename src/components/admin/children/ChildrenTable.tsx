@@ -41,7 +41,7 @@ const RowAction = ({
     className={cn(
       "inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card text-foreground-secondary transition-colors md:h-7 md:w-7",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-40",
-      danger ? "enabled:hover:border-destructive/40 enabled:hover:bg-destructive-soft enabled:hover:text-destructive" : "enabled:hover:border-primary-light enabled:hover:bg-lavender enabled:hover:text-primary-ink",
+      danger ? "enabled:hover:border-destructive/40 enabled:hover:bg-destructive-soft enabled:hover:text-destructive" : "enabled:hover:border-primary-light enabled:hover:bg-lavender enabled:hover:text-foreground",
     )}
   >
     {children}

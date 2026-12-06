@@ -80,8 +80,8 @@ export const HoldToDeleteButton = ({ onConfirm, disabled, children, className }:
       onBlur={cancelSilently}
       onContextMenu={(e) => e.preventDefault()}
       className={cn(
-        "relative isolate inline-flex h-8 select-none items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-lg border border-primary-hover/60 bg-primary px-3 text-[13px] font-semibold text-primary-foreground",
-        "transition-[background-color,transform,box-shadow] duration-160 ease-soft hover:bg-primary-hover motion-safe:active:scale-[0.97]",
+        "relative isolate inline-flex h-8 select-none items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-lg border border-primary-pastel-hover bg-primary-pastel px-3 text-[13px] font-semibold text-foreground",
+        "transition-[background-color,transform,box-shadow] duration-160 ease-soft hover:bg-primary-pastel-hover motion-safe:active:scale-[0.97]",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         "disabled:pointer-events-none disabled:opacity-45 [touch-action:none] [-webkit-touch-callout:none]",
         className,

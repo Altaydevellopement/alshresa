@@ -177,21 +177,21 @@ const Dashboard = () => {
 
       {/* Bento : accueil + activités à réserver */}
       <section className="grid gap-4 lg:grid-cols-12" aria-labelledby="welcome-title">
-        <div className="relative isolate flex flex-col overflow-hidden rounded-2xl bg-primary p-5 text-primary-foreground md:p-6 lg:col-span-5">
-          {/* Plus petit sur mobile : ne passe jamais sous le texte blanc */}
+        <div className="relative isolate flex flex-col overflow-hidden rounded-2xl bg-lilac p-5 text-foreground md:p-6 lg:col-span-5">
+          {/* Formes pastel décoratives, plus petites sur mobile pour laisser respirer le texte */}
           <span className="absolute -right-10 -top-10 -z-10 h-24 w-24 rounded-full bg-sun md:-right-12 md:-top-12 md:h-36 md:w-36" aria-hidden="true" />
-          <span className="absolute -bottom-10 -left-10 -z-10 h-28 w-28 rounded-full bg-coral/90" aria-hidden="true" />
-          <span className="absolute bottom-16 right-6 -z-10 h-14 w-14 rotate-12 rounded-xl bg-primary-hover" aria-hidden="true" />
-          <p className="text-[13px] font-semibold text-primary-foreground/85 capitalize-first">{format(new Date(), "EEEE d MMMM yyyy", { locale: fr })}</p>
-          <h1 id="welcome-title" className="mt-1 pr-16 text-[28px] font-extrabold text-primary-foreground md:text-[32px]">
+          <span className="absolute -bottom-10 -left-10 -z-10 h-28 w-28 rounded-full bg-coral/80" aria-hidden="true" />
+          <span className="absolute -bottom-7 right-1/3 -z-10 h-14 w-14 rotate-12 rounded-xl bg-mint" aria-hidden="true" />
+          <p className="text-[13px] font-semibold text-foreground-secondary capitalize-first">{format(new Date(), "EEEE d MMMM yyyy", { locale: fr })}</p>
+          <h1 id="welcome-title" className="mt-1 pr-16 text-[28px] font-extrabold text-foreground md:text-[32px]">
             {!profile.isLoading && firstName ? `Bonjour ${firstName}` : "Bonjour"}
           </h1>
-          <p className="mt-1 max-w-sm text-sm text-primary-foreground/90">
+          <p className="mt-1 max-w-sm text-sm text-foreground-secondary">
             Retrouvez ici vos enfants, vos réservations, votre liste d'attente et les informations du centre.
           </p>
 
           {/* Prochaine journée réservée */}
-          <div className="mt-5 rounded-xl bg-card p-3.5 text-foreground shadow-md">
+          <div className="mt-5 rounded-xl bg-card p-3.5 text-foreground shadow-sm">
             <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-muted-foreground">Prochaine journée</p>
             {reservations.isLoading ? (
               <LoadingState rows={1} className="mt-2" />
@@ -217,17 +217,17 @@ const Dashboard = () => {
 
           {/* Les 7 prochains jours : pastille sur les journées réservées */}
           <div className="mt-4">
-            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-primary-foreground/80">Les 7 prochains jours</p>
+            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-foreground-secondary">Les 7 prochains jours</p>
             <ol className="grid grid-cols-7 gap-1.5">
               {week.map((d) => (
                 <li
                   key={d.key}
                   className={cn(
                     "flex flex-col items-center rounded-lg py-1.5 leading-tight",
-                    d.kinds.size > 0 ? "bg-card text-foreground" : "bg-primary-hover/70",
+                    d.kinds.size > 0 ? "bg-card text-foreground shadow-xs ring-1 ring-primary-pastel-hover" : "bg-card/50 text-foreground-secondary",
                   )}
                 >
-                  <span className="text-[10px] font-semibold uppercase opacity-80">{format(d.date, "EEE", { locale: fr }).replace(".", "")}</span>
+                  <span className="text-[10px] font-semibold uppercase">{format(d.date, "EEE", { locale: fr }).replace(".", "")}</span>
                   <span className="font-display text-[15px] font-extrabold">{format(d.date, "d")}</span>
                   <span className="mt-0.5 flex h-1.5 gap-0.5" aria-hidden="true">
                     {d.kinds.has("wednesday") && <span className="h-1.5 w-1.5 rounded-full bg-destructive" />}
@@ -240,10 +240,10 @@ const Dashboard = () => {
           </div>
 
           <div className="mt-auto flex flex-wrap items-center gap-2 pt-4 text-xs font-semibold">
-            <span className="rounded-full bg-primary-hover px-2.5 py-1">{plural(upcoming.length, "journée")} à venir</span>
-            <span className="rounded-full bg-primary-hover px-2.5 py-1">{plural(childCount, "enfant")}</span>
-            {waiting.length > 0 && <span className="rounded-full bg-primary-hover px-2.5 py-1">{waiting.length} en liste d'attente</span>}
-            <InstallAppButton size="sm" variant="outline" className="ml-auto border-transparent bg-card text-primary-ink hover:bg-lavender" />
+            <span className="rounded-full bg-card/80 px-2.5 py-1">{plural(upcoming.length, "journée")} à venir</span>
+            <span className="rounded-full bg-card/80 px-2.5 py-1">{plural(childCount, "enfant")}</span>
+            {waiting.length > 0 && <span className="rounded-full bg-card/80 px-2.5 py-1">{waiting.length} en liste d'attente</span>}
+            <InstallAppButton size="sm" variant="outline" className="ml-auto border-transparent bg-card hover:bg-lavender" />
           </div>
         </div>
 

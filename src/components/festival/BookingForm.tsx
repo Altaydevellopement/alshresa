@@ -343,7 +343,7 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
                     onClick={() => updateRow(r.id, { kind: k })}
                     className={cn(
                       "h-full flex-1 rounded-[4px] px-2.5 text-[12px] font-semibold transition-colors disabled:cursor-not-allowed",
-                      r.kind === k ? "bg-primary text-primary-foreground" : "text-foreground-secondary hover:bg-hover",
+                      r.kind === k ? "bg-primary-pastel text-foreground shadow-xs ring-1 ring-inset ring-primary/40" : "text-foreground-secondary hover:bg-hover",
                       fromList && r.kind !== k && "opacity-50",
                     )}
                   >

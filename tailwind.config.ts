@@ -37,6 +37,8 @@ export default {
           ink: "hsl(var(--primary-ink))",
           light: "hsl(var(--primary-light))",
           subtle: "hsl(var(--primary-subtle))",
+          pastel: "hsl(var(--primary-pastel))",
+          "pastel-hover": "hsl(var(--primary-pastel-hover))",
           foreground: "hsl(var(--primary-foreground))",
         },
         link: {
@@ -103,6 +105,7 @@ export default {
           ink: "hsl(var(--primary-ink))",
         },
         lavender: "hsl(var(--lavender))",
+        lilac: "hsl(var(--lilac))",
         sun: {
           DEFAULT: "hsl(var(--sun))",
           soft: "hsl(var(--sun-soft))",

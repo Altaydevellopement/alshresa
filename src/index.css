@@ -45,6 +45,10 @@
     --primary-ink: 258 61% 38%;          /* texte violet sur fonds teintés */
     --primary-light: 257 75% 84%;        /* #C9B8F5 */
     --primary-subtle: 260 78% 95%;       /* lavande #EEE7FC */
+    /* Pastels violets : boutons et grands aplats (pas de violet vif en fond) */
+    --primary-pastel: 258 80% 87%;       /* #D3C3F8 — boutons, texte foncé 9,3:1 */
+    --primary-pastel-hover: 258 72% 82%; /* #C4B0F2 — survol, texte foncé 7,8:1 */
+    --lilac: 259 80% 92%;                /* #E5DAFB — bandeaux et cartes d'accueil */
     --primary-foreground: 0 0% 100%;
     --link: 258 56% 50%;
     --link-hover: 258 61% 38%;
@@ -133,9 +137,9 @@
     --sage: var(--mint);
     --sage-soft: var(--mint-soft);
     --sage-foreground: var(--mint-ink);
-    --button: var(--primary);
-    --button-hover: var(--primary-hover);
-    --button-foreground: var(--primary-foreground);
+    --button: var(--primary-pastel);
+    --button-hover: var(--primary-pastel-hover);
+    --button-foreground: var(--foreground);
     --button-soft: var(--primary-subtle);
     --primary-glow: var(--primary-light);
   }
@@ -262,7 +266,7 @@
   }
 
   /* Anciennes classes neutralisées : aplats, ombres légères (pas de dégradés partout) */
-  .bg-gradient-coral, .bg-gradient-primary, .bg-gradient-accent { background-color: hsl(var(--primary)); }
+  .bg-gradient-coral, .bg-gradient-primary, .bg-gradient-accent { background-color: hsl(var(--primary-pastel)); }
   .bg-gradient-warm, .bg-gradient-hero, .bg-gradient-soft { background-color: hsl(var(--background)); }
   .shadow-soft, .shadow-glow, .shadow-coral { box-shadow: var(--shadow-sm); }
   .shadow-elegant { box-shadow: var(--shadow-md); }

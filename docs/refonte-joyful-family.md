@@ -30,8 +30,10 @@ Chaque couleur d'accent existe en trois teintes : `DEFAULT` (vive, pour les form
 
 | Rôle | Jeton Tailwind | Valeur |
 | --- | --- | --- |
-| Violet principal | `primary`, `grape` | #6338C5 |
-| Violet foncé (survol, texte d'accent) | `primary-hover`, `primary-ink`, `grape-dark` | #49259B |
+| Violet principal (texte d'accent, liens, focus, indicateurs d'état) | `primary`, `grape` | #6338C5 |
+| Violet foncé (texte d'accent sur fond lavande) | `primary-hover`, `primary-ink`, `grape-dark` | #49259B |
+| Violet pastel (boutons principaux) | `primary-pastel` / `primary-pastel-hover` | #D3C3F8 / #C4B0F2 |
+| Lilas (carte d'accueil, bandeaux) | `lilac` | #E5DAFB |
 | Lavande | `lavender`, `primary-subtle` | #EEE7FC |
 | Jaune | `sun` / `sun-soft` / `sun-ink` | #FFC94D / #FFF4D6 / #8A5A00 |
 | Corail | `coral` / `coral-soft` / `coral-ink` | #FF856C / #FFEBE5 / #B3371E |
@@ -47,6 +49,13 @@ Chaque couleur d'accent existe en trois teintes : `DEFAULT` (vive, pour les form
 Couleurs fonctionnelles (états) : succès #1E7A55, avertissement #8A5A00, information #1C5F94,
 erreur #C0392B, chacune avec un fond `-subtle`.
 
+**Pas de violet vif en aplat.** Le violet #6338C5 et le violet foncé #49259B ne servent jamais de fond
+(ni grands blocs, ni boutons, ni pastilles) : les boutons principaux sont en violet pastel avec un texte
+encre, les boutons secondaires en blanc avec un texte encre, et les grands blocs en lilas ou dans les
+autres pastels. Le violet reste pour quelques textes d'accent, les liens, l'anneau de focus et les
+indicateurs d'état (case cochée, interrupteur, étape franchie, jour sélectionné), qui doivent rester
+nettement visibles.
+
 Le blanc domine ; les pastels servent de fond aux cartes d'activités, et chaque activité garde
 sa couleur (mercredis ciel, vacances jaune, Club Ado violet, Festival corail, informations menthe).
 Les avatars d'enfants reçoivent une couleur stable calculée à partir du nom (`toneFor` dans
@@ -58,7 +67,8 @@ Les avatars d'enfants reçoivent une couleur stable calculée à partir du nom (
 | --- | --- |
 | Texte sur fond de page | 14,3 |
 | Texte secondaire sur blanc | 5,7 à 6,4 |
-| Blanc sur violet principal | 7,2 |
+| Texte sur violet pastel (boutons) | 9,3 (survol 7,8) |
+| Texte sur lilas | 11,3 (texte secondaire 4,8) |
 | Violet foncé sur lavande | 8,6 |
 | Texte sur jaune (boutons « accent ») | 9,8 |
 | Texte sur corail (pastilles de compteur) | 6,3 |
@@ -70,8 +80,7 @@ Les avatars d'enfants reçoivent une couleur stable calculée à partir du nom (
 | Erreur sur blanc | 5,5 |
 
 Le blanc n'est jamais posé sur les couleurs vives claires (jaune, menthe, ciel, rose, corail) :
-le texte y est toujours foncé. Les formes décoratives des bandeaux violets sont réduites sur mobile
-pour ne jamais passer sous un texte blanc. Le mode `prefers-contrast: more` est conservé.
+le texte y est toujours foncé. Le mode `prefers-contrast: more` est conservé.
 
 ## 3. Typographie
 
@@ -173,7 +182,8 @@ Sur mobile, l'administration garde des cibles tactiles confortables.
 ## 7. Réalisé en phase 1
 
 - Jetons de couleur, typographie, densité (`src/index.css`, `tailwind.config.ts`).
-- Composants de base harmonisés : `button` (variante `accent` jaune), `badge` (variantes pastel),
+- Composants de base harmonisés : `button` (principal violet pastel, `accent` jaune, textes encre),
+  `badge` (variantes pastel),
   `table`, `input`, `select`, `alert`.
 - Bibliothèque de pictogrammes et composant `IllustratedIcon`.
 - Navigation illustrée publique, familles et administration (`AppShell`, `BrandMark`, `navbar`).
