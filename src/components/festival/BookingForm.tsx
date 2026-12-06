@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { nanoid } from "nanoid";
-import { AlertTriangle, Loader2, Plus, Ticket, Trash2, UserRound } from "lucide-react";
+import { AlertTriangle, ListChecks, Loader2, Plus, Ticket, Trash2, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { bookShow, DuplicateBookingError, type SpectatorInput } from "@/lib/festival/api";
 import { errorMessage, FESTIVAL_CITIES, matchFestivalCity, nameKey, plural } from "@/lib/festival/format";
@@ -41,7 +41,10 @@ interface BookingFormProps {
   onCancel?: () => void;
 }
 
+/** Valeur de la liste déroulante « Autre nom » : saisie libre du prénom et du nom */
 const MANUAL = "manual";
+/** Aucune personne encore choisie dans la liste déroulante */
+const UNCHOSEN = "";
 const CITY_KEY = "festival-last-city";
 const OTHER_CITY = "other";
 
@@ -53,7 +56,7 @@ interface Row {
   kind: "adult" | "child" | "";
 }
 
-const emptyRow = (): Row => ({ id: nanoid(6), person: MANUAL, first_name: "", last_name: "", kind: "" });
+const emptyRow = (person: string = MANUAL): Row => ({ id: nanoid(6), person, first_name: "", last_name: "", kind: "" });
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const INPUT = "h-9 rounded-md px-2.5 text-[14px] md:h-8 md:text-[13px]";
 
@@ -77,7 +80,10 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
     setCityChoice(value);
     setContact((c) => ({ ...c, city: value === OTHER_CITY ? (matchFestivalCity(c.city) ? "" : c.city) : value }));
   };
-  const [rows, setRows] = useState<Row[]>([emptyRow()]);
+  // Familles connectées : chaque spectateur se choisit dans la liste de la famille, ou « Autre nom »
+  const useList = mode === "family" && people.length > 0;
+  const [rows, setRows] = useState<Row[]>(() => [emptyRow(useList ? UNCHOSEN : MANUAL)]);
+  const focusFirstName = useRef<string | null>(null);
   // Pseudo : proposé quand une réservation existe déjà au même nom, prénom et commune
   const [nickname, setNickname] = useState("");
   const [duplicate, setDuplicate] = useState<{ key: string; nickname: string } | null>(null);
@@ -95,8 +101,10 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
   const updateRow = (id: string, patch: Partial<Row>) => setRows((rs) => rs.map((r) => (r.id === id ? { ...r, ...patch } : r)));
 
   const choosePerson = (id: string, key: string) => {
-    if (key === MANUAL) {
-      updateRow(id, { person: MANUAL, first_name: "", last_name: "", kind: "" });
+    if (key === MANUAL || key === UNCHOSEN) {
+      // « Autre nom » : la liste laisse la place aux champs Prénom et Nom
+      focusFirstName.current = key === MANUAL ? id : null;
+      updateRow(id, { person: key, first_name: "", last_name: "", kind: "" });
       return;
     }
     const p = peopleByKey.get(key);
@@ -127,7 +135,13 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
     city: !cityChoice ? "Choisissez votre commune" : !contact.city.trim() ? "Indiquez le nom de votre commune" : null,
   };
   const rowError = (r: Row) =>
-    !r.first_name.trim() || !r.last_name.trim() ? "Nom et prénom requis" : !r.kind ? "Adulte ou enfant ?" : null;
+    r.person === UNCHOSEN
+      ? "Choisissez une personne dans la liste, ou « Autre nom »"
+      : !r.first_name.trim() || !r.last_name.trim()
+        ? "Nom et prénom requis"
+        : !r.kind
+          ? "Adulte ou enfant ?"
+          : null;
   const hasErrors = Object.values(contactErrors).some(Boolean) || !!nicknameError || rows.some((r) => rowError(r));
 
   const submit = async () => {
@@ -166,7 +180,7 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
   const err = (msg: string | null) =>
     submitted && msg ? <p className="text-[12px] text-destructive" role="alert">{msg}</p> : null;
 
-  const usedPeople = new Set(rows.map((r) => r.person).filter((k) => k !== MANUAL));
+  const usedPeople = new Set(rows.map((r) => r.person).filter((k) => k !== MANUAL && k !== UNCHOSEN));
 
   return (
     <form
@@ -302,89 +316,120 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
             {rows.length} / {plural(maxSeats, "place")} maximum
           </span>
         </legend>
-        {mode === "family" && people.length > 0 && (
+        {useList && (
           <p className="text-[12px] text-muted-foreground">
-            Choisissez une personne de votre famille dans la liste (adulte ou enfant est indiqué automatiquement), ou saisissez un nom.
+            Choisissez une personne de votre famille dans la liste (adulte ou enfant est indiqué automatiquement).
+            Pour quelqu'un d'autre, choisissez « Autre nom » et saisissez son prénom et son nom.
           </p>
         )}
 
         <ul className="space-y-2">
           {rows.map((r, index) => {
             const fromList = r.person !== MANUAL;
+            const showSelect = useList && r.person !== MANUAL;
+            const kindToggle = (
+              <div
+                role="radiogroup"
+                aria-label={`Adulte ou enfant, spectateur ${index + 1}`}
+                className="inline-flex h-9 items-center rounded-md border border-border bg-card p-0.5 md:h-8"
+              >
+                {(["adult", "child"] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    role="radio"
+                    aria-checked={r.kind === k}
+                    disabled={fromList}
+                    onClick={() => updateRow(r.id, { kind: k })}
+                    className={cn(
+                      "h-full flex-1 rounded-[4px] px-2.5 text-[12px] font-semibold transition-colors disabled:cursor-not-allowed",
+                      r.kind === k ? "bg-primary text-primary-foreground" : "text-foreground-secondary hover:bg-hover",
+                      fromList && r.kind !== k && "opacity-50",
+                    )}
+                  >
+                    {k === "adult" ? "Adulte" : "Enfant"}
+                  </button>
+                ))}
+              </div>
+            );
             return (
               <li key={r.id} className="rounded-md border border-border/80 bg-surface/30 p-2">
-                <div className="mb-1.5 flex items-center justify-between">
+                <div className="mb-1.5 flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 text-[12px] font-semibold text-foreground-secondary">
                     <UserRound className="h-3.5 w-3.5" aria-hidden="true" /> Spectateur {index + 1}
                   </span>
-                  {rows.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => setRows((rs) => rs.filter((x) => x.id !== r.id))}
-                      className="inline-flex h-7 items-center gap-1 rounded-md px-1.5 text-[12px] text-destructive hover:bg-destructive-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      aria-label={`Retirer le spectateur ${index + 1}`}
-                    >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Retirer
-                    </button>
-                  )}
+                  <span className="flex items-center gap-1">
+                    {useList && r.person === MANUAL && (
+                      <button
+                        type="button"
+                        onClick={() => choosePerson(r.id, UNCHOSEN)}
+                        className="inline-flex h-7 items-center gap-1 rounded-md px-1.5 text-[12px] text-link hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        aria-label={`Choisir le spectateur ${index + 1} dans la liste de la famille`}
+                      >
+                        <ListChecks className="h-3.5 w-3.5" aria-hidden="true" /> Liste de la famille
+                      </button>
+                    )}
+                    {rows.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setRows((rs) => rs.filter((x) => x.id !== r.id))}
+                        className="inline-flex h-7 items-center gap-1 rounded-md px-1.5 text-[12px] text-destructive hover:bg-destructive-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        aria-label={`Retirer le spectateur ${index + 1}`}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Retirer
+                      </button>
+                    )}
+                  </span>
                 </div>
-                <div className={cn("grid gap-2", mode === "family" && people.length ? "sm:grid-cols-[1.2fr_1fr_1fr_auto]" : "sm:grid-cols-[1fr_1fr_auto]")}>
-                  {mode === "family" && people.length > 0 && (
+                {showSelect ? (
+                  <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
                     <Select value={r.person} onValueChange={(v) => choosePerson(r.id, v)}>
                       <SelectTrigger className={cn(INPUT, "w-full")} aria-label={`Personne pour le spectateur ${index + 1}`}>
-                        <SelectValue />
+                        <SelectValue placeholder="Choisir une personne" />
                       </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value={MANUAL}>Saisir un nom</SelectItem>
+                      <SelectContent
+                        onCloseAutoFocus={(e) => {
+                          // « Autre nom » : placer le curseur dans le champ Prénom
+                          if (focusFirstName.current === r.id) {
+                            e.preventDefault();
+                            focusFirstName.current = null;
+                            document.getElementById(`sp-first-${r.id}`)?.focus();
+                          }
+                        }}
+                      >
                         {people.map((p) => (
                           <SelectItem key={p.key} value={p.key} disabled={usedPeople.has(p.key) && r.person !== p.key}>
                             {p.first_name} {p.last_name} · {p.kind === "child" ? "Enfant" : "Adulte"}
                           </SelectItem>
                         ))}
+                        <SelectSeparator />
+                        <SelectItem value={MANUAL}>Autre nom</SelectItem>
                       </SelectContent>
                     </Select>
-                  )}
-                  <Input
-                    aria-label={`Prénom du spectateur ${index + 1}`}
-                    placeholder="Prénom"
-                    className={INPUT}
-                    value={r.first_name}
-                    maxLength={100}
-                    readOnly={fromList}
-                    onChange={(e) => updateRow(r.id, { first_name: e.target.value })}
-                  />
-                  <Input
-                    aria-label={`Nom du spectateur ${index + 1}`}
-                    placeholder="Nom"
-                    className={INPUT}
-                    value={r.last_name}
-                    maxLength={100}
-                    readOnly={fromList}
-                    onChange={(e) => updateRow(r.id, { last_name: e.target.value })}
-                  />
-                  <div
-                    role="radiogroup"
-                    aria-label={`Adulte ou enfant, spectateur ${index + 1}`}
-                    className="inline-flex h-9 items-center rounded-md border border-border bg-card p-0.5 md:h-8"
-                  >
-                    {(["adult", "child"] as const).map((k) => (
-                      <button
-                        key={k}
-                        type="button"
-                        role="radio"
-                        aria-checked={r.kind === k}
-                        disabled={fromList}
-                        onClick={() => updateRow(r.id, { kind: k })}
-                        className={cn(
-                          "h-full flex-1 rounded-[4px] px-2.5 text-[12px] font-semibold transition-colors disabled:cursor-not-allowed",
-                          r.kind === k ? "bg-primary text-primary-foreground" : "text-foreground-secondary hover:bg-hover",
-                        )}
-                      >
-                        {k === "adult" ? "Adulte" : "Enfant"}
-                      </button>
-                    ))}
+                    {kindToggle}
                   </div>
-                </div>
+                ) : (
+                  <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
+                    <Input
+                      id={`sp-first-${r.id}`}
+                      aria-label={`Prénom du spectateur ${index + 1}`}
+                      placeholder="Prénom"
+                      className={INPUT}
+                      value={r.first_name}
+                      maxLength={100}
+                      onChange={(e) => updateRow(r.id, { first_name: e.target.value })}
+                    />
+                    <Input
+                      aria-label={`Nom du spectateur ${index + 1}`}
+                      placeholder="Nom"
+                      className={INPUT}
+                      value={r.last_name}
+                      maxLength={100}
+                      onChange={(e) => updateRow(r.id, { last_name: e.target.value })}
+                    />
+                    {kindToggle}
+                  </div>
+                )}
                 {err(rowError(r))}
               </li>
             );
@@ -396,7 +441,7 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
           variant="outline"
           className="h-8 rounded-md px-2.5 text-[13px] md:h-8"
           disabled={rows.length >= maxSeats}
-          onClick={() => setRows((rs) => [...rs, emptyRow()])}
+          onClick={() => setRows((rs) => [...rs, emptyRow(useList ? UNCHOSEN : MANUAL)])}
         >
           <Plus aria-hidden="true" /> Ajouter un spectateur
         </Button>
