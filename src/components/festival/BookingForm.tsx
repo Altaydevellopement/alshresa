@@ -1,13 +1,13 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { nanoid } from "nanoid";
-import { Loader2, Plus, Ticket, Trash2, UserRound } from "lucide-react";
+import { AlertTriangle, Loader2, Plus, Ticket, Trash2, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { bookShow, type SpectatorInput } from "@/lib/festival/api";
-import { errorMessage, FESTIVAL_CITIES, matchFestivalCity, plural } from "@/lib/festival/format";
+import { bookShow, DuplicateBookingError, type SpectatorInput } from "@/lib/festival/api";
+import { errorMessage, FESTIVAL_CITIES, matchFestivalCity, nameKey, plural } from "@/lib/festival/format";
 
 export interface BookingShow {
   id: string;
@@ -78,6 +78,12 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
     setContact((c) => ({ ...c, city: value === OTHER_CITY ? (matchFestivalCity(c.city) ? "" : c.city) : value }));
   };
   const [rows, setRows] = useState<Row[]>([emptyRow()]);
+  // Pseudo : proposé quand une réservation existe déjà au même nom, prénom et commune
+  const [nickname, setNickname] = useState("");
+  const [duplicate, setDuplicate] = useState<{ key: string; nickname: string } | null>(null);
+  const [retried, setRetried] = useState(false);
+  const duplicateRef = useRef<HTMLDivElement>(null);
+  const nicknameRef = useRef<HTMLInputElement>(null);
   const [honeypot, setHoneypot] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -97,6 +103,23 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
     if (p) updateRow(id, { person: key, first_name: p.first_name, last_name: p.last_name, kind: p.kind });
   };
 
+  const identityKey = [contact.first_name, contact.last_name, contact.city].map(nameKey).join("|");
+  // Le message disparaît si la personne corrige son nom, son prénom ou sa commune
+  const activeDuplicate = duplicate && duplicate.key === identityKey ? duplicate : null;
+  const showNickname = !!activeDuplicate || nickname.trim() !== "";
+  const nicknameError =
+    activeDuplicate && nameKey(nickname) === nameKey(activeDuplicate.nickname)
+      ? activeDuplicate.nickname
+        ? "Ce pseudo est déjà utilisé : choisissez-en un autre"
+        : "Ajoutez un pseudo pour vous distinguer"
+      : null;
+
+  useEffect(() => {
+    if (!duplicate) return;
+    duplicateRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    nicknameRef.current?.focus({ preventScroll: true });
+  }, [duplicate]);
+
   const contactErrors = {
     first_name: !contact.first_name.trim() ? "Prénom requis" : null,
     last_name: !contact.last_name.trim() ? "Nom requis" : null,
@@ -105,11 +128,12 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
   };
   const rowError = (r: Row) =>
     !r.first_name.trim() || !r.last_name.trim() ? "Nom et prénom requis" : !r.kind ? "Adulte ou enfant ?" : null;
-  const hasErrors = Object.values(contactErrors).some(Boolean) || rows.some((r) => rowError(r));
+  const hasErrors = Object.values(contactErrors).some(Boolean) || !!nicknameError || rows.some((r) => rowError(r));
 
   const submit = async () => {
     setSubmitted(true);
     setError(null);
+    if (activeDuplicate) setRetried(true);
     if (hasErrors || rows.length === 0) return;
     if (honeypot) return; // robot
     if (rows.length > maxSeats) {
@@ -124,10 +148,15 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
         kind: r.kind as "adult" | "child",
         child_id: r.person !== MANUAL ? peopleByKey.get(r.person)?.child_id ?? null : null,
       }));
-      const res = await bookShow({ showId: show.id, contact, spectators });
+      const res = await bookShow({ showId: show.id, contact: { ...contact, nickname }, spectators });
       if (mode !== "admin") localStorage.setItem(CITY_KEY, contact.city.trim());
       onSuccess({ reservation_number: res.reservation_number, remaining: res.remaining, email: contact.email.trim(), spectators });
     } catch (e) {
+      if (e instanceof DuplicateBookingError) {
+        setDuplicate({ key: identityKey, nickname: nickname.trim() });
+        setRetried(false);
+        return;
+      }
       setError(errorMessage(e, "La réservation n'a pas pu être enregistrée."));
     } finally {
       setSending(false);
@@ -216,6 +245,55 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
           </div>
         </div>
       </fieldset>
+
+      {showNickname && (
+        <div
+          ref={duplicateRef}
+          role={activeDuplicate ? "alert" : undefined}
+          className={cn(
+            "space-y-2 rounded-md px-3 py-2.5 text-[13px]",
+            activeDuplicate ? "border border-warning/30 bg-warning-soft" : "bg-surface/60",
+          )}
+        >
+          {activeDuplicate && (
+            <>
+              <p className="flex items-start gap-1.5 font-semibold text-warning">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                {activeDuplicate.nickname
+                  ? `Le pseudo « ${activeDuplicate.nickname} » est déjà utilisé avec ce nom`
+                  : mode === "admin"
+                    ? "Une réservation existe déjà à ce nom pour ce spectacle"
+                    : "Vous avez déjà une réservation à votre nom pour ce spectacle"}
+              </p>
+              <p className="text-foreground-secondary">
+                {mode === "admin"
+                  ? `Une réservation au nom de ${contact.first_name.trim()} ${contact.last_name.trim()} (${contact.city.trim()}) a déjà été enregistrée : la même personne ne peut pas réserver deux fois.`
+                  : `Une réservation au nom de ${contact.first_name.trim()} ${contact.last_name.trim()} (${contact.city.trim()}) a déjà été effectuée : il n'est pas possible de réserver une deuxième fois. Pour modifier votre réservation, contactez le secrétariat.`}
+              </p>
+              <p className="text-foreground">
+                {mode === "admin"
+                  ? "S'il s'agit d'un homonyme (même nom et prénom dans la même commune), ajoutez un pseudo pour le distinguer, puis validez à nouveau."
+                  : "Une autre personne de votre commune porte les mêmes nom et prénom que vous ? Ajoutez un pseudo pour vous distinguer, puis cliquez à nouveau sur « Réserver »."}
+              </p>
+            </>
+          )}
+          <div className="space-y-1 sm:max-w-xs">
+            <Label htmlFor="bk-nickname" className="text-[12px] font-semibold">Pseudo</Label>
+            <Input
+              ref={nicknameRef}
+              id="bk-nickname"
+              className={cn(INPUT, "bg-card")}
+              value={nickname}
+              maxLength={50}
+              placeholder="Ex. Jean du Moulin"
+              onChange={(e) => setNickname(e.target.value)}
+            />
+            {retried && nicknameError ? (
+              <p className="text-[12px] text-destructive" role="alert">{nicknameError}</p>
+            ) : null}
+          </div>
+        </div>
+      )}
 
       <fieldset className="space-y-2">
         <legend className="mb-1 flex w-full items-baseline justify-between gap-2 text-[13px] font-bold">

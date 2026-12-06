@@ -118,10 +118,13 @@ notifications (bouton sur le tableau de bord, la page Notifications et Mon compt
 
 ### 3 ter. Festival (une seule fois)
 
-1. SQL Editor : exécuter `supabase/migrations/20261205000000_festival.sql`.
-   Le script crée les tables, les règles d'accès et le stockage `festival-images`
+1. SQL Editor : exécuter `supabase/migrations/20261205000000_festival.sql`, puis
+   `supabase/migrations/20261206000000_festival_doublons.sql`.
+   Le premier script crée les tables, les règles d'accès et le stockage `festival-images`
    (public, WebP uniquement, 1 Mo maximum par fichier) avec ses autorisations :
    tout le monde voit les affiches, seuls les administrateurs les déposent et les suppriment.
+   Le second interdit les réservations en double (même nom, prénom et commune pour un même
+   spectacle) ; deux homonymes se distinguent par un pseudo, proposé par le formulaire.
 2. Fonction d'emailing (prévenir les spectateurs, par exemple en cas d'annulation) :
    `npx supabase functions deploy festival-emailing`, ou *Edge Functions → Deploy a new
    function → Via Editor* : nom `festival-emailing`, coller
@@ -182,7 +185,7 @@ select id, email, 'admin' from auth.users where email = 'votre@email.fr';
 | `notifications` | Notifications du site ; `email_status` suivi par la fonction `send-notifications` |
 | `global_settings.waitlist_enabled / waitlist_cutoff_hours` | Activation et délai de clôture de la liste d'attente |
 | `festival_shows`, `festival_reservations`, `festival_spectators` | Festival : spectacles, réservations (contact) et spectateurs nommés (adulte ou enfant, une place chacun) |
-| `festival_book` | Réservation Festival atomique (places restantes, maximum par réservation, spectacle ouvert) |
+| `festival_book` | Réservation Festival atomique (places restantes, maximum par réservation, spectacle ouvert, pas de doublon nom + prénom + commune + pseudo) |
 | `festival_delete_shows`, `festival_delete_reservations`, `festival_delete_spectators`, `festival_clear_show_spectators` | Suppressions réservées aux administrateurs, vérifiées côté serveur |
 | `festival_storage_cleanup` | Fichiers d'affiches à effacer (remplacées, retirées ou spectacle supprimé) ; vidée au fur et à mesure, retentée en cas d'échec |
 | `festival_emailings` | Historique des emailings Festival (nombre de destinataires, envois, échecs) |

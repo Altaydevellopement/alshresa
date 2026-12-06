@@ -264,26 +264,32 @@ export interface SpectatorInput {
 
 export interface BookingInput {
   showId: string;
-  contact: { first_name: string; last_name: string; email: string; city: string };
+  contact: { first_name: string; last_name: string; email: string; city: string; nickname?: string };
   spectators: SpectatorInput[];
 }
 
+/** Une réservation existe déjà pour ce spectacle au même nom, prénom et commune (et pseudo). */
+export class DuplicateBookingError extends Error {}
+
 export const bookShow = async (input: BookingInput) => {
-  const rows = unwrap(
-    await supabase.rpc("festival_book", {
-      p_show_id: input.showId,
-      p_contact_first_name: input.contact.first_name.trim(),
-      p_contact_last_name: input.contact.last_name.trim(),
-      p_contact_email: input.contact.email.trim(),
-      p_contact_city: input.contact.city.trim(),
-      p_spectators: input.spectators.map((s) => ({
-        first_name: s.first_name.trim(),
-        last_name: s.last_name.trim(),
-        kind: s.kind,
-        child_id: s.child_id ?? null,
-      })),
-    }),
-  );
+  const nickname = input.contact.nickname?.trim();
+  const res = await supabase.rpc("festival_book", {
+    p_show_id: input.showId,
+    p_contact_first_name: input.contact.first_name.trim(),
+    p_contact_last_name: input.contact.last_name.trim(),
+    p_contact_email: input.contact.email.trim(),
+    p_contact_city: input.contact.city.trim(),
+    // Envoyé seulement s'il est rempli
+    ...(nickname ? { p_contact_nickname: nickname } : {}),
+    p_spectators: input.spectators.map((s) => ({
+      first_name: s.first_name.trim(),
+      last_name: s.last_name.trim(),
+      kind: s.kind,
+      child_id: s.child_id ?? null,
+    })),
+  });
+  if (res.error?.hint === "festival_duplicate") throw new DuplicateBookingError(res.error.message);
+  const rows = unwrap(res);
   const r = rows?.[0];
   if (!r) throw new Error("La réservation n'a pas pu être confirmée.");
   return r;

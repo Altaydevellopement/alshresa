@@ -50,15 +50,27 @@ export const asShowState = (s: string): ShowState =>
 
 export const KIND_LABEL = { adult: "Adulte", child: "Enfant" } as const;
 
+/** « Nom Prénom » de la personne qui réserve, suivi de son pseudo éventuel */
+export const contactName = (
+  r: { contact_first_name: string; contact_last_name: string; contact_nickname?: string | null },
+  order: "last-first" | "first-last" = "last-first",
+) => {
+  const name = order === "last-first"
+    ? `${r.contact_last_name} ${r.contact_first_name}`
+    : `${r.contact_first_name} ${r.contact_last_name}`;
+  return r.contact_nickname ? `${name} « ${r.contact_nickname} »` : name;
+};
+
 /** Communes proposées dans le formulaire de réservation (« Autre commune » permet la saisie libre) */
 export const FESTIVAL_CITIES = ["Amfreville-sous-les-Monts", "Igoville", "Le Manoir-sur-Seine", "Pîtres"] as const;
 
-const normalizeCity = (s: string) =>
-  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+/** Forme comparable d'un nom ou d'une commune (accents, majuscules, espaces et tirets ignorés) */
+export const nameKey = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 /** Retrouve l'une des communes de la liste à partir d'une saisie (accents, tirets et majuscules ignorés). */
 export const matchFestivalCity = (s: string): string | null =>
-  FESTIVAL_CITIES.find((c) => normalizeCity(c) === normalizeCity(s)) ?? null;
+  FESTIVAL_CITIES.find((c) => nameKey(c) === nameKey(s)) ?? null;
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n > 1 ? many : one}`;
 

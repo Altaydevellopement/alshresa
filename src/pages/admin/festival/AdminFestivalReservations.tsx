@@ -22,7 +22,7 @@ import {
   type AdminShow, type Reservation, type Spectator,
 } from "@/lib/festival/api";
 import { exportReservationsExcel, exportReservationsPdf } from "@/lib/festival/export";
-import { asShowState, errorMessage, formatDay, formatShowDate, formatShowDateShort, KIND_LABEL, plural } from "@/lib/festival/format";
+import { asShowState, contactName, errorMessage, formatDay, formatShowDate, formatShowDateShort, KIND_LABEL, plural } from "@/lib/festival/format";
 import { BookingForm } from "@/components/festival/BookingForm";
 import { DeletionDialog } from "@/components/festival/admin/DeletionDialog";
 import { EmailingDialog } from "@/components/festival/admin/EmailingDialog";
@@ -98,7 +98,7 @@ const AdminFestivalReservations = () => {
     const list = reservations.data ?? [];
     if (!q) return list;
     return list.filter((r) =>
-      [r.reservation_number, r.contact_first_name, r.contact_last_name, r.contact_email, r.contact_city,
+      [r.reservation_number, r.contact_first_name, r.contact_last_name, r.contact_nickname ?? "", r.contact_email, r.contact_city,
         ...r.festival_spectators.flatMap((s) => [s.first_name, s.last_name])]
         .join(" ")
         .toLowerCase()
@@ -110,7 +110,7 @@ const AdminFestivalReservations = () => {
     const list = (reservations.data ?? []).flatMap((r) => r.festival_spectators.map((s) => ({ ...s, reservation: r })));
     const filtered = q
       ? list.filter((s) =>
-          [s.first_name, s.last_name, s.reservation.reservation_number, s.reservation.contact_last_name, s.reservation.contact_city]
+          [s.first_name, s.last_name, s.reservation.reservation_number, s.reservation.contact_last_name, s.reservation.contact_nickname ?? "", s.reservation.contact_city]
             .join(" ")
             .toLowerCase()
             .includes(q),
@@ -375,7 +375,12 @@ const AdminFestivalReservations = () => {
                               </td>
                               <td className="px-2 py-2 align-top font-mono text-[12px]">{r.reservation_number}</td>
                               <td className="px-2 py-2 align-top">
-                                <span className="block font-semibold">{r.contact_last_name} {r.contact_first_name}</span>
+                                <span className="block font-semibold">
+                                  {r.contact_last_name} {r.contact_first_name}
+                                  {r.contact_nickname && (
+                                    <span className="ml-1 font-normal text-foreground-secondary">« {r.contact_nickname} »</span>
+                                  )}
+                                </span>
                                 <a href={`mailto:${r.contact_email}`} className="block max-w-[220px] truncate text-[12px] text-muted-foreground hover:text-primary-ink hover:underline">
                                   {r.contact_email}
                                 </a>
@@ -443,7 +448,7 @@ const AdminFestivalReservations = () => {
                               <td className="px-2">{s.first_name}</td>
                               <td className="px-2"><KindTag kind={s.kind} /></td>
                               <td className="px-2 font-mono text-[12px]">{s.reservation.reservation_number}</td>
-                              <td className="px-2 text-[12px]">{s.reservation.contact_last_name} {s.reservation.contact_first_name}</td>
+                              <td className="px-2 text-[12px]">{contactName(s.reservation)}</td>
                               <td className="px-2 text-[12px]">{s.reservation.contact_city}</td>
                               <td className="px-3 text-right sticky right-0 bg-card shadow-[-8px_0_8px_-8px_rgba(0,0,0,0.12)] xl:static xl:bg-transparent xl:shadow-none">
                                 <RowAction label="Supprimer ce spectateur" tone="danger" onClick={() => askDeleteSpectators([s.id])}>

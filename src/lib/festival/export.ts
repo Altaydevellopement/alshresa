@@ -4,7 +4,7 @@ import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { format } from "date-fns";
 import type { Reservation } from "./api";
-import { formatShowDateShort, formatDay, KIND_LABEL } from "./format";
+import { contactName, formatShowDateShort, formatDay, KIND_LABEL } from "./format";
 
 export interface ExportShow {
   id: string;
@@ -67,6 +67,7 @@ export const exportReservationsExcel = (shows: ExportShow[], reservations: Reser
       "N° réservation": r.reservation_number,
       Nom: r.contact_last_name,
       Prénom: r.contact_first_name,
+      Pseudo: r.contact_nickname ?? "",
       Email: r.contact_email,
       Commune: r.contact_city,
       Adultes: c.adults,
@@ -85,7 +86,7 @@ export const exportReservationsExcel = (shows: ExportShow[], reservations: Reser
       Nom: sp.last_name,
       Prénom: sp.first_name,
       Type: KIND_LABEL[sp.kind],
-      "Réservé par": `${r.contact_first_name} ${r.contact_last_name}`,
+      "Réservé par": contactName(r, "first-last"),
       Email: r.contact_email,
       Commune: r.contact_city,
     }));
@@ -98,7 +99,7 @@ export const exportReservationsExcel = (shows: ExportShow[], reservations: Reser
     XLSX.utils.book_append_sheet(wb, ws, name);
   };
   add(showsSheet, "Spectacles", [36, 18, 24, 10, 13, 9, 9, 12]);
-  add(reservationsSheet, "Réservations", [32, 18, 15, 18, 16, 30, 18, 9, 9, 7, 12]);
+  add(reservationsSheet, "Réservations", [32, 18, 15, 18, 16, 14, 30, 18, 9, 9, 7, 12]);
   add(spectatorsSheet, "Spectateurs", [32, 18, 15, 18, 16, 9, 24, 30, 18]);
   XLSX.writeFile(wb, `${exportFileBase(shows)}.xlsx`);
 };
@@ -137,7 +138,7 @@ export const exportReservationsPdf = (shows: ExportShow[], reservations: Reserva
       body: rs.length
         ? rs.map((r) => [
             r.reservation_number,
-            `${r.contact_last_name} ${r.contact_first_name}`,
+            contactName(r),
             r.contact_email,
             r.contact_city,
             r.festival_spectators.map((sp) => `${sp.last_name} ${sp.first_name} (${KIND_LABEL[sp.kind]})`).join("\n"),

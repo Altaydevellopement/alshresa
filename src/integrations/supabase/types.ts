@@ -98,6 +98,7 @@ export type Database = {
           contact_last_name: string
           contact_email: string
           contact_city: string
+          contact_nickname: string | null
           profile_id: string | null
           created_by_admin: boolean
           created_at: string
@@ -111,6 +112,7 @@ export type Database = {
           contact_last_name: string
           contact_email: string
           contact_city: string
+          contact_nickname?: string | null
           profile_id?: string | null
           created_by_admin?: boolean
           created_at?: string
@@ -124,6 +126,7 @@ export type Database = {
           contact_last_name?: string
           contact_email?: string
           contact_city?: string
+          contact_nickname?: string | null
           profile_id?: string | null
           created_by_admin?: boolean
           created_at?: string
@@ -1228,6 +1231,7 @@ export type Database = {
           p_contact_email: string
           p_contact_city: string
           p_spectators: Json
+          p_contact_nickname?: string
         }
         Returns: { reservation_id: string; reservation_number: string; remaining: number }[]
       }
