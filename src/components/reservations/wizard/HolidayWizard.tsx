@@ -21,7 +21,7 @@ interface HolidayWizardProps {
   /** Options repas / accueil du matin proposées sur ce parcours */
   showOptions?: boolean;
   /** Règle métier existante (minimum de jours) : renvoie false et ouvre le dialogue si non respectée */
-  validateDates: () => boolean;
+  validateDates?: () => boolean | Promise<boolean>;
   onConfirm: () => void;
   isSubmitting: boolean;
   /** Passe à true après une réservation réussie */
@@ -43,7 +43,7 @@ const STEPS = [
  */
 export const HolidayWizard = ({
   activityLabel, periodSelector, childSelector, dateSelector, selectedPeriod, selectedChild, selectedDates,
-  period, childLabel, showOptions = true, validateDates, onConfirm, isSubmitting, succeeded, datesHint,
+  period, childLabel, showOptions = true, onConfirm, isSubmitting, succeeded, datesHint,
 }: HolidayWizardProps) => {
   // Période et enfant déjà connus (lien ou rechargement) : reprise directement au choix des dates
   const [step, setStep] = useState(() => (selectedPeriod && selectedChild ? 2 : selectedPeriod ? 1 : 0));
@@ -76,10 +76,8 @@ export const HolidayWizard = ({
         {dateSelector}
         <WizardNav
           onBack={() => setStep(1)}
-          onNext={() => {
-            // Règle existante (minimum de jours) vérifiée, puis réservation immédiate
-            if (validateDates()) onConfirm();
-          }}
+          // onConfirm vérifie la règle des 3 jours (avec ses exceptions) puis réserve
+          onNext={onConfirm}
           nextIcon={false}
           nextDisabled={count === 0 || !selectedChild || !selectedPeriod}
           loading={isSubmitting}

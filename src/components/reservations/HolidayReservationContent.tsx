@@ -14,7 +14,7 @@ import { Tables } from "@/integrations/supabase/types";
 import { useExistingHolidayReservations } from "@/hooks/useExistingHolidayReservations";
 import { AdminChildSelector } from "@/components/admin/reservations/AdminChildSelector";
 import { useClosedPeriods } from "@/hooks/useClosedPeriods";
-import { validateMinimumDays } from "@/utils/reservationValidationUtils";
+import { checkHolidayWeeks, fetchFullDays, openDaysOfWeek } from "@/utils/holidayMinimumDays";
 import { HolidayWizard } from "./wizard/HolidayWizard";
 
 export interface HolidayReservationContentProps {
@@ -110,18 +110,41 @@ export const HolidayReservationContent: React.FC<HolidayReservationContentProps>
     ? getClosedDatesInRange(periodForValidation.start_date, periodForValidation.end_date)
     : [];
 
-  // Règle existante : minimum de jours par semaine (sauf si désactivée, ex. admin)
-  const validateDates = () => {
-    if (!disableMinimumDaysRule && !validateMinimumDays(selectedDates, false, false, excludedDatesForPeriod)) {
-      setMinimumDaysDialog({ isOpen: true });
-      return false;
+  // Règle des 3 jours par semaine, avec exception quand moins de 3 journées
+  // restent disponibles dans la semaine (journées complètes ou fériées)
+  const [checkingDays, setCheckingDays] = useState(false);
+  const validateDates = async () => {
+    if (disableMinimumDaysRule) return true;
+    const period = holidayPeriods?.find((p) => p.id === selectedPeriod);
+    const dates = selectedDates.map((d) => d.date).filter((d) => d instanceof Date && !isNaN(d.getTime()));
+    if (!period || !selectedChildData || dates.length === 0) return false;
+    setCheckingDays(true);
+    try {
+      const fullDays = await fetchFullDays(
+        period.id, selectedChildData.school_class, dates, excludedDatesForPeriod, period.start_date, period.end_date,
+      );
+      const alreadyReserved = new Set<string>();
+      for (const d of dates) {
+        openDaysOfWeek(d, excludedDatesForPeriod, period.start_date, period.end_date).forEach((day) => {
+          const [y, m, dd] = day.split("-").map(Number);
+          if (isDateAlreadyReserved(new Date(y, m - 1, dd))) alreadyReserved.add(day);
+        });
+      }
+      const ok = checkHolidayWeeks({
+        selected: dates, excluded: excludedDatesForPeriod,
+        periodStart: period.start_date, periodEnd: period.end_date, fullDays, alreadyReserved,
+      });
+      if (!ok) setMinimumDaysDialog({ isOpen: true });
+      return ok;
+    } finally {
+      setCheckingDays(false);
     }
-    return true;
   };
 
-  const onConfirm = () => {
-    if (!validateDates()) return;
-    if (!isSubmitting) originalHandleSubmit();
+  const onConfirm = async () => {
+    if (isSubmitting || checkingDays) return;
+    if (!(await validateDates())) return;
+    originalHandleSubmit();
   };
 
   const renderChildSelector = () => {
@@ -189,11 +212,10 @@ export const HolidayReservationContent: React.FC<HolidayReservationContentProps>
         selectedDates={selectedDates}
         period={periodObj}
         childLabel={childLabel}
-        validateDates={validateDates}
         onConfirm={onConfirm}
-        isSubmitting={isSubmitting}
+        isSubmitting={isSubmitting || checkingDays}
         succeeded={showSuccessDialog}
-        datesHint={disableMinimumDaysRule ? "Sélectionnez les journées et leurs options." : "Sélectionnez au moins 3 jours par semaine, puis les options de chaque journée. Les journées complètes proposent une inscription en liste d'attente."}
+        datesHint={disableMinimumDaysRule ? "Sélectionnez les journées et leurs options." : "Sélectionnez au moins 3 jours par semaine (ou les journées restantes si moins de 3 sont libres), puis les options de chaque journée. Les journées complètes proposent une inscription en liste d'attente."}
       />
 
       <SuccessReservationDialog
