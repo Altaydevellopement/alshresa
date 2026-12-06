@@ -62,7 +62,7 @@ export const ChildrenFilters = ({
               <SelectItem value="all">Tous les groupes</SelectItem>
               <SelectItem value="maternelle">Maternelle</SelectItem>
               <SelectItem value="primaire">Primaire</SelectItem>
-              <SelectItem value="ado">Ado</SelectItem>
+              <SelectItem value="adolescent">Ado</SelectItem>
             </SelectContent>
           </Select>
         </div>
