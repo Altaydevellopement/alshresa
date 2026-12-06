@@ -2,10 +2,9 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
-import {
-  Baby, Calendar, ClipboardList, ListPlus, Clock, LayoutDashboard, Mail, Megaphone, Palmtree, Users, Gauge, ChevronRight,
-  Theater, Ticket, HardDrive,
-} from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import type { IllustratedIconName } from "@/assets/icons";
+import { IllustratedIcon } from "@/components/ui/IllustratedIcon";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -96,18 +95,33 @@ const useWaitingPreview = () =>
     },
   });
 
-const QUICK = [
-  { to: "/admin/wednesdayreservations", icon: Calendar, label: "Réservations mercredis" },
-  { to: "/admin/holidayreservations", icon: Palmtree, label: "Réservations vacances" },
-  { to: "/admin/listeattente#ajout", icon: ListPlus, label: "Ajouter en liste d'attente" },
-  { to: "/admin/spots/wednesday", icon: Clock, label: "Places mercredis" },
-  { to: "/admin/spots/holiday", icon: Clock, label: "Places vacances" },
-  { to: "/admin/festival", icon: Theater, label: "Festival — spectacles" },
-  { to: "/admin/festival/reservations", icon: Ticket, label: "Festival — réservations" },
-  { to: "/admin/festival/storage", icon: HardDrive, label: "Festival — stockage" },
-  { to: "/admin/notifications", icon: Megaphone, label: "Notifications" },
-  { to: "/admin/authorized-emails", icon: Mail, label: "Emails autorisés" },
+const QUICK: { to: string; icon: IllustratedIconName; label: string }[] = [
+  { to: "/admin/wednesdayreservations", icon: "wednesday", label: "Réservations mercredis" },
+  { to: "/admin/holidayreservations", icon: "holidays", label: "Réservations vacances" },
+  { to: "/admin/listeattente#ajout", icon: "waitlist", label: "Ajouter en liste d'attente" },
+  { to: "/admin/spots/wednesday", icon: "capacity", label: "Places mercredis" },
+  { to: "/admin/spots/holiday", icon: "capacity", label: "Places vacances" },
+  { to: "/admin/festival", icon: "stage", label: "Festival — spectacles" },
+  { to: "/admin/festival/reservations", icon: "ticket", label: "Festival — réservations" },
+  { to: "/admin/festival/storage", icon: "storage", label: "Festival — stockage" },
+  { to: "/admin/notifications", icon: "megaphone", label: "Notifications" },
+  { to: "/admin/authorized-emails", icon: "email", label: "Emails autorisés" },
 ];
+
+/** Titre de carte compact avec pictogramme et lien. */
+const PanelTitle = ({ icon, title, link }: { icon: IllustratedIconName; title: string; link?: { to: string; label: string } }) => (
+  <CardHeader className="flex-row items-center justify-between space-y-0 px-4 pb-2 pt-3.5 md:px-4 md:pt-3.5">
+    <CardTitle className="flex items-center gap-2 text-[15px]">
+      <IllustratedIcon name={icon} size={24} />
+      {title}
+    </CardTitle>
+    {link && (
+      <Button asChild variant="link" size="sm" className="px-0">
+        <Link to={link.to}>{link.label}</Link>
+      </Button>
+    )}
+  </CardHeader>
+);
 
 const AdminDashboard = () => {
   const stats = useAdminStats();
@@ -116,56 +130,48 @@ const AdminDashboard = () => {
   const s = stats.data;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <PageHeader
-        icon={LayoutDashboard}
+        picto="dashboard"
         eyebrow="Administration"
         title="Tableau de bord"
-        description={`Situation au ${format(new Date(), "EEEE d MMMM yyyy", { locale: fr })}.`}
+        description={<span className="capitalize-first inline-block">{`Situation au ${format(new Date(), "EEEE d MMMM yyyy", { locale: fr })}.`}</span>}
       />
 
-      <section aria-label="Indicateurs" className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3 2xl:grid-cols-5">
-        <StatCard label="Mercredis réservés" value={s?.wed} scope="Réservations confirmées, à partir d'aujourd'hui" icon={Calendar} loading={stats.isLoading} error={stats.isError} href="/admin/wednesdayreservations" />
-        <StatCard label="Journées vacances réservées" value={s?.hol} scope="Vacances + Club Ado, à partir d'aujourd'hui" icon={Palmtree} tone="sage" loading={stats.isLoading} error={stats.isError} href="/admin/holidayreservations" />
-        <StatCard label="En liste d'attente" value={s?.waiting} scope="Inscriptions actives, dates à venir" icon={Clock} tone="peach" loading={stats.isLoading} error={stats.isError} href="/admin/listeattente" />
-        <StatCard label="Enfants inscrits" value={s?.children} scope="Fiches enfants enregistrées" icon={Baby} tone="neutral" loading={stats.isLoading} error={stats.isError} href="/admin/children" />
-        <StatCard label="Familles" value={s?.families} scope="Comptes parents créés" icon={Users} tone="neutral" loading={stats.isLoading} error={stats.isError} href="/admin/profiles" />
+      <section aria-label="Indicateurs" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <StatCard label="Mercredis réservés" value={s?.wed} scope="Confirmées, à partir d'aujourd'hui" picto="wednesday" tone="azure" loading={stats.isLoading} error={stats.isError} href="/admin/wednesdayreservations" />
+        <StatCard label="Journées vacances réservées" value={s?.hol} scope="Vacances + Club Ado, à venir" picto="holidays" tone="sun" loading={stats.isLoading} error={stats.isError} href="/admin/holidayreservations" />
+        <StatCard label="En liste d'attente" value={s?.waiting} scope="Inscriptions actives, dates à venir" picto="waitlist" tone="blush" loading={stats.isLoading} error={stats.isError} href="/admin/listeattente" />
+        <StatCard label="Enfants inscrits" value={s?.children} scope="Fiches enfants enregistrées" picto="children" tone="mint" loading={stats.isLoading} error={stats.isError} href="/admin/children" />
+        <StatCard label="Familles" value={s?.families} scope="Comptes parents créés" picto="families" tone="coral" loading={stats.isLoading} error={stats.isError} href="/admin/profiles" />
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-3 lg:items-start">
         <Card>
-          <CardHeader className="flex-row items-center justify-between space-y-0">
-            <CardTitle className="flex items-center gap-2">
-              <Gauge className="h-5 w-5 text-primary" aria-hidden="true" />
-              Prochain mercredi
-            </CardTitle>
-            <Button asChild variant="link" size="sm" className="px-0">
-              <Link to="/admin/spots/wednesday">Détail</Link>
-            </Button>
-          </CardHeader>
-          <CardContent>
+          <PanelTitle icon="capacity" title="Prochain mercredi" link={{ to: "/admin/spots/wednesday", label: "Détail" }} />
+          <CardContent className="px-4 pb-4 md:px-4 md:pb-4">
             {next.isLoading ? (
               <LoadingState rows={2} />
             ) : next.isError ? (
               <ErrorState onRetry={() => next.refetch()} />
             ) : !next.data ? (
-              <EmptyState compact icon={Calendar} title="Aucun mercredi programmé" />
+              <EmptyState compact picto="wednesday" title="Aucun mercredi programmé" />
             ) : (
-              <div className="space-y-4">
-                <p className="font-semibold capitalize-first">{format(parseDay(next.data.date), "EEEE d MMMM yyyy", { locale: fr })}</p>
+              <div className="space-y-3.5">
+                <p className="text-[13px] font-semibold capitalize-first">{format(parseDay(next.data.date), "EEEE d MMMM yyyy", { locale: fr })}</p>
                 {next.data.groups.map((g) => {
                   const used = Math.max(g.capacity - g.left, 0);
                   const pct = g.capacity > 0 ? Math.round((used / g.capacity) * 100) : 0;
                   return (
                     <div key={g.label}>
-                      <div className="mb-1 flex justify-between text-sm">
-                        <span className="font-medium">{g.label}</span>
-                        <span className="text-muted-foreground">
+                      <div className="mb-1 flex justify-between text-[13px]">
+                        <span className="font-semibold">{g.label}</span>
+                        <span className="text-muted-foreground tabular-nums">
                           {g.left} place{g.left > 1 ? "s" : ""} libre{g.left > 1 ? "s" : ""} / {g.capacity}
                         </span>
                       </div>
-                      <div className="h-2.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={g.capacity} aria-valuenow={used} aria-label={`${g.label} : ${used} réservées sur ${g.capacity}`}>
-                        <div className={cn("h-full rounded-full", pct >= 100 ? "bg-destructive" : pct >= 80 ? "bg-warning" : "bg-primary")} style={{ width: `${Math.min(pct, 100)}%` }} />
+                      <div className="h-2 overflow-hidden rounded-full bg-surface" role="progressbar" aria-valuemin={0} aria-valuemax={g.capacity} aria-valuenow={used} aria-label={`${g.label} : ${used} réservées sur ${g.capacity}`}>
+                        <div className={cn("h-full rounded-full", pct >= 100 ? "bg-destructive" : pct >= 80 ? "bg-sun" : "bg-mint-ink")} style={{ width: `${Math.min(pct, 100)}%` }} />
                       </div>
                     </div>
                   );
@@ -176,33 +182,25 @@ const AdminDashboard = () => {
         </Card>
 
         <Card>
-          <CardHeader className="flex-row items-center justify-between space-y-0">
-            <CardTitle className="flex items-center gap-2">
-              <Clock className="h-5 w-5 text-primary" aria-hidden="true" />
-              Liste d'attente
-            </CardTitle>
-            <Button asChild variant="link" size="sm" className="px-0">
-              <Link to="/admin/listeattente">Gérer</Link>
-            </Button>
-          </CardHeader>
-          <CardContent>
+          <PanelTitle icon="waitlist" title="Liste d'attente" link={{ to: "/admin/listeattente", label: "Gérer" }} />
+          <CardContent className="px-4 pb-4 md:px-4 md:pb-4">
             {waiting.isLoading ? (
               <LoadingState rows={3} />
             ) : waiting.isError ? (
               <ErrorState onRetry={() => waiting.refetch()} />
             ) : (waiting.data ?? []).length === 0 ? (
-              <EmptyState compact icon={Clock} title="Aucune inscription en attente" />
+              <EmptyState compact picto="waitlist" title="Aucune inscription en attente" />
             ) : (
-              <ul className="space-y-3 text-sm">
+              <ul className="divide-y divide-border text-[13px]">
                 {waiting.data!.map((w) => (
-                  <li key={w.id} className="flex items-center justify-between gap-2">
+                  <li key={w.id} className="flex items-center justify-between gap-2 py-1.5 first:pt-0 last:pb-0">
                     <span className="min-w-0">
                       <span className="block truncate font-semibold">{w.child_first_name} {w.child_last_name}</span>
-                      <span className="block capitalize-first text-muted-foreground">
+                      <span className="block text-xs capitalize-first text-muted-foreground">
                         {format(parseDay(w.date), "EEE d MMM", { locale: fr })} · {w.kind === "wednesday" ? "Mercredi" : "Vacances"}
                       </span>
                     </span>
-                    <span className="shrink-0 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-semibold text-warning">n° {w.position}</span>
+                    <span className="shrink-0 rounded-sm bg-blush-soft px-1.5 py-0.5 text-xs font-bold text-blush-ink">n° {w.position}</span>
                   </li>
                 ))}
               </ul>
@@ -211,25 +209,18 @@ const AdminDashboard = () => {
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <ClipboardList className="h-5 w-5 text-primary" aria-hidden="true" />
-              Accès rapides
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-1">
-              {QUICK.map(({ to, icon: Icon, label }) => (
+          <PanelTitle icon="clipboard" title="Accès rapides" />
+          <CardContent className="px-2 pb-2 md:px-2 md:pb-2">
+            <ul className="grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-1">
+              {QUICK.map(({ to, icon, label }) => (
                 <li key={to}>
                   <Link
                     to={to}
-                    className="group flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-semibold hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="group flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13px] font-semibold text-foreground hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-subtle text-primary" aria-hidden="true">
-                      <Icon className="h-4 w-4" />
-                    </span>
+                    <IllustratedIcon name={icon} size={22} className="transition-transform duration-200 ease-soft motion-safe:group-hover:scale-110" />
                     {label}
-                    <ChevronRight className="ml-auto h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    <ChevronRight className="ml-auto h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </Link>
                 </li>
               ))}

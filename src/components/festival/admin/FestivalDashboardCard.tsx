@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Plus, Theater } from "lucide-react";
+import { Plus } from "lucide-react";
+import { IllustratedIcon } from "@/components/ui/IllustratedIcon";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { EmptyState, ErrorState, LoadingState } from "@/components/design";
@@ -19,7 +20,7 @@ export const FestivalDashboardCard = () => {
     <Card>
       <CardHeader className="flex-row items-center justify-between space-y-0">
         <CardTitle className="flex items-center gap-2">
-          <Theater className="h-5 w-5 text-primary" aria-hidden="true" />
+          <IllustratedIcon name="festival" size={24} />
           Festival
         </CardTitle>
         <div className="flex items-center gap-3">
@@ -39,7 +40,7 @@ export const FestivalDashboardCard = () => {
         ) : upcoming.length === 0 ? (
           <EmptyState
             compact
-            icon={Theater}
+            picto="stage"
             title="Aucun spectacle à venir"
             action={
               <Button asChild variant="outline" className="h-[30px] rounded-md px-2.5 text-[13px] md:h-[30px]">

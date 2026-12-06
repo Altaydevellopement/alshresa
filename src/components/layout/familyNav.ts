@@ -1,12 +1,12 @@
-import {
-  LayoutDashboard, CalendarPlus, Calendar, Palmtree, Users, Baby,
-  Clock, Bell, CalendarDays, UserCircle, FileText, Euro, BookOpen, Theater, type LucideIcon,
-} from "lucide-react";
+import type { IllustratedIconName } from "@/assets/icons";
 
 export interface NavLinkItem {
   label: string;
   href: string;
-  icon: LucideIcon;
+  /** Pictogramme illustré de la rubrique (src/assets/icons) */
+  icon: IllustratedIconName;
+  /** Courte description (menus déroulants publics) */
+  description?: string;
   /** clé de droit : l'entrée est masquée si le droit est absent */
   requires?: "wednesday" | "rdv" | "festival";
   badge?: "notifications";
@@ -14,43 +14,43 @@ export interface NavLinkItem {
 
 export interface NavGroup {
   label?: string;
-  icon?: LucideIcon;
   items: NavLinkItem[];
 }
 
 export const FAMILY_NAV: NavGroup[] = [
-  { items: [{ label: "Tableau de bord", href: "/dashboard", icon: LayoutDashboard }] },
+  { items: [{ label: "Tableau de bord", href: "/dashboard", icon: "dashboard" }] },
   {
     label: "Réserver",
-    icon: CalendarPlus,
     items: [
-      { label: "Mercredis", href: "/wednesday-reservations", icon: Calendar, requires: "wednesday" },
-      { label: "Vacances scolaires", href: "/holiday-reservations", icon: Palmtree },
-      { label: "Club Ado", href: "/teenholiday-reservations", icon: Users },
-      { label: "Festival", href: "/festival-reservations", icon: Theater, requires: "festival" },
+      { label: "Mercredis", href: "/wednesday-reservations", icon: "wednesday", requires: "wednesday" },
+      { label: "Vacances scolaires", href: "/holiday-reservations", icon: "holidays" },
+      { label: "Club Ado", href: "/teenholiday-reservations", icon: "club-ado" },
+      { label: "Festival", href: "/festival-reservations", icon: "festival", requires: "festival" },
     ],
   },
   {
+    label: "Ma famille",
     items: [
-      { label: "Mes enfants", href: "/children", icon: Baby },
-      { label: "Liste d'attente", href: "/waitlist", icon: Clock },
-      { label: "Notifications", href: "/notifications", icon: Bell, badge: "notifications" },
-      { label: "Rendez-vous", href: "/rdv", icon: CalendarDays, requires: "rdv" },
-      { label: "Mon compte", href: "/profile", icon: UserCircle },
+      { label: "Mes enfants", href: "/children", icon: "children" },
+      { label: "Liste d'attente", href: "/waitlist", icon: "waitlist" },
+      { label: "Notifications", href: "/notifications", icon: "notifications", badge: "notifications" },
+      { label: "Rendez-vous", href: "/rdv", icon: "appointment", requires: "rdv" },
+      { label: "Mon compte", href: "/profile", icon: "account" },
     ],
   },
 ];
 
 export const INFO_LINKS: NavLinkItem[] = [
-  { label: "Programme des vacances", href: "/holiday-program", icon: BookOpen },
-  { label: "Tarifs", href: "/prices", icon: Euro },
-  { label: "Règlement", href: "/terms-of-operation", icon: FileText },
-  { label: "CGU", href: "/terms-of-service", icon: FileText },
+  { label: "Programme des vacances", href: "/holiday-program", icon: "program", description: "Les animations de chaque période" },
+  { label: "Tarifs", href: "/prices", icon: "prices", description: "Simulateur selon votre quotient familial" },
+  { label: "Règlement", href: "/terms-of-operation", icon: "document", description: "Fonctionnement de l'accueil de loisirs" },
+  { label: "CGU", href: "/terms-of-service", icon: "document", description: "Conditions d'utilisation du site" },
 ];
 
 /** Raccourcis de la barre inférieure mobile */
 export const MOBILE_TABS: NavLinkItem[] = [
-  { label: "Accueil", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Réserver", href: "/holiday-reservations", icon: CalendarPlus },
-  { label: "Alertes", href: "/notifications", icon: Bell, badge: "notifications" },
+  { label: "Accueil", href: "/dashboard", icon: "dashboard" },
+  { label: "Réserver", href: "/holiday-reservations", icon: "booking" },
+  { label: "Enfants", href: "/children", icon: "children" },
+  { label: "Alertes", href: "/notifications", icon: "notifications", badge: "notifications" },
 ];

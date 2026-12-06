@@ -10,10 +10,11 @@ import { AddChildForm } from "@/components/profile/AddChildForm";
 import { EditChildDialog } from "@/components/profile/dialogs/EditChildDialog";
 import { DeleteChildDialog } from "@/components/profile/dialogs/DeleteChildDialog";
 import { Button } from "@/components/ui/button";
-import { FileText, Plus, Users } from "lucide-react";
+import { FileText, Plus } from "lucide-react";
+import { LoadingState, PageHeader } from "@/components/design";
 import { exportChildrenToPdf } from "@/components/admin/children/export/childrenPdfExport";
 import { useQueryClient } from "@tanstack/react-query";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 
 const AdminChildren = () => {
   const { children, isLoading } = useChildrenData();
@@ -69,64 +70,61 @@ const AdminChildren = () => {
     }
   };
 
-  if (isLoading) {
-    return <div>Chargement...</div>;
-  }
+  const total = children?.length || 0;
+  const shown = filteredChildren?.length || 0;
+  const filtered = !!searchQuery || selectedClass !== "all" || selectedGroup !== "all";
 
   return (
     <div>
-      <div className="space-y-6">
-        <div className="flex flex-wrap justify-between items-center gap-3 mb-5">
-          <h1 className="text-xl md:text-2xl font-bold">Gestion des enfants</h1>
-          <div className="flex flex-wrap gap-2">
-            <Button 
-              onClick={handleExportPdf}
-              variant="outline"
-              className="flex items-center gap-2"
-            >
-              <FileText className="w-4 h-4" />
-              Export PDF
-            </Button>
-            <Button 
-              onClick={() => setShowAddDialog(true)}
-              className="flex items-center gap-2"
-            >
-              <Plus className="w-4 h-4" />
-              Ajouter un enfant
-            </Button>
+      <div className="space-y-4">
+        <PageHeader
+          picto="children"
+          eyebrow="Familles et enfants"
+          title="Enfants"
+          description="Fiches enfants enregistrées par les familles. Modification et suppression impossibles tant que l'enfant a des réservations actives."
+          actions={
+            <>
+              <Button onClick={handleExportPdf} variant="outline" size="sm" disabled={isLoading || shown === 0}>
+                <FileText aria-hidden="true" />
+                Export PDF
+              </Button>
+              <Button onClick={() => setShowAddDialog(true)} size="sm">
+                <Plus aria-hidden="true" />
+                Ajouter un enfant
+              </Button>
+            </>
+          }
+        />
+
+        <Card className="overflow-hidden">
+          {/* Barre d'outils : filtres + compteur */}
+          <div className="flex flex-col gap-2 border-b border-border px-3 py-2.5 lg:flex-row lg:items-center lg:justify-between">
+            <ChildrenFilters
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              selectedClass={selectedClass}
+              onClassChange={setSelectedClass}
+              selectedGroup={selectedGroup}
+              onGroupChange={setSelectedGroup}
+            />
+            <p className="shrink-0 text-xs text-muted-foreground" aria-live="polite">
+              <span className="rounded-sm bg-lavender px-1.5 py-0.5 font-display text-[13px] font-bold text-primary-ink">{shown}</span>{" "}
+              enfant{shown > 1 ? "s" : ""}
+              {filtered && ` sur ${total} au total`}
+            </p>
           </div>
-        </div>
 
-        {/* Compteur d'enfants */}
-        <Card className="mb-6">
-          <CardContent className="p-4">
-            <div className="flex items-center gap-2 text-lg font-medium">
-              <Users className="w-5 h-5 text-primary" />
-              <span>
-                {filteredChildren?.length || 0} enfant{(filteredChildren?.length || 0) > 1 ? 's' : ''} 
-                {(searchQuery || selectedClass !== "all" || selectedGroup !== "all") && 
-                  ` sur ${children?.length || 0} au total`
-                }
-              </span>
-            </div>
-          </CardContent>
+          {isLoading ? (
+            <LoadingState rows={6} className="p-3" />
+          ) : (
+            <ChildrenTable
+              children={filteredChildren || []}
+              isLoading={isLoading}
+              onEdit={setEditingChild}
+              onDelete={setDeletingChild}
+            />
+          )}
         </Card>
-
-        <ChildrenFilters
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          selectedClass={selectedClass}
-          onClassChange={setSelectedClass}
-          selectedGroup={selectedGroup}
-          onGroupChange={setSelectedGroup}
-        />
-
-        <ChildrenTable
-          children={filteredChildren || []}
-          isLoading={isLoading}
-          onEdit={setEditingChild}
-          onDelete={setDeletingChild}
-        />
 
         <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
           <DialogContent>

@@ -42,6 +42,7 @@ export const FamilyLayout = () => {
     <AppShell
       brand={<BrandMark to="/dashboard" subtitle="Espace familles" />}
       groups={groups}
+      variant="family"
       secondaryLinks={INFO_LINKS}
       userLabel={fullName || profile?.email || "Mon compte"}
       userSubLabel={fullName ? profile?.email : undefined}

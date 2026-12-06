@@ -1,6 +1,7 @@
 import { CheckCircle2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { TONES, toneFor } from "./tones";
 
 interface SelectableCardProps {
   selected: boolean;
@@ -39,7 +40,7 @@ export const SelectableCard = ({ selected, onSelect, title, subtitle, icon, disa
   </button>
 );
 
-/** Pastille d'initiales colorée (avatar enfant / parent). */
+/** Pastille d'initiales colorée (avatar enfant / parent) : chaque nom garde sa couleur. */
 export const InitialsAvatar = ({ name, className }: { name: string; className?: string }) => {
   const initials = name
     .split(/\s+/)
@@ -47,8 +48,16 @@ export const InitialsAvatar = ({ name, className }: { name: string; className?: 
     .slice(0, 2)
     .map((p) => p[0]?.toUpperCase())
     .join("");
+  const tone = TONES[toneFor(name)];
   return (
-    <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-xs font-semibold text-primary-ink", className)} aria-hidden="true">
+    <span
+      className={cn(
+        "flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-display text-xs font-bold text-foreground ring-2 ring-card",
+        tone.vivid,
+        className,
+      )}
+      aria-hidden="true"
+    >
       {initials || "?"}
     </span>
   );

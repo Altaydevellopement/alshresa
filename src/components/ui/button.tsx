@@ -10,29 +10,31 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /* Principal : vert sauge profond, texte blanc */
-        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        /* Principal : violet signature, texte blanc (7.2:1) */
+        default: "bg-primary text-primary-foreground shadow-xs hover:bg-primary-hover",
         /* Suppression : rouge fonctionnel, discret mais identifiable */
         destructive: "border-destructive/35 bg-card text-destructive hover:bg-destructive-soft hover:border-destructive/60",
-        /* Secondaire : fond blanc, bordure lin, texte vert */
+        /* Secondaire : fond blanc, bordure fine, texte violet */
         outline: "border-border-strong bg-card text-primary-ink hover:bg-hover hover:border-primary-light",
         secondary: "bg-primary-subtle text-primary-ink hover:bg-primary-light/50",
-        /* Tertiaire : transparent, texte vert, vert brume au survol */
+        /* Tertiaire : transparent, texte violet, lavande au survol */
         ghost: "text-primary-ink hover:bg-primary-subtle",
         link: "h-auto px-0 text-link underline-offset-4 hover:text-link-hover hover:underline",
-        accent: "bg-primary-subtle text-primary-ink hover:bg-primary-light/50",
+        /* Accent chaleureux : jaune solaire, texte encre (9.8:1) — appels à l'action secondaires */
+        accent: "bg-sun text-foreground shadow-xs hover:bg-sun/85",
         soft: "bg-hover text-primary-ink hover:bg-primary-subtle",
         // Ancienne variante conservée pour compatibilité
         glass: "border-border-strong bg-card text-primary-ink hover:bg-hover",
       },
       size: {
-        /* Ordinateur 32–40 px ; un peu plus haut sur mobile pour le pouce */
-        default: "h-10 px-4 md:h-9 md:px-3.5",
-        sm: "h-9 px-3 text-[13px] md:h-8 md:px-2.5",
-        lg: "h-11 px-5 md:h-10 md:px-4",
-        xl: "h-12 px-6 text-[15px] md:h-11",
-        icon: "h-10 w-10 md:h-9 md:w-9",
-        pill: "h-10 px-4 md:h-9",
+        /* Mobile : cibles ≥ 40 px. Ordinateur : hauteurs pilotées par la densité
+           (familles 38 / 32 / 44 px ; administration 32 / 28 / 36 px, police 12 px) */
+        default: "h-10 px-4 md:h-[var(--btn-h)] md:px-3.5 md:text-[length:var(--btn-fs)]",
+        sm: "h-9 px-3 text-[13px] md:h-[var(--btn-h-sm)] md:px-2.5 md:text-[length:var(--btn-fs-sm)]",
+        lg: "h-11 px-5 md:h-[var(--btn-h-lg)] md:px-4",
+        xl: "h-12 px-6 text-[15px] md:h-12",
+        icon: "h-10 w-10 md:h-[var(--btn-h)] md:w-[var(--btn-h)]",
+        pill: "h-10 px-4 md:h-[var(--btn-h)]",
       },
     },
     defaultVariants: {
@@ -42,7 +44,7 @@ const buttonVariants = cva(
   }
 )
 
-/** Rayon unique des boutons (Sage & Linen : 8 px, jamais de pilule) */
+/** Rayon unique des boutons (10 px familles, 6 px administration ; jamais de pilule) */
 const SQUARE = "rounded-lg"
 
 export interface ButtonProps

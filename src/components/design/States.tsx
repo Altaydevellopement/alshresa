@@ -4,9 +4,13 @@ import type { ReactNode } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import type { IllustratedIconName } from "@/assets/icons";
+import { IllustratedIcon } from "@/components/ui/IllustratedIcon";
 
 interface EmptyStateProps {
   icon?: LucideIcon;
+  /** Pictogramme illustré (remplace l'icône Lucide) */
+  picto?: IllustratedIconName;
   title: string;
   description?: ReactNode;
   action?: ReactNode;
@@ -15,11 +19,15 @@ interface EmptyStateProps {
 }
 
 /** Écran « aucune donnée » homogène. */
-export const EmptyState = ({ icon: Icon = Inbox, title, description, action, className, compact }: EmptyStateProps) => (
+export const EmptyState = ({ icon: Icon = Inbox, picto, title, description, action, className, compact }: EmptyStateProps) => (
   <div className={cn("flex flex-col items-center justify-center text-center", compact ? "py-5 px-4" : "py-8 px-6", className)}>
-    <span className={cn("flex items-center justify-center rounded-lg bg-primary-subtle text-primary-ink", compact ? "h-9 w-9 mb-2.5" : "h-11 w-11 mb-3")} aria-hidden="true">
-      <Icon className={compact ? "h-4 w-4" : "h-5 w-5"} strokeWidth={1.75} />
-    </span>
+    {picto ? (
+      <IllustratedIcon name={picto} size={compact ? 40 : 56} className={cn("opacity-90", compact ? "mb-2" : "mb-3")} />
+    ) : (
+      <span className={cn("flex items-center justify-center rounded-lg bg-primary-subtle text-primary-ink", compact ? "h-9 w-9 mb-2.5" : "h-11 w-11 mb-3")} aria-hidden="true">
+        <Icon className={compact ? "h-4 w-4" : "h-5 w-5"} strokeWidth={1.75} />
+      </span>
+    )}
     <p className="text-sm font-semibold text-foreground">{title}</p>
     {description && <div className="mt-1 max-w-md text-[13px] text-muted-foreground">{description}</div>}
     {action && <div className="mt-4">{action}</div>}

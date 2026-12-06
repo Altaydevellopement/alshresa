@@ -1,3 +1,4 @@
+import "@fontsource-variable/inter";
 import "@fontsource-variable/plus-jakarta-sans";
 
 import React from 'react'

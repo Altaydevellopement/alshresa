@@ -95,23 +95,58 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        /* Palette Joyful Family : vif (DEFAULT), pastel (soft), encre lisible (ink) */
+        grape: {
+          DEFAULT: "hsl(var(--primary))",
+          dark: "hsl(var(--primary-hover))",
+          soft: "hsl(var(--primary-subtle))",
+          ink: "hsl(var(--primary-ink))",
+        },
+        lavender: "hsl(var(--lavender))",
+        sun: {
+          DEFAULT: "hsl(var(--sun))",
+          soft: "hsl(var(--sun-soft))",
+          ink: "hsl(var(--sun-ink))",
+        },
+        coral: {
+          DEFAULT: "hsl(var(--coral))",
+          soft: "hsl(var(--coral-soft))",
+          ink: "hsl(var(--coral-ink))",
+        },
+        mint: {
+          DEFAULT: "hsl(var(--mint))",
+          soft: "hsl(var(--mint-soft))",
+          ink: "hsl(var(--mint-ink))",
+        },
+        azure: {
+          DEFAULT: "hsl(var(--azure))",
+          soft: "hsl(var(--azure-soft))",
+          ink: "hsl(var(--azure-ink))",
+        },
+        blush: {
+          DEFAULT: "hsl(var(--blush))",
+          soft: "hsl(var(--blush-soft))",
+          ink: "hsl(var(--blush-ink))",
+        },
       },
       borderRadius: {
-        /* Sage & Linen : moins arrondi */
-        "2xl": "0.75rem",   /* 12 px : cartes */
-        xl: "0.75rem",      /* 12 px : cartes */
-        lg: "0.5rem",       /* 8 px : boutons, champs, menu */
-        md: "0.375rem",     /* 6 px */
-        sm: "0.25rem",      /* 4 px : badges */
+        /* Joyful Family : rayons pilotés par la densité (familles / admin compacte) */
+        "2xl": "calc(var(--radius-card) + 0.25rem)", /* 18 px : grands blocs d'accueil */
+        xl: "var(--radius-card)",                    /* 14 px familles, 8 px admin : cartes */
+        lg: "var(--radius-control)",                 /* 10 px familles, 6 px admin : boutons, champs */
+        md: "calc(var(--radius-control) - 0.125rem)",/* 8 px / 4 px */
+        sm: "var(--radius-badge)",                   /* 6 px / 4 px : badges */
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        sans: ['"Inter Variable"', "Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        display: ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', '"Inter Variable"', "system-ui", "sans-serif"],
       },
       boxShadow: {
         xs: "var(--shadow-xs)",
         sm: "var(--shadow-sm)",
         md: "var(--shadow-md)",
         lg: "var(--shadow-lg)",
+        pop: "var(--shadow-pop)",
       },
       transitionDuration: {
         160: "160ms",
@@ -142,6 +177,11 @@ export default {
           from: { opacity: "0" },
           to: { opacity: "1" },
         },
+        /* Flottement lent des formes décoratives (désactivé si mouvement réduit) */
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-6px)" },
+        },
         shake: {
           "0%, 100%": { transform: "translateX(0)" },
           "10%, 30%, 50%, 70%, 90%": { transform: "translateX(-2px)" },
@@ -155,6 +195,7 @@ export default {
         "fade-in": "fade-in 0.25s cubic-bezier(0.23, 1, 0.32, 1)",
         "fade-in-fast": "fade-in 0.2s cubic-bezier(0.23, 1, 0.32, 1)",
         "page-in": "page-in 0.16s cubic-bezier(0.23, 1, 0.32, 1)",
+        float: "float 6s ease-in-out infinite",
       },
     },
   },

@@ -27,7 +27,7 @@ React + Vite + Tailwind/shadcn, base de données **Supabase**, hébergement **Ve
   exports, emailing et nettoyage du stockage, sans passer par Supabase. Remplace
   l'ancien livret (`/festival-program` redirige vers `/festival`).
 
-## Interface (design « Coral Soft »)
+## Interface (identité « Joyful Family »)
 
 - Espace familles : `/dashboard` (accueil après connexion), réservations guidées (mercredis, vacances, Club Ado),
   Mes enfants, Liste d'attente, Notifications, Rendez-vous, Mon compte.
@@ -36,7 +36,9 @@ React + Vite + Tailwind/shadcn, base de données **Supabase**, hébergement **Ve
   `/festival-reservations` (espace familles), `/admin/festival`,
   `/admin/festival/reservations`, `/admin/festival/storage`.
 - Design system : tokens dans `src/index.css`, composants communs dans `src/components/design`,
-  layouts dans `src/components/layout`. Détails et choix : `docs/refonte-coral-soft.md`.
+  layouts dans `src/components/layout`, pictogrammes illustrés dans `src/assets/icons`
+  (affichés par `IllustratedIcon`). Détails et choix : `docs/refonte-joyful-family.md`
+  (historique de la refonte précédente : `docs/refonte-coral-soft.md`).
 
 ## Lancer en local
 

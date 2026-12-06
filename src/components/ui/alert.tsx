@@ -13,7 +13,7 @@ const alertVariants = cva(
         info: "border-info/20 bg-info-soft text-info [&>svg]:text-info",
         warning: "border-warning/25 bg-warning-soft text-warning [&>svg]:text-warning",
         success: "border-success/25 bg-success-soft text-success [&>svg]:text-success",
-        coral: "border-primary-light/60 bg-primary-subtle/60 text-foreground [&>svg]:text-primary-ink",
+        coral: "border-coral/40 bg-coral-soft text-foreground [&>svg]:text-coral-ink",
       },
     },
     defaultVariants: {
