@@ -39,15 +39,18 @@ const Index = () => {
         <span className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-primary-subtle" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-12 pt-8 md:px-8 md:pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-16">
           <div className="max-w-xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-primary-light/60 bg-card px-3 py-1 text-[12px] font-semibold text-primary-ink shadow-xs">
+            {/* Pastille masquée sur smartphone */}
+            <p className="hidden items-center gap-2 rounded-full border border-primary-light/60 bg-card px-3 py-1 text-[12px] font-semibold text-primary-ink shadow-xs sm:inline-flex">
               <img src="/images/logo-mark.png" alt="" width={20} height={20} className="h-5 w-5" />
               <span>
                 Centre social intercommunal
                 <span className="hidden sm:inline"> · Pîtres – Le Manoir-sur-Seine</span>
               </span>
             </p>
-            <h1 className="mt-4 text-[34px] font-extrabold leading-[1.06] sm:text-5xl lg:text-[54px]">
-              Les loisirs de vos enfants,{" "}
+            <h1 className="text-[26px] font-extrabold leading-[1.15] sm:mt-4 sm:text-5xl sm:leading-[1.06] lg:text-[54px]">
+              {/* Smartphone : titre plus court et plus petit */}
+              <span className="sm:hidden">Réservez vos vacances</span>
+              <span className="hidden sm:inline">Les loisirs de vos enfants,</span>{" "}
               <span className="relative inline-block whitespace-nowrap text-primary">
                 en quelques clics
                 <svg
