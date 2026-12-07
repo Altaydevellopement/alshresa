@@ -101,9 +101,7 @@ const QUICK: { to: string; icon: IllustratedIconName; label: string }[] = [
   { to: "/admin/listeattente#ajout", icon: "waitlist", label: "Ajouter en liste d'attente" },
   { to: "/admin/spots/wednesday", icon: "capacity", label: "Places mercredis" },
   { to: "/admin/spots/holiday", icon: "capacity", label: "Places vacances" },
-  { to: "/admin/festival", icon: "stage", label: "Festival — spectacles" },
   { to: "/admin/festival/reservations", icon: "ticket", label: "Festival — réservations" },
-  { to: "/admin/festival/storage", icon: "storage", label: "Festival — stockage" },
   { to: "/admin/notifications", icon: "megaphone", label: "Notifications" },
   { to: "/admin/authorized-emails", icon: "email", label: "Emails autorisés" },
 ];
