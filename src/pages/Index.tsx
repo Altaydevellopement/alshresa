@@ -139,20 +139,6 @@ const Index = () => {
               Stages cuisine, arts plastiques, multisports, parc de jeux et sorties : chaque période a son programme.
               Réservez à la journée, avec ou sans repas.
             </p>
-            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Au programme">
-              {[
-                { label: "Stages créatifs", dot: "bg-coral" },
-                { label: "Multisports", dot: "bg-mint-ink" },
-                { label: "Sorties", dot: "bg-azure-ink" },
-                { label: "Parc de jeux", dot: "bg-apricot" },
-                { label: "Repas sur place", dot: "bg-sun-ink" },
-              ].map((chip) => (
-                <li key={chip.label} className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-[13px] font-semibold text-foreground shadow-xs">
-                  <span className={cn("h-2 w-2 rounded-full", chip.dot)} aria-hidden="true" />
-                  {chip.label}
-                </li>
-              ))}
-            </ul>
             <div className="mt-auto flex flex-wrap gap-2 pt-6">
               <Button asChild>
                 <Link to={bookHref(hol.href)}>
