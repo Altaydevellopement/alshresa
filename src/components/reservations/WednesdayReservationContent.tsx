@@ -8,16 +8,14 @@ import { ChildSelector } from "./ChildSelector";
 import { WednesdayDateSelector } from "./WednesdayDateSelector";
 import { SuccessReservationDialog } from "./SuccessReservationDialog";
 import { BookingWizard, StepPanel, WizardNav } from "./wizard/BookingWizard";
-import { BookingSummary } from "./wizard/BookingSummary";
 
 const STEPS = [
   { id: "child", label: "Enfant" },
   { id: "dates", label: "Mercredis" },
-  { id: "summary", label: "Récapitulatif" },
 ];
 
 /**
- * Réservation des mercredis — assistant en 3 étapes.
+ * Réservation des mercredis — 2 étapes : l'enfant, puis les mercredis (réservation directe).
  * Toute la logique (places, doublons, envoi via book_wednesday, liste d'attente)
  * reste dans useReservations / useWednesdayReservationSubmission.
  */
@@ -86,27 +84,12 @@ export const WednesdayReservationContent = () => {
           />
           <WizardNav
             onBack={() => setStep(0)}
-            onNext={() => setStep(2)}
-            nextDisabled={count === 0}
-            nextLabel={count > 0 ? `Vérifier (${count})` : "Vérifier"}
-            hint="Sélectionnez au moins un mercredi."
-          />
-        </StepPanel>
-
-        <StepPanel active={step === 2} title="Vérifiez et confirmez" description="Rien n'est enregistré tant que vous n'avez pas confirmé.">
-          <BookingSummary
-            childLabel={child ? `${child.first_name} ${child.last_name} (${child.school_class})` : "—"}
-            contextLabel="Activité"
-            contextDetail="Accueil du mercredi"
-            dates={selectedDates}
-          />
-          <WizardNav
-            onBack={() => setStep(1)}
             onNext={handleSubmit}
             nextIcon={false}
             nextDisabled={!selectedChild || count === 0}
             loading={isSubmitting}
-            nextLabel={isSubmitting ? "Réservation en cours…" : count > 1 ? `Confirmer les ${count} réservations` : "Confirmer la réservation"}
+            nextLabel={isSubmitting ? "Réservation en cours…" : count > 1 ? `Réserver les ${count} mercredis` : "Réserver le mercredi"}
+            hint="Sélectionnez au moins un mercredi."
           />
           <p className="sr-only" aria-live="polite">{isSubmitting ? "Réservation en cours" : ""}</p>
         </StepPanel>

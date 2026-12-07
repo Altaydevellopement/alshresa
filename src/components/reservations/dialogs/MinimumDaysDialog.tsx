@@ -31,6 +31,10 @@ export const MinimumDaysDialog = ({
           <p className="text-sm text-foreground">
             Veuillez sélectionner au moins 3 jours par semaine pour valider votre réservation.
           </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Si moins de 3 journées sont encore disponibles dans une semaine (journées complètes ou jour férié),
+            vous pouvez réserver une seule journée ou toutes celles qui restent.
+          </p>
         </div>
         <DialogFooter>
           <Button onClick={() => onOpenChange(false)}>
