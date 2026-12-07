@@ -44,23 +44,25 @@ const Index = () => {
               <img src="/images/logo-mark.png" alt="" width={20} height={20} className="h-5 w-5" />
               <span>Centre social intercommunal</span>
             </p>
-            <h1 className="text-[26px] font-extrabold leading-[1.15] sm:mt-4 sm:text-5xl sm:leading-[1.06] lg:text-[54px]">
-              {/* Smartphone : titre plus court et plus petit */}
-              <span className="sm:hidden">Réservez vos vacances</span>
-              <span className="hidden sm:inline">Les loisirs de vos enfants,</span>{" "}
-              <span className="relative inline-block whitespace-nowrap text-primary">
-                en quelques clics
-                <svg
-                  viewBox="0 0 300 16"
-                  preserveAspectRatio="none"
-                  className="absolute -bottom-2 left-0 h-3 w-full text-sun"
-                  aria-hidden="true"
-                >
-                  <path d="M3 11C60 4 140 2 297 8" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
-                </svg>
+            <h1 className="font-extrabold sm:mt-4 sm:text-5xl sm:leading-[1.06] lg:text-[54px]">
+              {/* Smartphone : pas de titre visible, gardé pour les lecteurs d'écran */}
+              <span className="sr-only sm:hidden">Réservations en ligne de l'Espace des 2 rives</span>
+              <span className="hidden sm:inline">
+                Les loisirs de vos enfants,{" "}
+                <span className="relative inline-block whitespace-nowrap text-primary">
+                  en quelques clics
+                  <svg
+                    viewBox="0 0 300 16"
+                    preserveAspectRatio="none"
+                    className="absolute -bottom-2 left-0 h-3 w-full text-sun"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 11C60 4 140 2 297 8" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
+                  </svg>
+                </span>
               </span>
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-foreground-secondary md:text-lg">
+            <p className="text-base sm:mt-5 leading-relaxed text-foreground-secondary md:text-lg">
               Bienvenue sur la plateforme de réservation de l'<strong className="font-semibold text-foreground">Espace des 2 rives</strong>,
               votre partenaire de confiance pour l'épanouissement de vos enfants : mercredis, vacances scolaires, Club Ado et Festival.
             </p>
