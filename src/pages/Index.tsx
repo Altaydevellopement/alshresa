@@ -42,10 +42,7 @@ const Index = () => {
             {/* Pastille masquée sur smartphone */}
             <p className="hidden items-center gap-2 rounded-full border border-primary-light/60 bg-card px-3 py-1 text-[12px] font-semibold text-primary-ink shadow-xs sm:inline-flex">
               <img src="/images/logo-mark.png" alt="" width={20} height={20} className="h-5 w-5" />
-              <span>
-                Centre social intercommunal
-                <span className="hidden sm:inline"> · Pîtres – Le Manoir-sur-Seine</span>
-              </span>
+              <span>Centre social intercommunal</span>
             </p>
             <h1 className="text-[26px] font-extrabold leading-[1.15] sm:mt-4 sm:text-5xl sm:leading-[1.06] lg:text-[54px]">
               {/* Smartphone : titre plus court et plus petit */}
