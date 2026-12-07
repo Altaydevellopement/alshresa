@@ -108,7 +108,7 @@ export const exportHolidaySpotsToPdf = (
     startY += 20;
 
     // En-têtes du tableau avec style amélioré
-    const headers = ["Date", "Maternelle", "Primaire", "Adolescent"];
+    const headers = ["Date", "Maternelle", "Élémentaire", "Adolescent"];
 
     // Données du tableau avec style complet
     const tableData = sortDates(periodData.dates).map(spot => {

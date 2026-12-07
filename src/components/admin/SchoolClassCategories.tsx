@@ -108,7 +108,7 @@ const SchoolClassCategories = () => {
             </div>
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="primaire" id="primaire" />
-              <Label htmlFor="primaire">Primaire</Label>
+              <Label htmlFor="primaire">Élémentaire</Label>
             </div>
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="adolescent" id="adolescent" />
@@ -130,7 +130,7 @@ const SchoolClassCategories = () => {
             >
               <div>
                 <span className="font-medium">{cat.name}</span>
-                <span className="ml-2 text-sm text-muted-foreground">({cat.category})</span>
+                <span className="ml-2 text-sm text-muted-foreground">({cat.category === "primaire" ? "élémentaire" : cat.category})</span>
               </div>
               <Button
                 variant="ghost"

@@ -48,7 +48,7 @@ const EditHolidayDialog = ({
           </div>
           <div className="space-y-2">
             <Label htmlFor="maxParticipantsPrimary">
-              Nombre maximum de participants (Primaire)
+              Nombre maximum de participants (Élémentaire)
             </Label>
             <Input
               id="maxParticipantsPrimary"

@@ -77,7 +77,7 @@ export const HolidayReservationsList = () => {
     return (
       <div className="p-6 text-center">
         <p className="text-muted-foreground">
-          Aucune réservation trouvée pour {isTeenPage ? "les adolescents" : "les enfants de maternelle et primaire"}.
+          Aucune réservation trouvée pour {isTeenPage ? "les adolescents" : "les enfants de maternelle et élémentaire"}.
         </p>
       </div>
     );

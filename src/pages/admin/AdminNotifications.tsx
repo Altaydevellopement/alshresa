@@ -25,7 +25,7 @@ const BODY_MAX = 2000;
 const AUDIENCES: { value: string; label: string; short: string }[] = [
   { value: "all", label: "Toutes les familles", short: "Toutes les familles" },
   { value: "kindergarten", label: "Familles avec un enfant en maternelle", short: "Maternelle" },
-  { value: "primary", label: "Familles avec un enfant en primaire", short: "Primaire" },
+  { value: "primary", label: "Familles avec un enfant en élémentaire", short: "Élémentaire" },
   { value: "teen", label: "Familles avec un enfant au Club Ado", short: "Club Ado" },
 ];
 const audienceLabel = (v: string) => AUDIENCES.find((a) => a.value === v)?.short ?? v;

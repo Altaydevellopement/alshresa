@@ -235,7 +235,7 @@ export const AddHolidayPeriodForm = ({ onSuccess }: AddHolidayPeriodFormProps) =
           name="max_participants_primary"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Nombre maximum de participants (Primaire)</FormLabel>
+              <FormLabel>Nombre maximum de participants (Élémentaire)</FormLabel>
               <FormControl>
                 <Input type="number" placeholder="40" {...field} onChange={(e) => field.onChange(parseInt(e.target.value) || 0)} />
               </FormControl>

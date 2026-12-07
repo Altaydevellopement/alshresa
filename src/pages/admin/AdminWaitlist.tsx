@@ -27,7 +27,7 @@ import { WaitlistStatus, type WaitlistRow } from "@/components/waitlist/Waitlist
 
 const GROUP_LABELS: Record<string, string> = {
   kindergarten: "Maternelle",
-  primary: "Primaire",
+  primary: "Élémentaire",
   teen: "Adolescent",
 };
 

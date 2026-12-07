@@ -27,7 +27,7 @@ export const WednesdaySpotCard = ({ spot }: WednesdaySpotCardProps) => {
           <WednesdaySpotsBadge
             available={primaryAvailable}
             total={spot.max_participants_primary}
-            label="Primaire"
+            label="Élémentaire"
           />
         </div>
       </div>

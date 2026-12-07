@@ -148,8 +148,8 @@ const Dashboard = () => {
 
   // Activités à réserver : chacune garde son pictogramme et sa couleur
   const activities = [
-    canWednesday && { to: "/wednesday-reservations", icon: "wednesday", tone: "azure", title: "Réserver un mercredi", description: "Maternelle et primaire", cta: "Choisir les dates" },
-    { to: "/holiday-reservations", icon: "holidays", tone: "sun", title: "Réserver les vacances", description: "Maternelle et primaire", cta: "Choisir une période" },
+    canWednesday && { to: "/wednesday-reservations", icon: "wednesday", tone: "azure", title: "Réserver un mercredi", description: "Maternelle et élémentaire", cta: "Choisir les dates" },
+    { to: "/holiday-reservations", icon: "holidays", tone: "sun", title: "Réserver les vacances", description: "Maternelle et élémentaire", cta: "Choisir une période" },
     { to: "/teenholiday-reservations", icon: "club-ado", tone: "mint", title: "Réserver le Club Ado", description: "Collégiens (et CM2 l'été selon la période)", cta: "Voir les dates" },
     festivalVisible && { to: "/festival-reservations", icon: "festival", tone: "coral", title: "Découvrir le Festival", description: "Spectacles à réserver pour toute la famille", cta: "Voir le programme" },
   ].filter(Boolean) as Array<{ to: string; icon: IllustratedIconName; tone: "azure" | "sun" | "mint" | "coral"; title: string; description: string; cta: string }>;

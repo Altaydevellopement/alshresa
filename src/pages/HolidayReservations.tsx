@@ -74,7 +74,7 @@ const HolidayReservations = () => {
       icon={Palmtree}
       eyebrow="Réserver"
       title="Vacances scolaires"
-      description="Réservez les journées de vacances de vos enfants de maternelle et primaire en quelques étapes."
+      description="Réservez les journées de vacances de vos enfants de maternelle et élémentaire en quelques étapes."
     />
   );
 

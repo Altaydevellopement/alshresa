@@ -32,7 +32,7 @@ export const exportWednesdaySpotsToPdf = (spots: WednesdaySpots[]) => {
   const headers = [
     "Date",
     "Maternelle",
-    "Primaire"
+    "Élémentaire"
   ];
 
   // Données du tableau

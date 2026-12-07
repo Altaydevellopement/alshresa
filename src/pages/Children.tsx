@@ -30,7 +30,7 @@ const Children = () => {
     <PageHeader
       icon={Baby}
       title="Mes enfants"
-      description="Les fiches de vos enfants servent à vérifier leur groupe (maternelle, primaire, ado) lors des réservations."
+      description="Les fiches de vos enfants servent à vérifier leur groupe (maternelle, élémentaire, ado) lors des réservations."
     />
   );
 

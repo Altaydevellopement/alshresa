@@ -78,7 +78,7 @@ const useNextWednesday = () =>
         date: w.date,
         groups: [
           { label: "Maternelle", capacity: w.max_participants_kindergarten, left: k.data ?? 0 },
-          { label: "Primaire", capacity: w.max_participants_primary, left: p.data ?? 0 },
+          { label: "Élémentaire", capacity: w.max_participants_primary, left: p.data ?? 0 },
         ],
       };
     },

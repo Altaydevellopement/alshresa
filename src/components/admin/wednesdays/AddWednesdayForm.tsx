@@ -162,7 +162,7 @@ export const AddWednesdayForm = ({ onSuccess, wednesdayToEdit }: AddWednesdayFor
 
         <div>
           <Label htmlFor="maxParticipantsPrimary">
-            Nombre maximum de participants (Primaire - CP à CM2)
+            Nombre maximum de participants (Élémentaire - CP à CM2)
           </Label>
           <Input
             id="maxParticipantsPrimary"

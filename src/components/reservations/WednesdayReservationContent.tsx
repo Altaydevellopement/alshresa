@@ -55,7 +55,7 @@ export const WednesdayReservationContent = () => {
   return (
     <>
       <BookingWizard steps={STEPS} current={step} onStepChange={setStep}>
-        <StepPanel active={step === 0} title="Quel enfant inscrire ?" description="Seuls les enfants accueillis le mercredi (maternelle et primaire) sont proposés.">
+        <StepPanel active={step === 0} title="Quel enfant inscrire ?" description="Seuls les enfants accueillis le mercredi (maternelle et élémentaire) sont proposés.">
           <ChildSelector
             variant="cards"
             selectedChild={selectedChild}

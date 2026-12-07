@@ -19,7 +19,7 @@ export const WednesdayAvailability = ({
         Maternelles : {wednesday.max_participants_kindergarten - wednesday.kindergartenReservations} places restantes
       </span>
       <span className="block text-foreground-secondary">
-        Primaires : {wednesday.max_participants_primary - wednesday.primaryReservations} places restantes
+        Élémentaires : {wednesday.max_participants_primary - wednesday.primaryReservations} places restantes
       </span>
     </div>;
 };

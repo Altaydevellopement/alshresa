@@ -34,7 +34,7 @@ const ParticipantsInputs = ({
 
       <div>
         <Label htmlFor="maxParticipantsPrimary">
-          Nombre maximum de participants (Primaire)
+          Nombre maximum de participants (Élémentaire)
         </Label>
         <Input
           id="maxParticipantsPrimary"

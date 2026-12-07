@@ -255,7 +255,7 @@ const AdminAvailableSpots = () => {
                         </Badge>
                       </div>
                       <div className="bg-white p-3 rounded-lg border">
-                        <h4 className="font-semibold text-foreground mb-2 text-sm">Primaire</h4>
+                        <h4 className="font-semibold text-foreground mb-2 text-sm">Élémentaire</h4>
                         <Badge variant={getSpotsBadgeVariant(primaryAvailable, spot.max_participants_primary)} className="text-sm px-2 py-1">
                           {primaryAvailable}/{spot.max_participants_primary} places
                         </Badge>
@@ -294,7 +294,7 @@ const AdminAvailableSpots = () => {
                               </Badge>
                             </div>
                             <div className="text-center">
-                              <div className="text-xs text-muted-foreground mb-1">Primaire</div>
+                              <div className="text-xs text-muted-foreground mb-1">Élémentaire</div>
                               <Badge variant={getSpotsBadgeVariant(spot.primary_spots, spot.primary_capacity)} className="text-xs">
                                 {spot.primary_spots}/{spot.primary_capacity}
                               </Badge>

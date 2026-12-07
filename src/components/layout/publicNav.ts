@@ -20,7 +20,7 @@ export const PUBLIC_ACTIVITIES: PublicActivity[] = [
     href: "/wednesday-reservations",
     icon: "wednesday",
     description: "Accueil à la journée, avec ou sans repas",
-    audience: "Maternelle et primaire",
+    audience: "Maternelle et élémentaire",
   },
   {
     key: "holidays",
@@ -28,7 +28,7 @@ export const PUBLIC_ACTIVITIES: PublicActivity[] = [
     href: "/holiday-reservations",
     icon: "holidays",
     description: "Stages, sorties et parc de jeux",
-    audience: "Maternelle et primaire",
+    audience: "Maternelle et élémentaire",
   },
   {
     key: "teen",

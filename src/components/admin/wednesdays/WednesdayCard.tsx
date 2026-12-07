@@ -53,7 +53,7 @@ export const WednesdayCard = ({ wednesday, onDelete, onEdit }: WednesdayCardProp
             Maternelle: {wednesday.max_participants_kindergarten}
           </p>
           <p className="text-xs text-muted-foreground">
-            Primaire: {wednesday.max_participants_primary}
+            Élémentaire: {wednesday.max_participants_primary}
           </p>
         </div>
       </div>

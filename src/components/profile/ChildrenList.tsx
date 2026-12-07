@@ -20,7 +20,7 @@ interface ChildrenListProps {
 const schoolCategory = (cls?: string | null) => {
   const c = (cls ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase()
   if (["PS", "MS", "GS"].includes(c)) return "Maternelle"
-  if (["CP", "CE1", "CE2", "CM1", "CM2"].includes(c)) return "Primaire"
+  if (["CP", "CE1", "CE2", "CM1", "CM2"].includes(c)) return "Élémentaire"
   if (["6EME", "5EME", "4EME", "3EME"].includes(c)) return "Ado"
   return null
 }

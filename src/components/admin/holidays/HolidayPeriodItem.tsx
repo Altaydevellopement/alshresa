@@ -48,7 +48,7 @@ const HolidayPeriodItem = ({
           </p>
           <div className="mb-2 flex flex-wrap gap-1.5">
             <Badge variant="outline" className="text-xs">Maternelle: {holiday.max_participants_kindergarten}</Badge>
-            <Badge variant="outline" className="text-xs">Primaire: {holiday.max_participants_primary}</Badge>
+            <Badge variant="outline" className="text-xs">Élémentaire: {holiday.max_participants_primary}</Badge>
             <Badge variant="outline" className="text-xs">Adolescents: {holiday.max_participants_teen}</Badge>
           </div>
           <div>

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 const CLASSES = ["PS", "MS", "GS", "CP", "CE1", "CE2", "CM1", "CM2", "6EME", "5EME", "4EME", "3EME"];
 const GROUPS = [
   { value: "maternelle", label: "Maternelle" },
-  { value: "primaire", label: "Primaire" },
+  { value: "primaire", label: "Élémentaire" },
   { value: "adolescent", label: "Adolescent" },
 ];
 

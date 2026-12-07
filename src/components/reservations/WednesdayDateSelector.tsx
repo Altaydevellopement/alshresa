@@ -69,7 +69,7 @@ export const WednesdayDateSelector = ({
     return "success" as const;
   };
 
-  const getGroupName = (isKinder: boolean) => isKinder ? 'maternelle' : 'primaire';
+  const getGroupName = (isKinder: boolean) => isKinder ? 'maternelle' : 'élémentaire';
 
   if (isLoading) {
     return <LoadingState rows={4} label="Chargement des mercredis…" />;

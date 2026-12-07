@@ -28,7 +28,7 @@ export const AdminGroupSelector = ({
         <SelectContent>
           <SelectItem value="all">Tous les groupes</SelectItem>
           <SelectItem value="maternelle">Maternelle</SelectItem>
-          <SelectItem value="primaire">Primaire</SelectItem>
+          <SelectItem value="primaire">Élémentaire</SelectItem>
         </SelectContent>
       </Select>
     </div>

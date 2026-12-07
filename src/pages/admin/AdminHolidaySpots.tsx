@@ -250,7 +250,7 @@ const AdminHolidaySpots = () => {
                             </Badge>
                           </div>
                           <div className="text-center">
-                            <div className="text-xs text-muted-foreground mb-0.5">Primaire</div>
+                            <div className="text-xs text-muted-foreground mb-0.5">Élémentaire</div>
                             <Badge variant={getSpotsBadgeVariant(spot.primary_spots, spot.primary_capacity)} className="text-xs px-1 py-0.5">
                               {spot.primary_spots}/{spot.primary_capacity}
                             </Badge>
