@@ -27,7 +27,7 @@ export const PUBLIC_ACTIVITIES: PublicActivity[] = [
     label: "Vacances scolaires",
     href: "/holiday-reservations",
     icon: "holidays",
-    description: "Stages, sorties et grands jeux",
+    description: "Stages, sorties et parc de jeux",
     audience: "Maternelle et primaire",
   },
   {
