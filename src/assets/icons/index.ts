@@ -91,7 +91,7 @@ export type IllustratedIconSize = keyof typeof ILLUSTRATED_ICON_SIZES | number;
 export const ILLUSTRATED_ICON_USAGE: Record<IllustratedIconName, string> = {
   dashboard: "Tableau de bord",
   wednesday: "Mercredis",
-  holidays: "Vacances scolaires",
+  holidays: "Vacances scolaires (cerf-volant : accueil sans hébergement, pas de tente)",
   "club-ado": "Club Ado",
   festival: "Festival",
   stage: "Spectacles",

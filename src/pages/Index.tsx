@@ -132,7 +132,7 @@ const Index = () => {
             <h3 className="mt-5 text-2xl font-extrabold">{hol.label}</h3>
             <p className="mt-1 inline-flex w-fit rounded-sm bg-card/80 px-2 py-0.5 text-xs font-semibold text-sun-ink">{hol.audience}</p>
             <p className="mt-3 max-w-md text-[15px] leading-relaxed text-foreground-secondary">
-              Stages cuisine, arts plastiques, multisports, grands jeux et sorties : chaque période a son programme.
+              Stages cuisine, arts plastiques, multisports, parc de jeux et sorties : chaque période a son programme.
               Réservez à la journée, avec ou sans repas.
             </p>
             <ul className="mt-5 flex flex-wrap gap-2" aria-label="Au programme">
@@ -140,7 +140,7 @@ const Index = () => {
                 { label: "Stages créatifs", dot: "bg-coral" },
                 { label: "Multisports", dot: "bg-mint-ink" },
                 { label: "Sorties", dot: "bg-azure-ink" },
-                { label: "Grands jeux", dot: "bg-apricot" },
+                { label: "Parc de jeux", dot: "bg-apricot" },
                 { label: "Repas sur place", dot: "bg-sun-ink" },
               ].map((chip) => (
                 <li key={chip.label} className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-[13px] font-semibold text-foreground shadow-xs">

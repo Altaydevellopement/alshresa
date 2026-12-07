@@ -111,6 +111,9 @@ Caractéristiques communes : grille 48 × 48, aplats de 2 à 4 couleurs de la pa
 pas de contour noir épais, pas d'identifiant interne (affichables plusieurs fois sur une page),
 style simple et adulte (pas de personnages enfantins).
 
+Le pictogramme des vacances (`holidays`) est un cerf-volant : l'Espace des 2 rives est un accueil
+de loisirs **sans hébergement** (ALSH), donc aucune image de tente, de camping ou de séjour.
+
 **Licence** : ces fichiers ont été dessinés pour le projet. Ils ne dérivent d'aucune bibliothèque,
 d'aucun pack d'icônes ni d'aucune ressource de Famly ou de Sawyer. Aucune licence tierce ne s'applique.
 Aucun emoji natif n'est utilisé.
