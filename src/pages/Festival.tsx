@@ -1,18 +1,16 @@
-import { Link } from "react-router-dom";
-import { BookOpen, Theater } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Theater } from "lucide-react";
 import { Navbar } from "@/components/ui/navbar";
 import { DevCredit } from "@/components/layout/DevCredit";
 import { PageHeader } from "@/components/design";
 import { FestivalProgramme } from "@/components/festival/FestivalProgramme";
+import { ProgramCta } from "@/components/festival/ProgramCta";
 import { useAuth } from "@/hooks/useAuth";
-import { useFamilyPeople, useFestivalProgramVisible } from "@/hooks/festival/useFestivalPublic";
+import { useFamilyPeople } from "@/hooks/festival/useFestivalPublic";
 
 /** Page publique du Festival : programme et réservation, avec ou sans compte. */
 const Festival = () => {
   const { isAuthenticated } = useAuth();
   const family = useFamilyPeople(isAuthenticated);
-  const { data: programVisible } = useFestivalProgramVisible();
 
   return (
     <div className="min-h-dvh bg-background">
@@ -26,17 +24,8 @@ const Festival = () => {
               ? "Choisissez un spectacle puis les membres de votre famille qui viendront."
               : "Réservez vos places en quelques secondes, sans créer de compte. Adultes et enfants comptent chacun pour une place."
           }
-          actions={
-            programVisible && (
-              <Button asChild variant="outline">
-                <Link to="/festivalprogram">
-                  <BookOpen aria-hidden="true" />
-                  Feuilleter le programme
-                </Link>
-              </Button>
-            )
-          }
         />
+        <ProgramCta />
         <FestivalProgramme
           mode={isAuthenticated && family.data ? "family" : "public"}
           defaults={family.data?.defaults}

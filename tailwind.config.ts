@@ -181,6 +181,17 @@ export default {
           "0%, 100%": { transform: "translateY(0) rotate(-4deg)" },
           "50%": { transform: "translateY(-8px) rotate(4deg)" },
         },
+        /* Bouton « Feuilleter le programme » : reflet qui balaie le bouton, puis pause */
+        "cta-shine": {
+          "0%": { transform: "translateX(0) skewX(-20deg)" },
+          "22%, 100%": { transform: "translateX(600%) skewX(-20deg)" },
+        },
+        /* … pendant que le livre bascule, comme une page qu'on tourne */
+        "cta-book": {
+          "0%, 16%, 100%": { transform: "rotate(0deg)" },
+          "5%": { transform: "rotate(-12deg)" },
+          "10%": { transform: "rotate(9deg)" },
+        },
         shake: {
           "0%, 100%": { transform: "translateX(0)" },
           "10%, 30%, 50%, 70%, 90%": { transform: "translateX(-2px)" },
@@ -195,6 +206,8 @@ export default {
         "fade-in-fast": "fade-in 0.2s cubic-bezier(0.23, 1, 0.32, 1)",
         "page-in": "page-in 0.16s cubic-bezier(0.23, 1, 0.32, 1)",
         "logo-bob": "logo-bob 5s ease-in-out infinite",
+        "cta-shine": "cta-shine 6s cubic-bezier(0.77, 0, 0.175, 1) 0.8s infinite",
+        "cta-book": "cta-book 6s cubic-bezier(0.77, 0, 0.175, 1) 0.8s infinite",
       },
     },
   },
