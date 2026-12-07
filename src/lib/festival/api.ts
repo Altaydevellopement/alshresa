@@ -304,14 +304,20 @@ export const fetchCleanupPending = async () => unwrap(await supabase.rpc("festiv
 
 /**
  * Supprime des fichiers du bucket festival-images. Pour une affiche encore
- * utilisée, la référence du spectacle est d'abord retirée.
+ * utilisée, la référence du spectacle est d'abord retirée ; pour une page du
+ * programme papier, la page est retirée du programme.
  */
-export const deleteStorageFiles = async (files: Pick<StorageFile, "name" | "in_use">[]) => {
-  const used = files.filter((f) => f.in_use).map((f) => f.name);
+export const deleteStorageFiles = async (files: Pick<StorageFile, "name" | "in_use" | "program_page">[]) => {
+  const usedPages = files.filter((f) => f.in_use && f.program_page != null).map((f) => f.name);
+  const used = files.filter((f) => f.in_use && f.program_page == null).map((f) => f.name);
   const unused = files.filter((f) => !f.in_use).map((f) => f.name);
   if (used.length) {
     // Le déclencheur inscrit chaque ancienne affiche dans la file de suppression
     unwrap(await supabase.from("festival_shows").update({ image_path: null }).in("image_path", used).select("id"));
+  }
+  if (usedPages.length) {
+    // Idem pour les pages du programme papier
+    unwrap(await supabase.from("festival_program_pages").delete().in("image_path", usedPages).select("id"));
   }
   if (unused.length) {
     unwrap(await supabase.rpc("festival_queue_orphans", { p_paths: unused }));

@@ -25,6 +25,7 @@ const TermsOfOperation = lazy(() => import("./pages/TermsOfOperation"));
 const HolidayProgram = lazy(() => import("./pages/HolidayProgram"));
 const Festival = lazy(() => import("./pages/Festival"));
 const FamilyFestival = lazy(() => import("./pages/FamilyFestival"));
+const FestivalProgram = lazy(() => import("./pages/FestivalProgram"));
 const Prices = lazy(() => import("./pages/Prices"));
 const MyWaitlist = lazy(() => import("./pages/MyWaitlist"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
@@ -57,6 +58,7 @@ const AdminNotifications = lazy(() => import("./pages/admin/AdminNotifications")
 const AdminFestivalShows = lazy(() => import("./pages/admin/festival/AdminFestivalShows"));
 const AdminFestivalReservations = lazy(() => import("./pages/admin/festival/AdminFestivalReservations"));
 const AdminFestivalStorage = lazy(() => import("./pages/admin/festival/AdminFestivalStorage"));
+const AdminFestivalProgram = lazy(() => import("./pages/admin/festival/AdminFestivalProgram"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -88,8 +90,10 @@ const App = () => (
             <Route path="/terms-of-operation" element={<TermsOfOperation />} />
             <Route path="/holiday-program" element={<HolidayProgram />} />
             <Route path="/festival" element={<Festival />} />
-            {/* Ancien livret du festival (images) remplacé par le module Festival */}
-            <Route path="/festival-program" element={<Navigate to="/festival" replace />} />
+            {/* Programme papier à feuilleter (activé depuis Administration › Festival › Programme papier) */}
+            <Route path="/festivalprogram" element={<FestivalProgram />} />
+            {/* Adresse de l'ancien livret du festival */}
+            <Route path="/festival-program" element={<Navigate to="/festivalprogram" replace />} />
             <Route path="/prices" element={<Prices />} />
             
             {/* Espace familles : toutes les pages partagent le même layout */}
@@ -146,6 +150,7 @@ const App = () => (
               <Route path="festival" element={<AdminFestivalShows />} />
               <Route path="festival/reservations" element={<AdminFestivalReservations />} />
               <Route path="festival/storage" element={<AdminFestivalStorage />} />
+              <Route path="festival/programme" element={<AdminFestivalProgram />} />
             </Route>
           </Routes>
           </Suspense>

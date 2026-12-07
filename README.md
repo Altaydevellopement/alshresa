@@ -24,8 +24,12 @@ React + Vite + Tailwind/shadcn, base de données **Supabase**, hébergement **Ve
   site plus léger (pages admin chargées à la demande).
 - **Festival** : programme des spectacles et réservation en ligne (avec ou sans compte),
   entièrement géré depuis *Administration › Festival* : affiches, réservations,
-  exports, emailing et nettoyage du stockage, sans passer par Supabase. Remplace
-  l'ancien livret (`/festival-program` redirige vers `/festival`).
+  exports, emailing et nettoyage du stockage, sans passer par Supabase.
+- **Programme papier à feuilleter** : `/festivalprogram` présente le programme imprimé du
+  Festival page par page (livret qui se tourne sur ordinateur, glissement au doigt sur
+  téléphone, loupe jusqu'à 400 %). Les pages (PDF ou images) se déposent et la page
+  s'active ou se désactive dans *Administration › Festival › Programme papier*.
+  L'ancienne adresse `/festival-program` redirige vers `/festivalprogram`.
 
 ## Interface (identité « Joyful Family »)
 
@@ -33,8 +37,9 @@ React + Vite + Tailwind/shadcn, base de données **Supabase**, hébergement **Ve
   Mes enfants, Liste d'attente, Notifications, Rendez-vous, Mon compte.
 - Administration : `/admin` (tableau de bord), navigation latérale groupée, `/admin/settings`.
 - Festival : `/festival` (public, et pré-rempli pour les familles connectées),
-  `/festival-reservations` (espace familles), `/admin/festival`,
-  `/admin/festival/reservations`, `/admin/festival/storage`.
+  `/festival-reservations` (espace familles), `/festivalprogram` (programme papier à feuilleter),
+  `/admin/festival`, `/admin/festival/reservations`, `/admin/festival/programme`,
+  `/admin/festival/storage`.
 - Design system : tokens dans `src/index.css`, composants communs dans `src/components/design`,
   layouts dans `src/components/layout`, pictogrammes illustrés dans `src/assets/icons`
   (affichés par `IllustratedIcon`). Détails et choix : `docs/refonte-joyful-family.md`
@@ -150,9 +155,31 @@ Ensuite tout se fait dans *Administration › Festival* :
 - **Réservations** : par réservation ou par spectateur, export Excel/PDF, emailing,
   suppression d'un ou plusieurs spectateurs ou réservations, ou de tous les spectateurs
   d'un spectacle. Les places libérées redeviennent aussitôt réservables.
+- **Programme papier** : voir ci-dessous.
 - **Stockage et maintenance** : espace occupé, images inutilisées, nettoyage. Si une
   suppression de fichier échoue (coupure réseau…), elle est gardée en attente et
   retentée automatiquement.
+
+### 3 quater. Programme papier du Festival (une seule fois)
+
+SQL Editor : exécuter `supabase/migrations/20261207000000_festival_programme_papier.sql`
+(après les scripts du Festival). Il ajoute le réglage d'activation (désactivé au départ), la
+table des pages et autorise le dossier `programme/` dans le stockage `festival-images`.
+
+Ensuite, dans *Administration › Festival › Programme papier* :
+
+- **Importer** : glisser le PDF du programme (toutes ses pages sont importées, dans l'ordre)
+  ou plusieurs photos / scans JPEG, PNG ou WebP (ajoutés dans l'ordre de leur nom de fichier :
+  `page-2` avant `page-10`). Chaque page est convertie dans le navigateur en WebP de 2 000 px
+  maximum (jamais plus de 1 Mo) ; les nouvelles pages s'ajoutent à la fin. Un PDF protégé par
+  mot de passe est refusé.
+- **Ordonner** : glisser une vignette ou utiliser les flèches ; **remplacer** l'image d'une
+  page ; **supprimer** une page, une sélection ou tout le programme (les images sont effacées
+  du stockage).
+- **Activer / désactiver** la page `/festivalprogram`. Désactivée, les visiteurs voient un
+  message d'attente et aucun lien n'apparaît ; les administrateurs connectés peuvent
+  l'ouvrir en aperçu. Activée et non vide, un lien « Programme du Festival » apparaît dans
+  le menu *Infos pratiques* et un bouton « Feuilleter le programme » sur les pages Festival.
 
 ### 4. Vercel
 
@@ -189,6 +216,9 @@ select id, email, 'admin' from auth.users where email = 'votre@email.fr';
 | `festival_shows`, `festival_reservations`, `festival_spectators` | Festival : spectacles, réservations (contact) et spectateurs nommés (adulte ou enfant, une place chacun) |
 | `festival_book` | Réservation Festival atomique (places restantes, maximum par réservation, spectacle ouvert, pas de doublon nom + prénom + commune + pseudo) |
 | `festival_delete_shows`, `festival_delete_reservations`, `festival_delete_spectators`, `festival_clear_show_spectators` | Suppressions réservées aux administrateurs, vérifiées côté serveur |
-| `festival_storage_cleanup` | Fichiers d'affiches à effacer (remplacées, retirées ou spectacle supprimé) ; vidée au fur et à mesure, retentée en cas d'échec |
+| `festival_storage_cleanup` | Fichiers d'affiches et de pages du programme à effacer (remplacées, retirées ou spectacle supprimé) ; vidée au fur et à mesure, retentée en cas d'échec |
+| `festival_program_pages`, `global_settings.festival_program_enabled` | Programme papier : pages (ordre, image WebP) et activation de `/festivalprogram` |
+| `festival_program_pages_public`, `festival_program_visible` | Lecture publique du programme (rien tant que la page est désactivée, sauf aperçu administrateur) |
+| `festival_program_add_page`, `festival_program_set_page_image`, `festival_program_reorder`, `festival_program_delete_pages` | Gestion des pages réservée aux administrateurs, vérifiée côté serveur |
 | `festival_emailings` | Historique des emailings Festival (nombre de destinataires, envois, échecs) |
 | `supabase/legacy_migrations/` | Anciennes migrations Lovable (archive, ne pas exécuter) |

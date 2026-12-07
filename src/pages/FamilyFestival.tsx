@@ -1,8 +1,10 @@
-import { Theater, Ticket } from "lucide-react";
+import { Link } from "react-router-dom";
+import { BookOpen, Theater, Ticket } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/design";
 import { FestivalProgramme } from "@/components/festival/FestivalProgramme";
-import { useFamilyPeople, useMyFestivalReservations } from "@/hooks/festival/useFestivalPublic";
+import { useFamilyPeople, useFestivalProgramVisible, useMyFestivalReservations } from "@/hooks/festival/useFestivalPublic";
 import { asShowState, formatShowDate, KIND_LABEL, SHOW_STATE_LABEL } from "@/lib/festival/format";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +15,7 @@ const FamilyFestival = () => {
   const family = useFamilyPeople(true);
   const mine = useMyFestivalReservations(true);
   const reservations = mine.data ?? [];
+  const { data: programVisible } = useFestivalProgramVisible();
 
   return (
     <div className="space-y-6">
@@ -20,6 +23,16 @@ const FamilyFestival = () => {
         icon={Theater}
         title="Festival"
         description="Réservez des places pour les spectacles en choisissant les membres de votre famille dans la liste, ou en saisissant d'autres noms."
+        actions={
+          programVisible && (
+            <Button asChild variant="outline">
+              <Link to="/festivalprogram">
+                <BookOpen aria-hidden="true" />
+                Feuilleter le programme
+              </Link>
+            </Button>
+          )
+        }
       />
 
       {reservations.length > 0 && (

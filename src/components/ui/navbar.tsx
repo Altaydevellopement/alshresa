@@ -10,7 +10,7 @@ import { BrandMark } from "@/components/layout/BrandMark";
 import { PUBLIC_ACTIVITIES, PUBLIC_INFO_LINKS } from "@/components/layout/publicNav";
 import { useNavbarData } from "./nav/hooks/useNavbarData";
 import { cn } from "@/lib/utils";
-import { useFestivalVisible } from "@/hooks/festival/useFestivalPublic";
+import { useFestivalProgramVisible, useFestivalVisible } from "@/hooks/festival/useFestivalPublic";
 
 interface MenuEntry {
   key: string;
@@ -71,6 +71,7 @@ const Navbar = () => {
   const [open, setOpen] = useState(false);
   // Festival visible seulement quand un spectacle est à l'affiche
   const { data: festivalVisible } = useFestivalVisible();
+  const { data: programVisible } = useFestivalProgramVisible();
   const { pathname } = useLocation();
 
   // Visiteurs : les activités mènent à la connexion ; familles connectées : directement à la réservation
@@ -81,7 +82,10 @@ const Navbar = () => {
     description: a.description,
     href: a.key === "festival" || isAuthenticated ? a.href : "/login",
   }));
-  const infos: MenuEntry[] = PUBLIC_INFO_LINKS.map((l) => ({ key: l.href, ...l }));
+  const infos: MenuEntry[] = PUBLIC_INFO_LINKS.filter((l) => l.requires !== "festivalProgram" || programVisible).map((l) => ({
+    key: l.href,
+    ...l,
+  }));
 
   const actions = isAuthenticated ? (
     <Button asChild>

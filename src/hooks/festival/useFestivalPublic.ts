@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { festivalKeys } from "@/lib/festival/api";
+import { fetchProgramVisible, fetchPublicProgram, programKeys } from "@/lib/festival/program";
 import type { FamilyPerson } from "@/components/festival/BookingForm";
 
 /** Y a-t-il au moins un spectacle à venir publié ? (affiche le lien « Festival ») */
@@ -68,4 +69,20 @@ export const useFamilyPeople = (enabled: boolean) =>
         people,
       };
     },
+  });
+
+/** Programme papier activé et non vide ? (affiche les liens vers /festivalprogram) */
+export const useFestivalProgramVisible = () =>
+  useQuery({
+    queryKey: programKeys.visible,
+    staleTime: 5 * 60_000,
+    queryFn: fetchProgramVisible,
+  });
+
+/** Pages du programme papier à feuilleter */
+export const useFestivalProgram = () =>
+  useQuery({
+    queryKey: programKeys.public,
+    staleTime: 60_000,
+    queryFn: fetchPublicProgram,
   });

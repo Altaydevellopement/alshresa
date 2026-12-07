@@ -250,6 +250,39 @@ export type Database = {
         }
         Relationships: []
       }
+      festival_program_pages: {
+        Row: {
+          id: string
+          sort_order: number
+          image_path: string
+          image_size: number | null
+          image_width: number | null
+          image_height: number | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          sort_order?: number
+          image_path: string
+          image_size?: number | null
+          image_width?: number | null
+          image_height?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          sort_order?: number
+          image_path?: string
+          image_size?: number | null
+          image_width?: number | null
+          image_height?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       authorized_emails: {
         Row: {
           created_at: string
@@ -409,6 +442,7 @@ export type Database = {
       global_settings: {
         Row: {
           created_at: string
+          festival_program_enabled: boolean
           hide_rdv_page: boolean
           hide_wednesday_reservations: boolean
           id: string
@@ -418,6 +452,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          festival_program_enabled?: boolean
           hide_rdv_page?: boolean
           hide_wednesday_reservations?: boolean
           id?: string
@@ -427,6 +462,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          festival_program_enabled?: boolean
           hide_rdv_page?: boolean
           hide_wednesday_reservations?: boolean
           id?: string
@@ -1337,6 +1373,8 @@ export type Database = {
           pending_cleanup: boolean
           cleanup_attempts: number
           cleanup_error: string | null
+          /** Numéro de la page du programme papier qui utilise ce fichier */
+          program_page: number | null
         }[]
       }
       festival_queue_orphans: { Args: { p_paths: string[] }; Returns: string[] }
@@ -1355,6 +1393,28 @@ export type Database = {
         Args: { p_show_id: string }
         Returns: { email: string; first_name: string; last_name: string }[]
       }
+      festival_program_enabled: { Args: Record<PropertyKey, never>; Returns: boolean }
+      festival_program_visible: { Args: Record<PropertyKey, never>; Returns: boolean }
+      festival_program_pages_public: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          page_number: number
+          image_path: string
+          image_width: number | null
+          image_height: number | null
+        }[]
+      }
+      festival_program_add_page: {
+        Args: { p_path: string; p_size: number; p_width: number; p_height: number }
+        Returns: string
+      }
+      festival_program_set_page_image: {
+        Args: { p_page_id: string; p_path: string; p_size: number; p_width: number; p_height: number }
+        Returns: string
+      }
+      festival_program_reorder: { Args: { p_page_ids: string[] }; Returns: undefined }
+      festival_program_delete_pages: { Args: { p_page_ids: string[] }; Returns: string[] }
     }
     Enums: {
       school_class_group: "kindergarten" | "primary" | "teen"

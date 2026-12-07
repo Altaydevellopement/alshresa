@@ -30,6 +30,9 @@ export const FestivalDashboardCard = () => {
           <Button asChild variant="link" size="sm" className="px-0">
             <Link to="/admin/festival">Spectacles</Link>
           </Button>
+          <Button asChild variant="link" size="sm" className="px-0">
+            <Link to="/admin/festival/programme">Programme papier</Link>
+          </Button>
         </div>
       </CardHeader>
       <CardContent>

@@ -39,6 +39,10 @@ const randomSuffix = () => nanoid(10).toLowerCase().replace(/[^a-z0-9]/g, "x");
 export const buildImagePath = (showId: string, title: string) =>
   `spectacles/${showId}/${slugify(title)}-${randomSuffix()}.webp`;
 
+/** Chemin d'une page du programme papier : programme/page-<nom du fichier>-<aléatoire>.webp */
+export const buildProgramPagePath = (label: string) =>
+  `programme/${slugify(`page ${label.replace(/\.[a-z0-9]+$/i, "")}`).replace(/-+$/, "")}-${randomSuffix()}.webp`;
+
 const explainStorageError = (status: number, raw: string) => {
   const text = raw.toLowerCase();
   if (status === 413 || text.includes("too large") || text.includes("maximum allowed size")) {

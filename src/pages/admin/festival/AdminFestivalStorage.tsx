@@ -76,7 +76,8 @@ const AdminFestivalStorage = () => {
     }
   };
 
-  const usedInDeletion = toDelete?.filter((f) => f.in_use) ?? [];
+  const usedInDeletion = toDelete?.filter((f) => f.in_use && f.program_page == null) ?? [];
+  const pagesInDeletion = toDelete?.filter((f) => f.in_use && f.program_page != null) ?? [];
 
   return (
     <div className="space-y-4">
@@ -84,7 +85,7 @@ const AdminFestivalStorage = () => {
         icon={HardDrive}
         eyebrow="Festival"
         title="Stockage et maintenance"
-        description="Espace occupé par les affiches du Festival (bucket festival-images uniquement). Repérez et supprimez les images qui ne servent plus."
+        description="Espace occupé par les affiches et les pages du programme papier du Festival (bucket festival-images uniquement). Repérez et supprimez les images qui ne servent plus."
         actions={
           <>
             <Button asChild variant="outline" className={COMPACT_BTN}>
@@ -178,7 +179,7 @@ const AdminFestivalStorage = () => {
                     />
                   </th>
                   <th scope="col" className="w-14 px-2 font-semibold">Aperçu</th>
-                  <th scope="col" className="px-2 font-semibold">Spectacle</th>
+                  <th scope="col" className="px-2 font-semibold">Utilisée par</th>
                   <th scope="col" className="px-2 font-semibold">Fichier</th>
                   <th scope="col" className="w-20 px-2 text-right font-semibold">Taille</th>
                   <th scope="col" className="w-32 px-2 font-semibold">Ajoutée le</th>
@@ -207,6 +208,10 @@ const AdminFestivalStorage = () => {
                             {f.show_title}
                             {f.show_archived && <span className="ml-1 font-normal text-muted-foreground">(archivé)</span>}
                           </span>
+                        ) : f.program_page != null ? (
+                          <Link to="/admin/festival/programme" className="block max-w-[220px] truncate font-semibold hover:underline">
+                            Programme papier · page {f.program_page}
+                          </Link>
                         ) : (
                           <span className="text-muted-foreground">—</span>
                         )}
@@ -263,6 +268,16 @@ const AdminFestivalStorage = () => {
                     <span>
                       {usedInDeletion.length === 1 ? "Cette image est encore l'affiche de " : "Ces images sont encore les affiches de "}
                       <strong>{usedInDeletion.map((f) => f.show_title).join(", ")}</strong>. Le spectacle restera en place, sans affiche.
+                    </span>
+                  </p>
+                )}
+                {pagesInDeletion.length > 0 && (
+                  <p className="flex items-start gap-1.5 rounded-md bg-warning-soft px-2.5 py-2 text-warning">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>
+                      {pagesInDeletion.length === 1 ? "Cette image est la page " : "Ces images sont les pages "}
+                      <strong>{pagesInDeletion.map((f) => f.program_page).sort((a, b) => (a ?? 0) - (b ?? 0)).join(", ")}</strong> du
+                      programme papier : {pagesInDeletion.length === 1 ? "elle sera retirée" : "elles seront retirées"} du programme.
                     </span>
                   </p>
                 )}

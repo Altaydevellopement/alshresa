@@ -148,12 +148,16 @@ export default {
         180: "180ms",
         250: "250ms",
         400: "400ms",
+        // Tour de page du programme papier
+        450: "450ms",
       },
       transitionTimingFunction: {
         // Démarre vite puis freine doucement : sensation de réactivité
         soft: "cubic-bezier(0.23, 1, 0.32, 1)",
         // Courbe des tiroirs iOS
         drawer: "cubic-bezier(0.32, 0.72, 0, 1)",
+        // Déplacement à l'écran (accélère puis freine) : pages du programme papier qui tournent
+        move: "cubic-bezier(0.77, 0, 0.175, 1)",
       },
       keyframes: {
         "accordion-down": {

@@ -120,17 +120,45 @@ const encodeWebp = async (canvas: HTMLCanvasElement, quality: number): Promise<B
   return new Blob([buffer], { type: "image/webp" });
 };
 
+export interface OptimizeOptions {
+  /** Plus grand côté en pixels (1 600 par défaut ; 2 000 pour les pages du programme) */
+  maxDimension?: number;
+  /** Poids visé tant que la qualité reste bonne (300 Ko par défaut) */
+  targetBytes?: number;
+}
+
+/** Réglages des pages du programme papier : plus grandes que les affiches, pour lire les petits textes. */
+export const PROGRAM_PAGE_OPTIONS: OptimizeOptions = { maxDimension: 2000, targetBytes: 450 * 1024 };
+
 /** Convertit, redimensionne et compresse l'image choisie. */
-export const optimizeImage = async (file: File): Promise<OptimizedImage> => {
+export const optimizeImage = async (file: File, options: OptimizeOptions = {}): Promise<OptimizedImage> => {
   const invalid = validateImageFile(file);
   if (invalid) throw new Error(invalid);
-
   const source = await loadSource(file);
+  return optimizeSource(source, { name: file.name, size: file.size }, options);
+};
+
+/**
+ * Même optimisation à partir d'un canvas déjà dessiné (page d'un PDF rendue
+ * dans le navigateur, par exemple). Le canvas n'est pas modifié.
+ */
+export const optimizeCanvas = (
+  canvas: HTMLCanvasElement,
+  original: { name: string; size: number },
+  options: OptimizeOptions = {},
+): Promise<OptimizedImage> =>
+  optimizeSource({ image: canvas, width: canvas.width, height: canvas.height, release: () => {} }, original, options);
+
+const optimizeSource = async (
+  source: Source,
+  original: { name: string; size: number },
+  { maxDimension = MAX_DIMENSION, targetBytes = TARGET_BYTES }: OptimizeOptions,
+): Promise<OptimizedImage> => {
   try {
     const { width: w0, height: h0 } = source;
     if (!w0 || !h0) throw new Error("Impossible de lire les dimensions de l'image.");
 
-    const scale = Math.min(1, MAX_DIMENSION / Math.max(w0, h0));
+    const scale = Math.min(1, maxDimension / Math.max(w0, h0));
     let width = Math.max(1, Math.round(w0 * scale));
     let height = Math.max(1, Math.round(h0 * scale));
     let canvas = draw(source, width, height);
@@ -138,9 +166,9 @@ export const optimizeImage = async (file: File): Promise<OptimizedImage> => {
     let quality = TARGET_QUALITIES[0];
     let blob = await encodeWebp(canvas, quality);
 
-    // 1. Viser 100–300 Ko tant que la qualité reste bonne
+    // 1. Viser le poids cible (300 Ko pour une affiche) tant que la qualité reste bonne
     for (const q of TARGET_QUALITIES.slice(1)) {
-      if (blob.size <= TARGET_BYTES) break;
+      if (blob.size <= targetBytes) break;
       quality = q;
       blob = await encodeWebp(canvas, quality);
     }
@@ -166,8 +194,8 @@ export const optimizeImage = async (file: File): Promise<OptimizedImage> => {
       height,
       size: blob.size,
       quality,
-      originalName: file.name,
-      originalSize: file.size,
+      originalName: original.name,
+      originalSize: original.size,
       originalWidth: w0,
       originalHeight: h0,
     };

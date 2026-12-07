@@ -8,7 +8,7 @@ import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { useNotifications } from "@/hooks/notifications/useNotifications";
 import { useAuth } from "@/hooks/useAuth";
 import { PushMenuButton } from "@/components/pwa/PushMenuButton";
-import { useFestivalVisible } from "@/hooks/festival/useFestivalPublic";
+import { useFestivalProgramVisible, useFestivalVisible } from "@/hooks/festival/useFestivalPublic";
 
 /** Layout de l'espace familles (toutes les pages après connexion). */
 export const FamilyLayout = () => {
@@ -17,6 +17,12 @@ export const FamilyLayout = () => {
   const { unreadCount } = useNotifications(true);
   // Le lien Festival n'apparaît que lorsqu'un spectacle est à l'affiche
   const { data: festivalVisible } = useFestivalVisible();
+  // Le programme papier n'apparaît que lorsque sa page est activée et contient des pages
+  const { data: programVisible } = useFestivalProgramVisible();
+  const infoLinks = useMemo(
+    () => INFO_LINKS.filter((l) => l.requires !== "festivalProgram" || programVisible),
+    [programVisible],
+  );
 
   // La navigation suit les droits réels du compte (accès mercredis / rendez-vous)
   const groups: NavGroup[] = useMemo(
@@ -43,7 +49,7 @@ export const FamilyLayout = () => {
       brand={<BrandMark to="/dashboard" subtitle="Espace familles" />}
       groups={groups}
       variant="family"
-      secondaryLinks={INFO_LINKS}
+      secondaryLinks={infoLinks}
       userLabel={fullName || profile?.email || "Mon compte"}
       userSubLabel={fullName ? profile?.email : undefined}
       onLogout={handleLogout}

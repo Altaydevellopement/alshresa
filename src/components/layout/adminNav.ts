@@ -34,6 +34,7 @@ export const ADMIN_NAV: NavGroup[] = [
     items: [
       { label: "Spectacles", href: "/admin/festival", icon: "stage" },
       { label: "Réservations", href: "/admin/festival/reservations", icon: "ticket" },
+      { label: "Programme papier", href: "/admin/festival/programme", icon: "program" },
       { label: "Stockage et maintenance", href: "/admin/festival/storage", icon: "storage" },
     ],
   },

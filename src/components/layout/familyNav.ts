@@ -8,7 +8,7 @@ export interface NavLinkItem {
   /** Courte description (menus déroulants publics) */
   description?: string;
   /** clé de droit : l'entrée est masquée si le droit est absent */
-  requires?: "wednesday" | "rdv" | "festival";
+  requires?: "wednesday" | "rdv" | "festival" | "festivalProgram";
   badge?: "notifications";
 }
 
@@ -42,6 +42,13 @@ export const FAMILY_NAV: NavGroup[] = [
 
 export const INFO_LINKS: NavLinkItem[] = [
   { label: "Programme des vacances", href: "/holiday-program", icon: "program", description: "Les animations de chaque période" },
+  {
+    label: "Programme du Festival",
+    href: "/festivalprogram",
+    icon: "festival",
+    description: "Le programme papier à feuilleter",
+    requires: "festivalProgram",
+  },
   { label: "Tarifs", href: "/prices", icon: "prices", description: "Simulateur selon votre quotient familial" },
   { label: "Règlement", href: "/terms-of-operation", icon: "document", description: "Fonctionnement de l'accueil de loisirs" },
   { label: "CGU", href: "/terms-of-service", icon: "document", description: "Conditions d'utilisation du site" },
