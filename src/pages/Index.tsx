@@ -109,7 +109,8 @@ const Index = () => {
             </div>
           </div>
 
-          <HeroVisual />
+          {/* Smartphone : logo et bâtiment en haut de page */}
+          <HeroVisual className="order-first sm:order-none" />
         </div>
       </section>
 

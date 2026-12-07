@@ -1,10 +1,12 @@
+import { cn } from "@/lib/utils";
+
 /**
  * Composition du bandeau d'accueil : aquarelle du bâtiment dans un cadre arrondi,
  * formes géométriques colorées et logo qui flotte doucement.
  * Purement décoratif pour les lecteurs d'écran, sauf l'image (texte alternatif).
  */
-export const HeroVisual = () => (
-  <div className="relative mx-auto w-full max-w-[560px] px-3 pb-6 pt-4 sm:px-6">
+export const HeroVisual = ({ className }: { className?: string }) => (
+  <div className={cn("relative mx-auto w-full max-w-[560px] px-3 pb-6 pt-4 sm:px-6", className)}>
     {/* Formes décoratives */}
     <span className="absolute -right-1 top-0 h-28 w-28 rounded-full bg-sun sm:h-36 sm:w-36" aria-hidden="true" />
     <span className="absolute -left-1 bottom-2 h-24 w-24 rounded-[28px] bg-mint rotate-12 sm:h-28 sm:w-28" aria-hidden="true" />
