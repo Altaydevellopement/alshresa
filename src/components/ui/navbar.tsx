@@ -104,7 +104,7 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-40 material material-edge-bottom pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 md:px-8">
-        <BrandMark to="/" subtitle="Réservations en ligne" />
+        <BrandMark to="/" subtitle="Pîtres – Le Manoir-sur-Seine" />
 
         {/* Ordinateur : menus déroulants illustrés */}
         <NavigationMenu.Root className="relative ml-auto hidden lg:block" delayDuration={60} aria-label="Navigation">
