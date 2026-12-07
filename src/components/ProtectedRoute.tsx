@@ -2,10 +2,7 @@
 import { ReactNode, useEffect, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { Link } from "react-router-dom";
-import { Lock } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { EmptyState, FullPageLoader } from "@/components/design";
+import { FullPageLoader } from "@/components/design";
 
 interface ProtectedRouteProps {
   children: ReactNode;
@@ -28,30 +25,14 @@ export function ProtectedRoute({ children, requireAdmin = false }: ProtectedRout
     return <FullPageLoader label="Vérification de votre session…" />;
   }
 
-  // Rediriger vers la page de connexion seulement pour les routes admin
   if (!isAuthenticated) {
     // Pour les routes admin, rediriger vers /admin-login
     if (location.pathname.startsWith('/admin')) {
       return <Navigate to="/admin-login" state={{ from: location }} replace />;
     }
-    // Pour toutes les autres routes protégées, afficher un message ou un bouton de redirection
-    // sans faire de redirection automatique
-    return (
-      <div className="min-h-dvh bg-gradient-warm flex items-center justify-center p-4">
-        <div className="w-full max-w-md rounded-2xl border border-border bg-card shadow-md">
-          <EmptyState
-            icon={Lock}
-            title="Accès restreint"
-            description="Vous devez être connecté pour accéder à cette page."
-            action={
-              <Button asChild size="lg">
-                <Link to="/login">Se connecter</Link>
-              </Button>
-            }
-          />
-        </div>
-      </div>
-    );
+    // Espace familles : session absente ou expirée (déconnexion, application
+    // restée ouverte longtemps…) → retour direct à la page d'accueil
+    return <Navigate to="/" replace />;
   }
 
   // Si l'utilisateur est authentifié, permettre l'accès
