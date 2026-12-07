@@ -62,7 +62,8 @@ const Index = () => {
                 </span>
               </span>
             </h1>
-            <p className="text-base sm:mt-5 leading-relaxed text-foreground-secondary md:text-lg">
+            {/* Smartphone : texte justifié, taille ajustée à l'écran pour tenir sur 4 lignes */}
+            <p className="text-justify text-[length:clamp(13px,3.6vw,15px)] leading-relaxed text-foreground-secondary sm:mt-5 sm:text-left sm:text-base md:text-lg">
               Bienvenue sur la plateforme de réservation de l'<strong className="font-semibold text-foreground">Espace des 2 rives</strong>,
               votre partenaire de confiance pour l'épanouissement de vos enfants : mercredis, vacances scolaires, Club Ado et Festival.
             </p>
