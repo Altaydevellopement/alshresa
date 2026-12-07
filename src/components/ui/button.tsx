@@ -10,7 +10,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /* Principal : violet pastel, texte encre (9.3:1). Aucun violet vif sur les boutons */
+        /* Principal : bleu pastel, texte encre (9.8:1). Jamais de violet */
         default: "bg-primary-pastel text-foreground shadow-xs hover:bg-primary-pastel-hover",
         /* Suppression : rouge fonctionnel, discret mais identifiable */
         destructive: "border-destructive/35 bg-card text-destructive hover:bg-destructive-soft hover:border-destructive/60",

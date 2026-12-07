@@ -4,54 +4,54 @@
 
 /* ==========================================================================
    Design system « Joyful Family » — Espace des 2 rives
-   Dominante blanche, violet signature et touches de couleurs franches
-   (jaune solaire, corail, menthe, bleu ciel, rose doux) sur surfaces pastel.
+   Dominante blanche, bleu de marque (couleur du logo) et touches franches
+   de bleu ciel, abricot, corail, menthe et jaune sur surfaces pastel.
+   Aucun violet ni mauve : ni en fond, ni sur les boutons, ni dans le texte.
    Tous les tokens sont ici (HSL sans hsl()) et exposés à Tailwind dans
    tailwind.config.ts. Ne pas coder de couleurs en dur dans les composants.
    Documentation : docs/refonte-joyful-family.md
 
    Contrastes vérifiés (WCAG 2.2 AA, texte normal ≥ 4.5:1)
-   Blanc sur violet #6338C5 ............... 7.2:1  (boutons principaux)
-   Violet #6338C5 sur lavande #EEE7FC ..... 6.0:1  (élément actif)
-   Violet foncé #49259B sur lavande ....... 8.6:1
-   Texte #25243D sur fond #F7F8FC ......... 14.2:1
-   Texte secondaire #626578 sur blanc ..... 5.8:1  (sur fond général 5.4:1)
-   Texte #25243D sur jaune #FFC94D ........ 9.8:1  (sur corail 6.3:1, menthe 10.6:1)
+   Texte #1D2839 sur fond #F8F9FC ......... 14.1:1
+   Texte secondaire #545E6D sur blanc ..... 6.6:1  (#5F6977 : 5.6:1)
+   Texte sur bleu pastel #A8D8FA .......... 9.8:1  (boutons principaux ; survol 8.2:1)
+   Bleu #226EB4 sur blanc ................. 5.3:1  (sur bleu très clair 4.75:1)
+   Bleu profond #1D5F96 sur bleu clair .... 6.0:1  (liens, élément actif)
+   Texte sur jaune #FFC94D ................ 9.7:1  (sur corail 6.2:1, menthe 10.4:1)
    Encre jaune #8A5A00 / fond #FFF4D6 ..... 5.4:1
    Encre corail #B3361E / fond #FFEDE8 .... 5.4:1
    Encre menthe #17694A / fond #E6F8F0 .... 6.0:1
    Encre ciel #1C5F94 / fond #E8F4FD ...... 6.0:1
-   Encre rose #A3336A / fond #FDEDF4 ...... 5.7:1
-   Les couleurs vives (jaune, corail, menthe, ciel, rose) ne portent jamais
-   de texte blanc : elles servent aux pictogrammes, fonds et accents.
+   Encre abricot #9B4308 / fond #FFF0E0 ... 5.9:1  (texte secondaire 5.9:1)
+   Les couleurs vives claires (jaune, corail, menthe, ciel, abricot) ne portent
+   jamais de texte blanc : elles servent aux pictogrammes, fonds et accents.
    ========================================================================== */
 
 @layer base {
   :root {
     /* Fonds et surfaces */
-    --background: 228 45% 98%;           /* fond général #F7F8FC */
-    --foreground: 242 26% 19%;           /* texte principal #25243D */
-    --surface: 231 33% 96%;              /* fond secondaire #F1F2F8 */
-    --hover: 255 75% 97%;                /* survol #F4F1FD */
-    --selected: 260 78% 95%;             /* sélection = lavande #EEE7FC */
+    --background: 216 40% 98%;           /* fond général #F8F9FC */
+    --foreground: 218 32% 17%;           /* texte principal, bleu nuit #1D2839 */
+    --surface: 216 30% 96%;              /* fond secondaire #F2F4F8 */
+    --hover: 206 75% 97%;                /* survol bleu très clair #F2F8FD */
+    --selected: 206 84% 95%;             /* sélection bleu ciel #E8F4FD */
     --card: 0 0% 100%;
-    --card-foreground: 242 26% 19%;
+    --card-foreground: 218 32% 17%;
     --popover: 0 0% 100%;
-    --popover-foreground: 242 26% 19%;
+    --popover-foreground: 218 32% 17%;
 
-    /* Marque : violet signature */
-    --primary: 258 56% 50%;              /* #6338C5 */
-    --primary-hover: 258 61% 38%;        /* violet foncé #49259B */
-    --primary-ink: 258 61% 38%;          /* texte violet sur fonds teintés */
-    --primary-light: 257 75% 84%;        /* #C9B8F5 */
-    --primary-subtle: 260 78% 95%;       /* lavande #EEE7FC */
-    /* Pastels violets : boutons et grands aplats (pas de violet vif en fond) */
-    --primary-pastel: 258 80% 87%;       /* #D3C3F8 — boutons, texte foncé 9,3:1 */
-    --primary-pastel-hover: 258 72% 82%; /* #C4B0F2 — survol, texte foncé 7,8:1 */
-    --lilac: 259 80% 92%;                /* #E5DAFB — bandeaux et cartes d'accueil */
+    /* Marque : bleu (couleur du logo). Aucun violet dans l'interface */
+    --primary: 209 68% 42%;              /* bleu de marque #226EB4 (5,3:1 sur blanc, 4,75:1 sur bleu ciel) */
+    --primary-hover: 207 68% 35%;        /* bleu profond #1D5F96 */
+    --primary-ink: 207 68% 35%;          /* texte bleu sur fonds teintés (6:1 sur bleu ciel) */
+    --primary-light: 205 89% 82%;        /* bleu ciel #A8D8FA */
+    --primary-subtle: 206 84% 95%;       /* bleu très clair #E8F4FD */
+    /* Boutons principaux : bleu pastel, texte foncé */
+    --primary-pastel: 205 89% 82%;       /* #A8D8FA — boutons, texte foncé 9,8:1 */
+    --primary-pastel-hover: 205 85% 75%; /* #89C8F5 — survol, texte foncé 8,2:1 */
     --primary-foreground: 0 0% 100%;
-    --link: 258 56% 50%;
-    --link-hover: 258 61% 38%;
+    --link: 207 68% 35%;
+    --link-hover: 209 68% 42%;
 
     /* Couleurs d'accent Joyful Family (vif / pastel / encre lisible) */
     --sun: 42 100% 65%;                  /* jaune solaire #FFC94D */
@@ -66,19 +66,18 @@
     --azure: 205 89% 82%;                /* bleu ciel #A8D8FA */
     --azure-soft: 206 84% 95%;           /* #E8F4FD */
     --azure-ink: 207 68% 35%;            /* #1C5F94 */
-    --blush: 333 75% 84%;                /* rose doux #F5B8D3 */
-    --blush-soft: 334 80% 96%;           /* #FDEDF4 */
-    --blush-ink: 331 52% 42%;            /* #A3336A */
-    --lavender: 260 78% 95%;             /* #EEE7FC */
+    --apricot: 28 100% 70%;              /* abricot #FFAD66 */
+    --apricot-soft: 30 100% 94%;         /* #FFF0E0 — carte d'accueil */
+    --apricot-ink: 24 90% 32%;           /* #9B4308 (5,9:1 sur abricot clair) */
 
     /* Rôles shadcn */
-    --secondary: 260 78% 95%;
-    --secondary-foreground: 258 61% 38%;
-    --accent: 255 75% 97%;
-    --accent-foreground: 242 26% 19%;
-    --muted: 231 33% 96%;
-    --muted-foreground: 232 10% 43%;     /* #626578 */
-    --foreground-secondary: 232 11% 40%; /* #5B5E72 */
+    --secondary: 206 84% 95%;
+    --secondary-foreground: 207 68% 35%;
+    --accent: 206 75% 97%;
+    --accent-foreground: 218 32% 17%;
+    --muted: 216 30% 96%;
+    --muted-foreground: 216 11% 42%;     /* #5F6977 (5,6:1 sur blanc) */
+    --foreground-secondary: 216 13% 38%; /* #545E6D (6,6:1 sur blanc) */
 
     /* États fonctionnels (distincts des couleurs de marque) */
     --success: 156 61% 30%;              /* #1E7A55 */
@@ -94,10 +93,10 @@
     --destructive-foreground: 0 0% 100%;
 
     /* Bordures */
-    --border: 240 24% 92%;               /* #E5E5EF */
-    --border-strong: 236 20% 85%;        /* #D2D3E1 */
-    --input: 236 20% 85%;
-    --ring: 258 56% 50%;
+    --border: 214 26% 91%;               /* #E2E7EE */
+    --border-strong: 214 20% 84%;        /* #CED5DE */
+    --input: 214 20% 84%;
+    --ring: 209 68% 42%;
 
     /* Rayons (familles) : cartes 14 px, boutons et champs 10 px, badges 6 px.
        L'administration les réduit (voir « Densité compacte » plus bas). */
@@ -115,19 +114,19 @@
     --cell-py: 0.5rem;                   /* cellules de tableau */
     --title-size: 1.625rem;              /* titre de page 26 px */
 
-    /* Ombres légères, teintées d'encre violette */
-    --shadow-xs: 0 1px 2px rgba(37, 36, 61, 0.05);
-    --shadow-sm: 0 1px 3px rgba(37, 36, 61, 0.06), 0 1px 2px rgba(37, 36, 61, 0.03);
-    --shadow-md: 0 8px 20px -6px rgba(37, 36, 61, 0.12);
-    --shadow-lg: 0 18px 44px -14px rgba(37, 36, 61, 0.22);
-    --shadow-pop: 0 12px 28px -12px rgba(99, 56, 197, 0.35);
+    /* Ombres légères, teintées de bleu nuit */
+    --shadow-xs: 0 1px 2px rgba(29, 40, 57, 0.05);
+    --shadow-sm: 0 1px 3px rgba(29, 40, 57, 0.06), 0 1px 2px rgba(29, 40, 57, 0.03);
+    --shadow-md: 0 8px 20px -6px rgba(29, 40, 57, 0.12);
+    --shadow-lg: 0 18px 44px -14px rgba(29, 40, 57, 0.22);
+    --shadow-pop: 0 12px 28px -12px rgba(36, 115, 188, 0.32);
 
     /* Barre latérale */
     --sidebar: 0 0% 100%;
-    --sidebar-foreground: 232 11% 40%;
-    --sidebar-accent: 260 78% 95%;
-    --sidebar-accent-foreground: 258 61% 38%;
-    --sidebar-border: 240 24% 92%;
+    --sidebar-foreground: 216 13% 38%;
+    --sidebar-accent: 206 84% 95%;
+    --sidebar-accent-foreground: 207 68% 35%;
+    --sidebar-border: 214 26% 91%;
 
     /* Anciens noms (Coral Soft / Sage & Linen) redirigés, par sécurité */
     --surface-muted: var(--surface);
@@ -239,9 +238,9 @@
   /* Contraste renforcé : bordures plus marquées */
   @media (prefers-contrast: more) {
     :root {
-      --border: 236 14% 62%;
-      --input: 236 14% 55%;
-      --muted-foreground: 236 16% 32%;
+      --border: 214 14% 62%;
+      --input: 214 14% 55%;
+      --muted-foreground: 216 16% 30%;
     }
   }
 }

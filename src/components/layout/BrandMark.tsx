@@ -18,7 +18,7 @@ export const BrandMark = ({
       <span
         className={cn(
           "mt-0.5 inline-block rounded-sm px-1.5 py-px text-[11px] font-semibold",
-          tone === "admin" ? "bg-sun-soft text-sun-ink" : "bg-lavender text-primary-ink",
+          tone === "admin" ? "bg-sun-soft text-sun-ink" : "bg-primary-subtle text-primary-ink",
         )}
       >
         {subtitle ?? "Réservations"}

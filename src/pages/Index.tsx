@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 const activity = (key: (typeof PUBLIC_ACTIVITIES)[number]["key"]) => PUBLIC_ACTIVITIES.find((a) => a.key === key)!;
 
 const STEPS = [
-  { icon: "account", title: "Créez votre compte", text: "Avec l'adresse email communiquée lors de votre inscription à l'Espace des 2 rives.", tone: "bg-lavender" },
+  { icon: "account", title: "Créez votre compte", text: "Avec l'adresse email communiquée lors de votre inscription à l'Espace des 2 rives.", tone: "bg-azure-soft" },
   { icon: "children", title: "Ajoutez vos enfants", text: "Leur classe détermine les activités et les groupes proposés.", tone: "bg-mint-soft" },
   { icon: "booking", title: "Réservez vos journées", text: "Mercredis, vacances ou Club Ado, avec ou sans repas, en quelques clics.", tone: "bg-azure-soft" },
 ] as const;
@@ -36,7 +36,7 @@ const Index = () => {
 
       {/* Bandeau d'accueil */}
       <section className="relative overflow-hidden bg-card">
-        <span className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-lavender" aria-hidden="true" />
+        <span className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-primary-subtle" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-12 pt-8 md:px-8 md:pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-16">
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-primary-light/60 bg-card px-3 py-1 text-[12px] font-semibold text-primary-ink shadow-xs">
@@ -140,7 +140,7 @@ const Index = () => {
                 { label: "Stages créatifs", dot: "bg-coral" },
                 { label: "Multisports", dot: "bg-mint-ink" },
                 { label: "Sorties", dot: "bg-azure-ink" },
-                { label: "Grands jeux", dot: "bg-blush-ink" },
+                { label: "Grands jeux", dot: "bg-apricot" },
                 { label: "Repas sur place", dot: "bg-sun-ink" },
               ].map((chip) => (
                 <li key={chip.label} className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-[13px] font-semibold text-foreground shadow-xs">
@@ -163,13 +163,13 @@ const Index = () => {
           </article>
 
           <ActivityCard to={bookHref(wed.href)} icon={wed.icon} tone="azure" title={wed.label} description={wed.description} cta={wed.audience} />
-          <ActivityCard to={bookHref(teen.href)} icon={teen.icon} tone="grape" title={teen.label} description={teen.description} cta={teen.audience} />
+          <ActivityCard to={bookHref(teen.href)} icon={teen.icon} tone="mint" title={teen.label} description={teen.description} cta={teen.audience} />
           {festivalVisible ? (
             <ActivityCard to={fest.href} icon={fest.icon} tone="coral" title={fest.label} description={fest.description} cta="Voir les spectacles" />
           ) : (
             <ActivityCard to="/terms-of-operation" icon="document" tone="coral" title="Règlement" description="Inscriptions, horaires et fonctionnement de l'accueil" cta="Consulter" />
           )}
-          <ActivityCard to="/prices" icon="prices" tone="mint" title="Tarifs" description="Simulez votre tarif selon votre quotient familial" cta="Simuler" />
+          <ActivityCard to="/prices" icon="prices" tone="apricot" title="Tarifs" description="Simulez votre tarif selon votre quotient familial" cta="Simuler" />
         </div>
       </section>
 
@@ -195,7 +195,7 @@ const Index = () => {
               </li>
             ))}
           </ol>
-          <div className="mt-4 flex items-start gap-3 rounded-2xl bg-blush-soft p-4 md:items-center md:p-5">
+          <div className="mt-4 flex items-start gap-3 rounded-2xl bg-apricot-soft p-4 md:items-center md:p-5">
             <IllustratedIcon name="waitlist" size={44} />
             <p className="text-sm text-foreground">
               <strong className="font-semibold">Journée complète ?</strong> Inscrivez votre enfant en liste d'attente : dès qu'une place se
@@ -207,11 +207,11 @@ const Index = () => {
 
       {/* Contact */}
       <section className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-16" aria-labelledby="contact-title">
-        <div className="relative isolate overflow-hidden rounded-2xl bg-lilac px-6 py-8 text-foreground md:px-10 md:py-10">
+        <div className="relative isolate overflow-hidden rounded-2xl bg-azure-soft px-6 py-8 text-foreground md:px-10 md:py-10">
           {/* Formes pastel décoratives, plus petites sur mobile pour laisser respirer le texte */}
-          <span className="absolute -right-10 -top-10 -z-10 h-24 w-24 rounded-full bg-azure sm:-right-12 sm:-top-12 sm:h-44 sm:w-44" aria-hidden="true" />
+          <span className="absolute -right-10 -top-10 -z-10 h-24 w-24 rounded-full bg-mint sm:-right-12 sm:-top-12 sm:h-44 sm:w-44" aria-hidden="true" />
           <span className="absolute -bottom-20 right-32 -z-10 h-36 w-36 rounded-full bg-coral" aria-hidden="true" />
-          <span className="absolute -bottom-6 left-1/2 -z-10 h-16 w-16 rotate-12 rounded-2xl bg-mint" aria-hidden="true" />
+          <span className="absolute -bottom-6 left-1/2 -z-10 h-16 w-16 rotate-12 rounded-2xl bg-sun" aria-hidden="true" />
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-lg">
               <h2 id="contact-title" className="pr-10 text-2xl font-extrabold text-foreground sm:pr-0 md:text-3xl">Une question ? L'accueil vous répond.</h2>
@@ -220,7 +220,7 @@ const Index = () => {
               </p>
             </div>
             <div className="flex flex-col gap-2.5 sm:flex-row md:flex-col lg:flex-row">
-              <Button asChild size="lg" variant="outline" className="border-transparent bg-card hover:bg-lavender">
+              <Button asChild size="lg" variant="outline" className="border-transparent bg-card hover:bg-primary-subtle">
                 <a href="mailto:accueil@e2rives.fr">
                   <Mail aria-hidden="true" />
                   accueil@e2rives.fr

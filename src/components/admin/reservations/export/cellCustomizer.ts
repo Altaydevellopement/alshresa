@@ -7,7 +7,7 @@ const CLASS_COLORS = {
   'MS': [144, 238, 144], // Vert clair
   'GS': [173, 216, 230], // Bleu clair
   'CP': [255, 255, 224], // Jaune clair
-  'CE1': [221, 160, 221], // Violet clair
+  'CE1': [186, 225, 255], // Bleu ciel
   'CE2': [175, 238, 238], // Cyan clair
   'CM1': [255, 218, 185], // Orange clair
   'CM2': [240, 230, 140], // Kaki clair
@@ -15,7 +15,7 @@ const CLASS_COLORS = {
   '5EME': [176, 196, 222], // Bleu acier clair
   '4EME': [152, 251, 152], // Vert menthe
   '3EME': [255, 160, 122], // Saumon clair
-  'SECONDE': [216, 191, 216], // Thistle
+  'SECONDE': [200, 230, 240], // Bleu poudre
   'PREMIERE': [255, 228, 181], // Moccasin
   'TERMINALE': [175, 238, 198] // Vert menthe clair
 } as const;
@@ -52,9 +52,9 @@ export const customizeCell = (data: CellHookData) => {
       cell.styles.halign = 'center';
     }
     
-    // Identifier uniquement le total général TOTAL en rouge et gras
+    // Identifier uniquement le total général TOTAL en bleu et gras
     if (cellText === 'TOTAL') {
-      cell.styles.textColor = [220, 38, 127]; // Rose magenta comme holiday spots
+      cell.styles.textColor = [34, 110, 180]; // Bleu de marque
       cell.styles.fontStyle = 'bold';
       cell.styles.halign = 'center';
     }
@@ -63,7 +63,7 @@ export const customizeCell = (data: CellHookData) => {
     if (row.raw && Array.isArray(row.raw) && 
         row.raw[0] === 'TOTAL' &&
         data.column.index > 2) {
-      cell.styles.textColor = [220, 38, 127]; // Rose magenta
+      cell.styles.textColor = [34, 110, 180]; // Bleu de marque
       cell.styles.fontStyle = 'bold';
       cell.styles.halign = 'center';
     }

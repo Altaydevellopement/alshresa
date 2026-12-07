@@ -59,7 +59,7 @@ const SideLink = ({
         "group relative flex select-none items-center rounded-lg font-medium transition-colors duration-150 [-webkit-touch-callout:none]",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         compact ? "gap-2.5 px-2 py-[5px] text-[13px]" : "gap-3 px-2.5 py-[7px] text-sm",
-        // Repère violet à gauche de la rubrique active
+        // Repère bleu à gauche de la rubrique active
         "before:absolute before:inset-y-1.5 before:-left-3 before:w-[3px] before:rounded-r-full before:bg-primary before:opacity-0 before:transition-opacity",
         active
           ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground before:opacity-100"
@@ -232,7 +232,7 @@ export const AppShell = (props: AppShellProps) => {
                   active ? "text-primary-ink" : "text-muted-foreground",
                 )}
               >
-                <span className={cn("relative flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200 ease-soft", active && "bg-lavender")}>
+                <span className={cn("relative flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200 ease-soft", active && "bg-primary-subtle")}>
                   <IllustratedIcon name={tab.icon} size="sm" />
                   {count ? <span className="absolute right-2 top-0 h-2.5 w-2.5 rounded-full bg-coral ring-2 ring-card" aria-hidden="true" /> : null}
                 </span>

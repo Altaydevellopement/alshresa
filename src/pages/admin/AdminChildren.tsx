@@ -108,7 +108,7 @@ const AdminChildren = () => {
               onGroupChange={setSelectedGroup}
             />
             <p className="shrink-0 text-xs text-muted-foreground" aria-live="polite">
-              <span className="rounded-sm bg-lavender px-1.5 py-0.5 font-display text-[13px] font-bold text-primary-ink">{shown}</span>{" "}
+              <span className="rounded-sm bg-primary-subtle px-1.5 py-0.5 font-display text-[13px] font-bold text-primary-ink">{shown}</span>{" "}
               enfant{shown > 1 ? "s" : ""}
               {filtered && ` sur ${total} au total`}
             </p>

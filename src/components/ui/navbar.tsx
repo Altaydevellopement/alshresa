@@ -119,7 +119,7 @@ const Navbar = () => {
                   <ul className="grid grid-cols-2 gap-1 p-2.5">
                     {activities.map((e) => <DesktopEntry key={e.key} entry={e} />)}
                   </ul>
-                  <div className="flex items-center justify-between gap-3 border-t border-border bg-lavender/60 px-5 py-3 text-[13px]">
+                  <div className="flex items-center justify-between gap-3 border-t border-border bg-primary-subtle/60 px-5 py-3 text-[13px]">
                     <span className="text-foreground-secondary">Réservez en quelques clics depuis votre espace familles.</span>
                     <NavigationMenu.Link asChild>
                       <Link to={isAuthenticated ? "/dashboard" : "/login"} className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary-ink hover:underline">
@@ -151,7 +151,7 @@ const Navbar = () => {
                   <Link
                     to="/festival"
                     aria-current={pathname === "/festival" ? "page" : undefined}
-                    className={cn(triggerClass, "gap-2", pathname === "/festival" && "bg-lavender text-primary-ink")}
+                    className={cn(triggerClass, "gap-2", pathname === "/festival" && "bg-primary-subtle text-primary-ink")}
                   >
                     <IllustratedIcon name="ticket" size="xs" />
                     Festival

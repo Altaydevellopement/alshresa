@@ -25,10 +25,10 @@ interface StatCardProps {
 }
 
 const resolveTone = (tone: Tone | LegacyTone): Tone =>
-  tone === "peach" ? "coral" : tone === "sage" ? "mint" : tone === "neutral" ? "grape" : tone;
+  tone === "peach" ? "coral" : tone === "sage" ? "mint" : tone === "neutral" ? "azure" : tone;
 
 /** Indicateur chiffré provenant de données réelles. Affiche « — » en cas d'erreur. */
-export const StatCard = ({ label, value, scope, picto, icon: Icon, tone = "grape", loading, error, href }: StatCardProps) => {
+export const StatCard = ({ label, value, scope, picto, icon: Icon, tone = "azure", loading, error, href }: StatCardProps) => {
   const t = TONES[resolveTone(tone)];
   const content = (
     <div className="flex items-start gap-3">

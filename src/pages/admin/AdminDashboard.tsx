@@ -141,7 +141,7 @@ const AdminDashboard = () => {
       <section aria-label="Indicateurs" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         <StatCard label="Mercredis réservés" value={s?.wed} scope="Confirmées, à partir d'aujourd'hui" picto="wednesday" tone="azure" loading={stats.isLoading} error={stats.isError} href="/admin/wednesdayreservations" />
         <StatCard label="Journées vacances réservées" value={s?.hol} scope="Vacances + Club Ado, à venir" picto="holidays" tone="sun" loading={stats.isLoading} error={stats.isError} href="/admin/holidayreservations" />
-        <StatCard label="En liste d'attente" value={s?.waiting} scope="Inscriptions actives, dates à venir" picto="waitlist" tone="blush" loading={stats.isLoading} error={stats.isError} href="/admin/listeattente" />
+        <StatCard label="En liste d'attente" value={s?.waiting} scope="Inscriptions actives, dates à venir" picto="waitlist" tone="apricot" loading={stats.isLoading} error={stats.isError} href="/admin/listeattente" />
         <StatCard label="Enfants inscrits" value={s?.children} scope="Fiches enfants enregistrées" picto="children" tone="mint" loading={stats.isLoading} error={stats.isError} href="/admin/children" />
         <StatCard label="Familles" value={s?.families} scope="Comptes parents créés" picto="families" tone="coral" loading={stats.isLoading} error={stats.isError} href="/admin/profiles" />
       </section>
@@ -200,7 +200,7 @@ const AdminDashboard = () => {
                         {format(parseDay(w.date), "EEE d MMM", { locale: fr })} · {w.kind === "wednesday" ? "Mercredi" : "Vacances"}
                       </span>
                     </span>
-                    <span className="shrink-0 rounded-sm bg-blush-soft px-1.5 py-0.5 text-xs font-bold text-blush-ink">n° {w.position}</span>
+                    <span className="shrink-0 rounded-sm bg-apricot-soft px-1.5 py-0.5 text-xs font-bold text-apricot-ink">n° {w.position}</span>
                   </li>
                 ))}
               </ul>

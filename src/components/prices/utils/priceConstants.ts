@@ -23,12 +23,12 @@ export const priceItems: PriceItem[] = [{
 }, {
   name: "Accueil de loisirs du mercredi (avec repas)",
   percentageOfQF: 0.70,
-  color: "text-purple-600",
+  color: "text-sky-700",
   priceUnit: "par journée"
 }, {
   name: "Accueil de loisirs du mercredi (sans repas)",
   percentageOfQF: 0.50,
-  color: "text-indigo-600",
+  color: "text-cyan-700",
   priceUnit: "par journée"
 }, {
   name: "Accueil de loisirs vacances (avec repas)",

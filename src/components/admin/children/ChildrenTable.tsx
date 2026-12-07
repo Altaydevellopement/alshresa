@@ -25,7 +25,7 @@ interface ChildrenTableProps {
 const GROUP_CHIP: Record<string, string> = {
   maternelle: "bg-sun-soft text-sun-ink",
   primaire: "bg-azure-soft text-azure-ink",
-  adolescent: "bg-lavender text-primary-ink",
+  adolescent: "bg-mint-soft text-mint-ink",
 };
 
 /** Bouton d'action de ligne : 28 px, icône Lucide, infobulle native. */
@@ -41,7 +41,7 @@ const RowAction = ({
     className={cn(
       "inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card text-foreground-secondary transition-colors md:h-7 md:w-7",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-40",
-      danger ? "enabled:hover:border-destructive/40 enabled:hover:bg-destructive-soft enabled:hover:text-destructive" : "enabled:hover:border-primary-light enabled:hover:bg-lavender enabled:hover:text-foreground",
+      danger ? "enabled:hover:border-destructive/40 enabled:hover:bg-destructive-soft enabled:hover:text-destructive" : "enabled:hover:border-primary-light enabled:hover:bg-primary-subtle enabled:hover:text-foreground",
     )}
   >
     {children}

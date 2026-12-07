@@ -14,11 +14,11 @@ export const getSpotsBadgeVariant = (available: number, total: number) => {
 
 export const monthColors = [
   "bg-green-50 border-green-200",
-  "bg-purple-50 border-purple-200",
+  "bg-sky-50 border-sky-200",
   "bg-orange-50 border-orange-200",
-  "bg-pink-50 border-pink-200",
+  "bg-lime-50 border-lime-200",
   "bg-yellow-50 border-yellow-200",
-  "bg-indigo-50 border-indigo-200",
+  "bg-cyan-50 border-cyan-200",
   "bg-red-50 border-red-200",
   "bg-teal-50 border-teal-200"
 ];

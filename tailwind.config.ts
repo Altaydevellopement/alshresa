@@ -98,14 +98,6 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         /* Palette Joyful Family : vif (DEFAULT), pastel (soft), encre lisible (ink) */
-        grape: {
-          DEFAULT: "hsl(var(--primary))",
-          dark: "hsl(var(--primary-hover))",
-          soft: "hsl(var(--primary-subtle))",
-          ink: "hsl(var(--primary-ink))",
-        },
-        lavender: "hsl(var(--lavender))",
-        lilac: "hsl(var(--lilac))",
         sun: {
           DEFAULT: "hsl(var(--sun))",
           soft: "hsl(var(--sun-soft))",
@@ -126,10 +118,10 @@ export default {
           soft: "hsl(var(--azure-soft))",
           ink: "hsl(var(--azure-ink))",
         },
-        blush: {
-          DEFAULT: "hsl(var(--blush))",
-          soft: "hsl(var(--blush-soft))",
-          ink: "hsl(var(--blush-ink))",
+        apricot: {
+          DEFAULT: "hsl(var(--apricot))",
+          soft: "hsl(var(--apricot-soft))",
+          ink: "hsl(var(--apricot-ink))",
         },
       },
       borderRadius: {

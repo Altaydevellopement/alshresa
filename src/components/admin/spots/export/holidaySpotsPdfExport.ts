@@ -28,11 +28,11 @@ export const exportHolidaySpotsToPdf = (
   // Couleurs pastel comme sur la page web
   const periodColors = [
     [240, 253, 244], // Vert pastel
-    [250, 245, 255], // Violet pastel
+    [240, 249, 255], // Bleu ciel pastel
     [255, 247, 237], // Orange pastel
-    [253, 242, 248], // Rose pastel
+    [247, 254, 231], // Vert tilleul pastel
     [254, 249, 195], // Jaune pastel
-    [238, 242, 255], // Indigo pastel
+    [236, 254, 255], // Cyan pastel
     [254, 242, 242], // Rouge pastel
     [240, 253, 250], // Teal pastel
   ];
@@ -134,7 +134,7 @@ export const exportHolidaySpotsToPdf = (
         lineWidth: 0.5
       },
       headStyles: {
-        fillColor: [147, 51, 234], // Violet comme le thème principal
+        fillColor: [34, 110, 180], // Bleu de marque
         textColor: 255,
         fontStyle: 'bold',
         halign: 'center',

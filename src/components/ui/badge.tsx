@@ -20,8 +20,7 @@ const badgeVariants = cva(
         sun: "border-transparent bg-sun-soft text-sun-ink",
         mint: "border-transparent bg-mint-soft text-mint-ink",
         azure: "border-transparent bg-azure-soft text-azure-ink",
-        blush: "border-transparent bg-blush-soft text-blush-ink",
-        lavender: "border-transparent bg-lavender text-primary-ink",
+        apricot: "border-transparent bg-apricot-soft text-apricot-ink",
       },
     },
     defaultVariants: {
