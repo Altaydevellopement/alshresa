@@ -180,10 +180,10 @@ export default {
           from: { opacity: "0" },
           to: { opacity: "1" },
         },
-        /* Flottement lent des formes décoratives (désactivé si mouvement réduit) */
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-6px)" },
+        /* Logo de l'accueil : flottement lent avec une légère bascule (désactivé si mouvement réduit) */
+        "logo-bob": {
+          "0%, 100%": { transform: "translateY(0) rotate(-4deg)" },
+          "50%": { transform: "translateY(-8px) rotate(4deg)" },
         },
         shake: {
           "0%, 100%": { transform: "translateX(0)" },
@@ -198,7 +198,7 @@ export default {
         "fade-in": "fade-in 0.25s cubic-bezier(0.23, 1, 0.32, 1)",
         "fade-in-fast": "fade-in 0.2s cubic-bezier(0.23, 1, 0.32, 1)",
         "page-in": "page-in 0.16s cubic-bezier(0.23, 1, 0.32, 1)",
-        float: "float 6s ease-in-out infinite",
+        "logo-bob": "logo-bob 5s ease-in-out infinite",
       },
     },
   },

@@ -190,7 +190,7 @@ Sur mobile, l'administration garde des cibles tactiles confortables.
 - Composants de design : `ActivityCard` (tuile ou ligne), tons de couleur, `PageHeader`, `StatCard`
   et `EmptyState` acceptent un pictogramme (`picto`).
 - **Accueil public** (`src/pages/Index.tsx`) : en-tête avec logo, accroche, aquarelle du bâtiment
-  dans un cadre avec formes colorées et petites cartes animées (`HeroVisual`), boutons de connexion
+  dans un cadre avec formes colorées et logo animé (`HeroVisual`), boutons de connexion
   et d'inscription, accès Festival seulement s'il est actif, grille d'activités, « Comment ça marche »,
   bandeau de contact.
 - **Tableau de bord familles** (`src/pages/Dashboard.tsx`) : grille Bento avec carte d'accueil
