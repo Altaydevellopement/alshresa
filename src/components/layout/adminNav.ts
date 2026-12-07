@@ -8,7 +8,6 @@ export const ADMIN_NAV: NavGroup[] = [
     items: [
       { label: "Mercredis", href: "/admin/wednesdayreservations", icon: "wednesday" },
       { label: "Vacances", href: "/admin/holidayreservations", icon: "holidays" },
-      { label: "Vue d'ensemble", href: "/admin/reservations", icon: "clipboard" },
       { label: "Nouvelle — mercredi", href: "/admin/reservations/new", icon: "calendar-add" },
       { label: "Nouvelle — vacances", href: "/admin/reservations/new-holiday", icon: "calendar-add" },
       { label: "Nouvelle — Club Ado", href: "/admin/reservations/new-teen-holiday", icon: "calendar-add" },
