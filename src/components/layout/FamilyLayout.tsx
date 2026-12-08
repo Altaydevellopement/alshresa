@@ -55,7 +55,7 @@ export const FamilyLayout = () => {
       onLogout={handleLogout}
       footerActions={<PushMenuButton />}
       topbarExtras={<NotificationBell />}
-      mobileTabs={MOBILE_TABS}
+      mobileTabs={MOBILE_TABS.filter((t) => t.requires !== "wednesday" || !profile?.hide_wednesday_access)}
       badges={{ notifications: unreadCount }}
     >
       <Outlet />
