@@ -93,7 +93,6 @@ export const exportReservationsExcel = (shows: ExportShow[], reservations: Reser
       Nom: sp.last_name,
       Prénom: sp.first_name,
       Type: KIND_LABEL[sp.kind],
-      "Réservé par": contactName(r, "first-last"),
       Commune: r.contact_city,
       Émargement: "",
     })),
@@ -105,7 +104,7 @@ export const exportReservationsExcel = (shows: ExportShow[], reservations: Reser
     ws["!cols"] = widths.map((wch) => ({ wch }));
     XLSX.utils.book_append_sheet(wb, ws, name);
   };
-  add(spectatorsSheet, "Émargement", [32, 18, 18, 16, 9, 24, 18, 22]);
+  add(spectatorsSheet, "Émargement", [32, 18, 18, 16, 9, 28, 24]);
   add(showsSheet, "Spectacles", [36, 18, 24, 10, 13, 9, 9, 12]);
   add(reservationsSheet, "Réservations", [32, 18, 18, 16, 14, 30, 18, 9, 9, 7]);
   XLSX.writeFile(wb, `${exportFileBase(shows)}.xlsx`);
@@ -143,19 +142,18 @@ export const exportReservationsPdf = (shows: ExportShow[], reservations: Reserva
     const rows = spectatorRows(rs);
     autoTable(doc, {
       startY: 31,
-      head: [["Nom", "Prénom", "Type", "Réservé par", "Commune", "Émargement"]],
+      head: [["Nom", "Prénom", "Type", "Commune", "Émargement"]],
       body: rows.length
-        ? rows.map(({ sp, r }) => [sp.last_name, sp.first_name, KIND_LABEL[sp.kind], contactName(r), r.contact_city, ""])
-        : [[{ content: "Aucune réservation", colSpan: 6, styles: { halign: "center", textColor: 120 } }]],
+        ? rows.map(({ sp, r }) => [sp.last_name, sp.first_name, KIND_LABEL[sp.kind], r.contact_city, ""])
+        : [[{ content: "Aucune réservation", colSpan: 5, styles: { halign: "center", textColor: 120 } }]],
       styles: { fontSize: 9, cellPadding: 1.8, valign: "middle", minCellHeight: 9, lineColor: [200, 200, 200], lineWidth: 0.1 },
       headStyles: { fillColor: [34, 110, 180], textColor: 255, fontStyle: "bold" }, // bleu de marque #226EB4,
       columnStyles: {
-        0: { cellWidth: 32, fontStyle: "bold" },
-        1: { cellWidth: 28 },
-        2: { cellWidth: 16 },
-        3: { cellWidth: 38 },
-        4: { cellWidth: 28 },
-        5: { cellWidth: 40 },
+        0: { cellWidth: 36, fontStyle: "bold" },
+        1: { cellWidth: 32 },
+        2: { cellWidth: 18 },
+        3: { cellWidth: 52 },
+        4: { cellWidth: 44 },
       },
       theme: "grid",
       margin: { left: 14, right: 14, bottom: 16 },
