@@ -108,7 +108,7 @@ export const exportChildrenToPdf = (children: Child[], filters: {
       cellPadding: 2
     },
     headStyles: {
-      fillColor: [41, 128, 185],
+      fillColor: [34, 110, 180],
       textColor: 255,
       fontSize: 10,
       fontStyle: 'bold',

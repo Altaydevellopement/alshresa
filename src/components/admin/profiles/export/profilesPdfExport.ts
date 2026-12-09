@@ -61,7 +61,7 @@ export const exportProfilesToPDF = (profiles: ProfileData[]) => {
       cellPadding: 2
     },
     headStyles: {
-      fillColor: [41, 128, 185],
+      fillColor: [34, 110, 180],
       textColor: 255,
       fontStyle: 'bold',
       halign: 'center'

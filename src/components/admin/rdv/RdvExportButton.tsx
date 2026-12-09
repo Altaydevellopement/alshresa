@@ -81,7 +81,7 @@ const RdvExportButton: React.FC<RdvExportButtonProps> = ({
         cellPadding: 1
       },
       headStyles: {
-        fillColor: [41, 128, 185],
+        fillColor: [34, 110, 180],
         textColor: 255,
         fontSize: 8,
         fontStyle: 'bold',

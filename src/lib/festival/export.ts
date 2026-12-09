@@ -148,7 +148,7 @@ export const exportReservationsPdf = (shows: ExportShow[], reservations: Reserva
         ? rows.map(({ sp, r }) => [sp.last_name, sp.first_name, KIND_LABEL[sp.kind], contactName(r), r.contact_city, ""])
         : [[{ content: "Aucune réservation", colSpan: 6, styles: { halign: "center", textColor: 120 } }]],
       styles: { fontSize: 9, cellPadding: 1.8, valign: "middle", minCellHeight: 9, lineColor: [200, 200, 200], lineWidth: 0.1 },
-      headStyles: { fillColor: [82, 121, 107], textColor: 255, fontStyle: "bold" },
+      headStyles: { fillColor: [34, 110, 180], textColor: 255, fontStyle: "bold" }, // bleu de marque #226EB4,
       columnStyles: {
         0: { cellWidth: 32, fontStyle: "bold" },
         1: { cellWidth: 28 },
