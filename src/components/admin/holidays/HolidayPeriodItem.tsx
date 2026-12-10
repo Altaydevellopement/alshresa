@@ -4,10 +4,11 @@ import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Trash2, School, CalendarOff } from "lucide-react";
+import { Trash2, School, CalendarOff, Users } from "lucide-react";
 import { useState } from "react";
 import EditHolidayClassMappings from "./EditHolidayClassMappings";
 import ExcludedDatesManager from "./ExcludedDatesManager";
+import { EditHolidayCapacityDialog } from "./EditHolidayCapacityDialog";
 
 type HolidayPeriod = Tables<"available_holiday_periods">;
 
@@ -28,6 +29,7 @@ const HolidayPeriodItem = ({
 }: HolidayPeriodItemProps) => {
   const [showClassMappings, setShowClassMappings] = useState(false);
   const [showExcludedDates, setShowExcludedDates] = useState(false);
+  const [showCapacity, setShowCapacity] = useState(false);
   const startDate = new Date(holiday.start_date);
   const endDate = new Date(holiday.end_date);
 
@@ -60,6 +62,16 @@ const HolidayPeriodItem = ({
           </div>
         </div>
         <div className="flex gap-2">
+          {/* Toujours disponible, même s'il y a déjà des réservations */}
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() => setShowCapacity(true)}
+            title="Modifier les capacités"
+            aria-label={`Modifier les capacités de ${holiday.name}`}
+          >
+            <Users className="h-4 w-4" />
+          </Button>
           <Button
             variant="outline"
             size="icon"
@@ -94,6 +106,17 @@ const HolidayPeriodItem = ({
         onOpenChange={setShowClassMappings}
         holiday={holiday}
         onSuccess={handleMappingSuccess}
+      />
+
+      <EditHolidayCapacityDialog
+        open={showCapacity}
+        onOpenChange={setShowCapacity}
+        holiday={holiday}
+        hasReservations={hasReservations}
+        onSuccess={() => {
+          handleMappingSuccess();
+          onEdit();
+        }}
       />
 
       <ExcludedDatesManager

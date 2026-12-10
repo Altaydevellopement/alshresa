@@ -167,7 +167,7 @@ export const HolidayPeriodsList = ({ holidays, onDelete }: HolidayPeriodsListPro
               <HolidayPeriodItem
                 holiday={holiday}
                 reservationCount={getReservationCountForPeriod(holiday.id)}
-                onEdit={() => {}} // Implémentation à venir si nécessaire
+                onEdit={onDelete} // rafraîchit la liste des périodes après une modification
                 onDelete={() => handleDelete(holiday.id)}
                 onMappingChange={handleMappingChange}
               />
