@@ -51,7 +51,15 @@ export const CancelWednesdayButton = ({
     setOpen(false);
     const status = (data as { status?: string } | null)?.status;
     if (error || !status) {
-      toast.error("L'annulation n'a pas pu être enregistrée. Réessayez ou contactez l'accueil.");
+      console.error("cancel_wednesday_reservation:", error);
+      const missing = error?.code === "PGRST202" || /could not find the function/i.test(error?.message ?? "");
+      toast.error(
+        missing
+          ? "L'annulation en ligne n'est pas encore activée : merci de contacter l'accueil."
+          : "L'annulation n'a pas pu être enregistrée. Réessayez ou contactez l'accueil.",
+        // Détail technique affiché en petit pour faciliter le diagnostic
+        { description: error ? `${error.code ?? ""} ${error.message}`.trim() : "Réponse inattendue du serveur" },
+      );
       return;
     }
     if (status === "too_late") {
