@@ -1233,6 +1233,8 @@ export type Database = {
         }[]
       }
       admin_delete_announcement: { Args: { p_announcement_id: string }; Returns: number }
+      cancel_wednesday_reservation: { Args: { p_reservation_id: string }; Returns: Json }
+      wednesday_cancel_deadline: { Args: { p_date: string }; Returns: string }
       register_push_subscription: {
         Args: { p_endpoint: string; p_p256dh: string; p_auth: string; p_user_agent?: string | null }
         Returns: undefined

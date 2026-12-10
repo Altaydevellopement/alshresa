@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 import { PushToggle } from "@/components/pwa/PushToggle";
 import { AddChildDialog } from "@/components/profile/dialogs/AddChildDialog";
+import { CancelWednesdayButton } from "@/components/reservations/cancel/CancelWednesdayButton";
 
 const fmtDay = (day: string) => format(parseDay(day), "EEEE d MMMM", { locale: fr });
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
@@ -83,6 +84,9 @@ const UpcomingCard = ({ childName, items }: { childName: string; items: FamilyRe
                 {r.kind === "wednesday" ? "Mercredi" : r.periodName ? `Vacances · ${r.periodName}` : "Vacances"}
               </span>
             </span>
+            {r.kind === "wednesday" && (
+              <CancelWednesdayButton reservationId={r.id} day={r.date} childFirstName={childName.split(" ")[0]} showDeadline={false} className="order-last" />
+            )}
             {(r.earlyDropoff || r.withoutMeal) && (
               <span className="flex shrink-0 flex-wrap justify-end gap-1">
                 {r.earlyDropoff && (
