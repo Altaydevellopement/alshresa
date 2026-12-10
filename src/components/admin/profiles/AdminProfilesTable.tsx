@@ -42,7 +42,13 @@ export const AdminProfilesTable: React.FC<AdminProfilesTableProps> = ({
             <TableRow key={profile.id}>
               <TableCell className="font-medium">{profile.last_name}</TableCell>
               <TableCell>{profile.first_name}</TableCell>
-              <TableCell>{profile.email}</TableCell>
+              <TableCell className="max-w-[240px] break-all">
+                {profile.email ? (
+                  <a href={`mailto:${profile.email}`} className="text-link hover:underline">{profile.email}</a>
+                ) : (
+                  <span className="text-muted-foreground">—</span>
+                )}
+              </TableCell>
               <TableCell>
                 <Switch
                   checked={profile.automatic_payment}

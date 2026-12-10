@@ -12,6 +12,15 @@ interface UseProfilesDataProps {
   searchQuery: string;
 }
 
+/** Ajoute l'adresse email de chaque compte (fonction get_user_emails, réservée aux admins). */
+const withEmails = async <T extends { id: string }>(rows: T[]): Promise<(T & { email: string })[]> => {
+  if (rows.length === 0) return [];
+  const { data, error } = await supabase.rpc("get_user_emails", { user_ids: rows.map((r) => r.id) });
+  if (error) console.error("Emails des comptes indisponibles:", error);
+  const byId = new Map((data ?? []).map((e) => [e.id, e.email ?? ""]));
+  return rows.map((r) => ({ ...r, email: byId.get(r.id) ?? "" }));
+};
+
 export const useProfilesData = (filters: UseProfilesDataProps) => {
   const [profiles, setProfiles] = useState<ProfileData[]>([]);
   const [loading, setLoading] = useState(true);
@@ -112,10 +121,7 @@ export const useProfilesData = (filters: UseProfilesDataProps) => {
           return;
         }
 
-        const profilesWithEmails = profilesData?.map(profile => ({
-          ...profile,
-          email: ''
-        })) || [];
+        const profilesWithEmails = await withEmails(profilesData ?? []);
 
         setProfiles(profilesWithEmails);
         setLoading(false);
@@ -154,10 +160,7 @@ export const useProfilesData = (filters: UseProfilesDataProps) => {
 
       console.log("Profiles fetched successfully:", profilesData?.length || 0, "profiles");
 
-      const profilesWithEmails = profilesData?.map(profile => ({
-        ...profile,
-        email: ''
-      })) || [];
+      const profilesWithEmails = await withEmails(profilesData ?? []);
       
       setProfiles(profilesWithEmails);
     } catch (error) {
