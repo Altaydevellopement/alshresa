@@ -7,7 +7,7 @@ import { PDF_CONFIG } from "./constants";
 import { createTableStyles } from "./pdfStyles";
 import { prepareTableData } from "./tableDataProcessor";
 import { customizeCell } from "./cellCustomizer";
-import { addLegend } from "./legendRenderer";
+import { drawPictogramCell, drawPictogramLegend, markPictogramCell } from "./pictograms";
 
 export const exportToPdf = (
   exportData: ExportData,
@@ -56,11 +56,18 @@ export const exportToPdf = (
     body: allTableData,
     startY: 25,
     ...tableStyles,
-    didParseCell: customizeCell
+    didParseCell: (data) => {
+      customizeCell(data);
+      markPictogramCell(data);
+    },
+    didDrawCell: drawPictogramCell,
   });
 
-  // Ajouter la légende
-  addLegend(doc);
+  // Légende avec les pictogrammes (repas, sans repas, accueil avant 8h30)
+  const finalY = (doc as unknown as { lastAutoTable?: { finalY?: number } }).lastAutoTable?.finalY ?? 150;
+  const pageHeight = doc.internal.pageSize.getHeight();
+  if (finalY + 14 > pageHeight) doc.addPage();
+  drawPictogramLegend(doc, finalY + 14 > pageHeight ? 15 : finalY + 10, selectedGroup === "adolescent");
 
   doc.save("reservations.pdf");
 };
