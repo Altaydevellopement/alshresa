@@ -55,6 +55,7 @@ const AdminWaitlist = () => {
   // ---------------------------------------------------------------- Liste
   const [includePast, setIncludePast] = useState(false);
   const [kindFilter, setKindFilter] = useState("all");
+  const [groupFilter, setGroupFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("waiting");
   const [search, setSearch] = useState("");
 
@@ -72,13 +73,14 @@ const AdminWaitlist = () => {
     return rows.filter(
       (r) =>
         (kindFilter === "all" || r.kind === kindFilter) &&
+        (groupFilter === "all" || r.class_group === groupFilter) &&
         (statusFilter === "all" || r.status === statusFilter) &&
         (!q ||
           `${r.child_first_name} ${r.child_last_name} ${r.parent_first_name ?? ""} ${r.parent_last_name ?? ""}`
             .toLowerCase()
             .includes(q)),
     );
-  }, [rows, kindFilter, statusFilter, search]);
+  }, [rows, kindFilter, groupFilter, statusFilter, search]);
 
   const refresh = () => {
     qc.invalidateQueries({ queryKey: ["waitlist"] });
@@ -280,6 +282,15 @@ const AdminWaitlist = () => {
                 <SelectItem value="all">Tous types</SelectItem>
                 <SelectItem value="wednesday">Mercredis</SelectItem>
                 <SelectItem value="holiday">Vacances</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select value={groupFilter} onValueChange={setGroupFilter}>
+              <SelectTrigger className="sm:w-44" aria-label="Groupe"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Tous groupes</SelectItem>
+                {Object.entries(GROUP_LABELS).map(([value, label]) => (
+                  <SelectItem key={value} value={value}>{label}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
