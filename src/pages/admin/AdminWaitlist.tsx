@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
@@ -22,6 +22,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AdminChildSelector } from "@/components/admin/reservations/AdminChildSelector";
 import { useAdminChildrenData } from "@/hooks/useAdminChildrenData";
+import { useSchoolClassCategories } from "@/hooks/useSchoolClassCategories";
 import { WaitlistStatus, type WaitlistRow } from "@/components/waitlist/WaitlistStatus";
 
 const GROUP_LABELS: Record<string, string> = {
@@ -29,6 +30,9 @@ const GROUP_LABELS: Record<string, string> = {
   primary: "Élémentaire",
   teen: "Adolescent",
 };
+
+/** Catégorie de classe (useSchoolClassCategories) → groupe de la liste d'attente */
+const CATEGORY_TO_GROUP: Record<string, string> = { maternelle: "kindergarten", primaire: "primary", adolescent: "teen" };
 
 const JOIN_MESSAGES: Record<string, string> = {
   joined: "Enfant inscrit sur la liste d'attente",
@@ -140,6 +144,39 @@ const AdminWaitlist = () => {
   const [earlyDropoff, setEarlyDropoff] = useState(false);
   const [adding, setAdding] = useState(false);
 
+  // Filtre de groupe : réduit la liste des enfants proposés (catégorie standard de la classe)
+  const [addGroup, setAddGroup] = useState("all");
+  const { getClassCategorySync } = useSchoolClassCategories();
+  // Groupe de l'enfant pour l'inscription en cours : mercredi = groupe standard (pas d'adolescents),
+  // vacances = paramétrage des groupes de la période choisie (ex. CM2 → adolescent l'été).
+  const groupOf = useCallback(
+    (schoolClass: string) => {
+      const group = CATEGORY_TO_GROUP[getClassCategorySync(schoolClass, kind === "holiday" ? periodId || undefined : undefined)];
+      if (kind === "wednesday" && group === "teen") return undefined;
+      return group; // undefined : classe exclue de cette période
+    },
+    [getClassCategorySync, kind, periodId],
+  );
+  const groupOptions = useMemo(
+    () => Object.entries(GROUP_LABELS).filter(([value]) => kind === "holiday" || value !== "teen"),
+    [kind],
+  );
+  useEffect(() => {
+    if (addGroup !== "all" && !groupOptions.some(([value]) => value === addGroup)) setAddGroup("all");
+  }, [addGroup, groupOptions]);
+  const childrenForGroup = useMemo(
+    () =>
+      (allChildren ?? []).filter((c) => {
+        const group = groupOf(c.school_class);
+        return group !== undefined && (addGroup === "all" || group === addGroup);
+      }),
+    [allChildren, addGroup, groupOf],
+  );
+  // L'enfant choisi n'appartient plus au groupe filtré : on le désélectionne
+  useEffect(() => {
+    if (childId && childrenForGroup && !childrenForGroup.some((c) => c.id === childId)) setChildId("");
+  }, [childId, childrenForGroup]);
+
   const today = format(new Date(), "yyyy-MM-dd");
   const { data: wednesdays = [] } = useQuery({
     queryKey: ["available_wednesdays", "upcoming"],
@@ -200,7 +237,6 @@ const AdminWaitlist = () => {
           <CardDescription>Uniquement possible lorsque le jour est complet pour le groupe de l'enfant.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <AdminChildSelector selectedChild={childId} setSelectedChild={setChildId} children={allChildren} />
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="space-y-1">
               <Label>Type</Label>
@@ -251,6 +287,24 @@ const AdminWaitlist = () => {
               </>
             )}
           </div>
+          <div className="space-y-1">
+            <Label>Groupe</Label>
+            {kind === "holiday" && (
+              <p className="text-xs text-muted-foreground">
+                {periodId ? "Selon le paramétrage des groupes de la période choisie." : "Choisissez une période pour appliquer son paramétrage des groupes."}
+              </p>
+            )}
+            <Select value={addGroup} onValueChange={setAddGroup}>
+              <SelectTrigger className="sm:w-60"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Tous les groupes</SelectItem>
+                {groupOptions.map(([value, label]) => (
+                  <SelectItem key={value} value={value}>{label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <AdminChildSelector selectedChild={childId} setSelectedChild={setChildId} children={childrenForGroup} />
           <div className="flex flex-wrap gap-6">
             <label className="flex items-center gap-2 text-sm">
               <Checkbox checked={withoutMeal} onCheckedChange={(v) => setWithoutMeal(v === true)} /> Sans repas
