@@ -93,7 +93,8 @@ export const WednesdayReservationsList = () => {
           Vos mercredis réservés (sous réserve de règlement)
         </h2>
         <p className="text-sm text-muted-foreground">
-          Pour toute modification de vos réservations (ajout ou suppression de journées), merci de contacter l'accueil.
+          Vous pouvez annuler un mercredi vous-même jusqu'au mardi 18 h, 8 jours avant (par exemple jusqu'au mardi 8
+          décembre 18 h pour le mercredi 16 décembre). Passé ce délai, merci de contacter l'accueil.
         </p>
       </div>
 

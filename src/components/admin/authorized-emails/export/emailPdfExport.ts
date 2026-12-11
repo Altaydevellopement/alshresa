@@ -45,7 +45,7 @@ export const exportEmailsToPdf = (
     startY: yPosition,
     theme: "grid",
     styles: { fontSize: 10, cellPadding: 2 },
-    headStyles: { fillColor: [41, 128, 185], textColor: 255 },
+    headStyles: { fillColor: [34, 110, 180], textColor: 255 },
     margin: { top: 30 },
   });
   

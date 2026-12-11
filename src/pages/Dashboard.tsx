@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { addDays, format, formatDistanceToNow } from "date-fns";
 import { fr } from "date-fns/locale";
 import { ArrowRight, Info } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,8 @@ import { useFestivalVisible } from "@/hooks/festival/useFestivalPublic";
 import { cn } from "@/lib/utils";
 import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 import { PushToggle } from "@/components/pwa/PushToggle";
+import { AddChildDialog } from "@/components/profile/dialogs/AddChildDialog";
+import { CancelWednesdayButton } from "@/components/reservations/cancel/CancelWednesdayButton";
 
 const fmtDay = (day: string) => format(parseDay(day), "EEEE d MMMM", { locale: fr });
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
@@ -82,6 +84,9 @@ const UpcomingCard = ({ childName, items }: { childName: string; items: FamilyRe
                 {r.kind === "wednesday" ? "Mercredi" : r.periodName ? `Vacances · ${r.periodName}` : "Vacances"}
               </span>
             </span>
+            {r.kind === "wednesday" && (
+              <CancelWednesdayButton reservationId={r.id} day={r.date} childFirstName={childName.split(" ")[0]} showDeadline={false} className="order-last" />
+            )}
             {(r.earlyDropoff || r.withoutMeal) && (
               <span className="flex shrink-0 flex-wrap justify-end gap-1">
                 {r.earlyDropoff && (
@@ -138,6 +143,9 @@ const Dashboard = () => {
   const bookingClosed = profile.data?.is_closed;
   const bookingNotOpen = profile.data?.is_waiting;
   const childCount = children.data?.length ?? 0;
+  // Premier passage : aucun enfant enregistré → on propose d'abord de les ajouter
+  const noChildrenYet = children.isSuccess && childCount === 0;
+  const [addChildOpen, setAddChildOpen] = useState(false);
 
   // Semaine à venir (aujourd'hui + 6 jours) avec le type des journées réservées
   const week = Array.from({ length: 7 }, (_, i) => {
@@ -247,9 +255,23 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="flex flex-col gap-4 lg:col-span-7">
+          {noChildrenYet && (
+            <div className="flex flex-col gap-3 rounded-2xl border-2 border-dashed border-mint bg-mint-soft p-4 sm:flex-row sm:items-center md:p-5">
+              <IllustratedIcon name="children" size="md" />
+              <div className="min-w-0 flex-1">
+                <p className="text-base font-bold text-foreground">Commencez par ajouter vos enfants</p>
+                <p className="text-[13px] text-foreground-secondary">
+                  Leurs fiches (nom, prénom, classe) sont nécessaires pour réserver un mercredi, des vacances ou le Club Ado.
+                </p>
+              </div>
+              <Button size="lg" className="shrink-0" onClick={() => setAddChildOpen(true)}>
+                Ajouter mes enfants
+              </Button>
+            </div>
+          )}
           <h2 className="sr-only">Réserver</h2>
-          <div className="grid h-full gap-4 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
+          <div className="grid flex-1 gap-4 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
             {activities.map((a) => (
               <ActivityCard key={a.to} to={a.to} icon={a.icon} tone={a.tone} title={a.title} description={a.description} cta={a.cta} className="min-h-[164px]" />
             ))}
@@ -401,6 +423,14 @@ const Dashboard = () => {
           </Card>
         </aside>
       </div>
+      <AddChildDialog
+        isOpen={addChildOpen}
+        onOpenChange={setAddChildOpen}
+        onSuccess={() => {
+          setAddChildOpen(false);
+          children.refetch();
+        }}
+      />
     </div>
   );
 };

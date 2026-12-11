@@ -1,5 +1,6 @@
-// Prévient l'ACCUEIL par email lorsqu'une place libérée a été attribuée
-// automatiquement à un enfant de la liste d'attente (table public.notifications).
+// Prévient l'ACCUEIL par email (table public.notifications, email_status = 'pending') :
+//   - waitlist_booked     : place libérée attribuée automatiquement depuis la liste d'attente ;
+//   - wednesday_cancelled : une famille a annulé un mercredi depuis son espace.
 // Aucun email n'est envoyé aux familles : le secrétariat les informe lui-même.
 // Le bouton « Répondre » de l'email écrit directement à la famille concernée.
 //
@@ -73,16 +74,25 @@ Deno.serve(async (req) => {
         .filter(Boolean)
         .join(", ");
 
-      const subject =
-        n.type === "waitlist_booked"
+      const isCancellation = n.type === "wednesday_cancelled";
+      const subject = isCancellation
+        ? `Annulation : ${childName} — ${day}`
+        : n.type === "waitlist_booked"
           ? `Liste d'attente : place attribuée à ${childName} — ${day}`
           : n.title;
 
+      const intro = isCancellation
+        ? `<h2 style="color: #B42318; margin-bottom: 4px;">Annulation d'un mercredi</h2>
+          <p style="margin-top: 0;">La famille ci-dessous a <strong>annulé</strong> cette réservation depuis son espace
+          (dans le délai : jusqu'au mardi 18 h, 8 jours avant). Si un enfant du même groupe était en liste d'attente,
+          la place lui a été attribuée automatiquement : vous recevez alors un email séparé.</p>`
+        : `<h2 style="color: #226EB4; margin-bottom: 4px;">Place attribuée depuis la liste d'attente</h2>
+          <p style="margin-top: 0;">Une place s'est libérée et l'enfant ci-dessous a été <strong>réservé automatiquement</strong>.
+          La famille n'a pas été prévenue par email : merci de l'informer.</p>`;
+
       const html = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; color: #1f2937;">
-          <h2 style="color: #B4493E; margin-bottom: 4px;">Place attribuée depuis la liste d'attente</h2>
-          <p style="margin-top: 0;">Une place s'est libérée et l'enfant ci-dessous a été <strong>réservé automatiquement</strong>.
-          La famille n'a pas été prévenue par email : merci de l'informer.</p>
+          ${intro}
           <table style="border-collapse: collapse; width: 100%; margin: 16px 0;">
             <tr><td style="padding: 6px 0; color: #667085; width: 160px;">Enfant</td><td style="padding: 6px 0;"><strong>${escapeHtml(childName)}</strong></td></tr>
             <tr><td style="padding: 6px 0; color: #667085;">Journée</td><td style="padding: 6px 0;">${escapeHtml(kind)} — ${escapeHtml(day)}</td></tr>

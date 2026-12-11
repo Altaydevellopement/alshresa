@@ -406,13 +406,6 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "children_profile_id_fkey"
-            columns: ["profile_id"]
-            isOneToOne: false
-            referencedRelation: "profiles_with_emails"
-            referencedColumns: ["id"]
-          },
         ]
       }
       closed_periods: {
@@ -1066,21 +1059,6 @@ export type Database = {
           },
         ]
       }
-      profiles_with_emails: {
-        Row: {
-          accepted_cgu: boolean | null
-          automatic_payment: boolean | null
-          created_at: string | null
-          email: string | null
-          first_name: string | null
-          id: string | null
-          is_closed: boolean | null
-          is_waiting: boolean | null
-          last_name: string | null
-          updated_at: string | null
-        }
-        Relationships: []
-      }
       wednesday_reservations_with_children: {
         Row: {
           child_id: string | null
@@ -1233,6 +1211,8 @@ export type Database = {
         }[]
       }
       admin_delete_announcement: { Args: { p_announcement_id: string }; Returns: number }
+      cancel_wednesday_reservation: { Args: { p_reservation_id: string }; Returns: Json }
+      wednesday_cancel_deadline: { Args: { p_date: string }; Returns: string }
       register_push_subscription: {
         Args: { p_endpoint: string; p_p256dh: string; p_auth: string; p_user_agent?: string | null }
         Returns: undefined

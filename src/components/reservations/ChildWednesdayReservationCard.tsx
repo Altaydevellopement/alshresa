@@ -5,6 +5,7 @@ import { WednesdayReservationWithChild } from "@/types/reservations";
 import { Card } from "@/components/ui/card";
 import { User } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { CancelWednesdayButton } from "./cancel/CancelWednesdayButton";
 
 interface ChildWednesdayReservationCardProps {
   childName: string;
@@ -49,7 +50,8 @@ export const ChildWednesdayReservationCard = ({
       </div>
       <div className="divide-y divide-border bg-card">
         {sortReservations(reservations).map((reservation) => (
-          <div key={reservation.id} className="flex flex-col p-3 transition-colors hover:bg-surface">
+          <div key={reservation.id} className="flex items-start justify-between gap-3 p-3 transition-colors hover:bg-surface">
+            <div className="flex min-w-0 flex-col">
             <span className="text-sm font-medium text-foreground">
               {format(
                 new Date(`${reservation.available_wednesdays.date}T00:00:00`),
@@ -69,6 +71,14 @@ export const ChildWednesdayReservationCard = ({
                 </span>
               )}
             </div>
+            </div>
+            <CancelWednesdayButton
+              reservationId={reservation.id}
+              day={reservation.available_wednesdays.date}
+              childFirstName={childName.split(" ")[0]}
+              onCancelled={onUpdate}
+              className="shrink-0"
+            />
           </div>
         ))}
       </div>

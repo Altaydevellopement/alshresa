@@ -96,12 +96,17 @@ Deno.serve(async (req) => {
       const day = formatDay(data.date);
       const kind = data.kind === "wednesday" ? "Mercredi" : "Vacances";
       const options = [data.without_meal ? "sans repas" : null, data.early_dropoff ? "accueil du matin" : null].filter(Boolean).join(", ");
-      const subject = n.type === "waitlist_booked" ? `Liste d'attente : place attribu\xE9e \xE0 ${childName} \u2014 ${day}` : n.title;
+      const isCancellation = n.type === "wednesday_cancelled";
+      const subject = isCancellation ? `Annulation : ${childName} \u2014 ${day}` : n.type === "waitlist_booked" ? `Liste d'attente : place attribu\xE9e \xE0 ${childName} \u2014 ${day}` : n.title;
+      const intro = isCancellation ? `<h2 style="color: #B42318; margin-bottom: 4px;">Annulation d'un mercredi</h2>
+          <p style="margin-top: 0;">La famille ci-dessous a <strong>annul\xE9</strong> cette r\xE9servation depuis son espace
+          (dans le d\xE9lai : jusqu'au mardi 18 h, 8 jours avant). Si un enfant du m\xEAme groupe \xE9tait en liste d'attente,
+          la place lui a \xE9t\xE9 attribu\xE9e automatiquement : vous recevez alors un email s\xE9par\xE9.</p>` : `<h2 style="color: #226EB4; margin-bottom: 4px;">Place attribu\xE9e depuis la liste d'attente</h2>
+          <p style="margin-top: 0;">Une place s'est lib\xE9r\xE9e et l'enfant ci-dessous a \xE9t\xE9 <strong>r\xE9serv\xE9 automatiquement</strong>.
+          La famille n'a pas \xE9t\xE9 pr\xE9venue par email : merci de l'informer.</p>`;
       const html = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; color: #1f2937;">
-          <h2 style="color: #B4493E; margin-bottom: 4px;">Place attribu\xE9e depuis la liste d'attente</h2>
-          <p style="margin-top: 0;">Une place s'est lib\xE9r\xE9e et l'enfant ci-dessous a \xE9t\xE9 <strong>r\xE9serv\xE9 automatiquement</strong>.
-          La famille n'a pas \xE9t\xE9 pr\xE9venue par email : merci de l'informer.</p>
+          ${intro}
           <table style="border-collapse: collapse; width: 100%; margin: 16px 0;">
             <tr><td style="padding: 6px 0; color: #667085; width: 160px;">Enfant</td><td style="padding: 6px 0;"><strong>${escapeHtml(childName)}</strong></td></tr>
             <tr><td style="padding: 6px 0; color: #667085;">Journ\xE9e</td><td style="padding: 6px 0;">${escapeHtml(kind)} \u2014 ${escapeHtml(day)}</td></tr>

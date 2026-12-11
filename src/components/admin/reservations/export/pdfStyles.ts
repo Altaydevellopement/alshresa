@@ -9,7 +9,7 @@ export const createTableStyles = (fontSize: number): UserOptions => ({
     lineWidth: 0.1
   },
   headStyles: {
-    fillColor: [59, 130, 246], // Bleu comme holiday spots
+    fillColor: [34, 110, 180], // Bleu de marque, comme les autres exports
     textColor: 255,
     fontStyle: 'bold',
     halign: 'center',

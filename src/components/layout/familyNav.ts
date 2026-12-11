@@ -57,7 +57,7 @@ export const INFO_LINKS: NavLinkItem[] = [
 /** Raccourcis de la barre inférieure mobile */
 export const MOBILE_TABS: NavLinkItem[] = [
   { label: "Accueil", href: "/dashboard", icon: "dashboard" },
-  { label: "Réserver", href: "/holiday-reservations", icon: "booking" },
-  { label: "Enfants", href: "/children", icon: "children" },
-  { label: "Alertes", href: "/notifications", icon: "notifications", badge: "notifications" },
+  { label: "Vacances", href: "/holiday-reservations", icon: "holidays" },
+  { label: "Mercredi", href: "/wednesday-reservations", icon: "wednesday", requires: "wednesday" },
+  { label: "Ado", href: "/teenholiday-reservations", icon: "club-ado" },
 ];
