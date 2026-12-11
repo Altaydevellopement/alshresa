@@ -443,7 +443,7 @@ const AdminFestivalShows = () => {
                               </DropdownMenuItem>
                               <DropdownMenuItem
                                 disabled={s.reservations === 0}
-                                onSelect={() => setEmailing({ show: s, preset: s.cancelled_at ? "cancellation" : "information" })}
+                                onSelect={() => setEmailing({ show: s, preset: "cancellation" })}
                               >
                                 <Mail className="mr-2 h-4 w-4" aria-hidden="true" /> Prévenir les spectateurs par email
                               </DropdownMenuItem>
@@ -491,7 +491,7 @@ const AdminFestivalShows = () => {
         open={!!emailing}
         onOpenChange={(o) => !o && setEmailing(null)}
         show={emailing?.show ?? null}
-        preset={emailing?.preset ?? "information"}
+        preset={emailing?.preset ?? "cancellation"}
       />
 
       <AlertDialog open={!!cancelTarget} onOpenChange={(o) => !o && setCancelTarget(null)}>

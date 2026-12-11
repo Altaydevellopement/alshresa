@@ -513,7 +513,7 @@ const AdminFestivalReservations = () => {
       {show && (
         <>
           <DeletionDialog open={clearOpen} onOpenChange={setClearOpen} shows={[show]} mode="spectators" />
-          <EmailingDialog open={emailOpen} onOpenChange={setEmailOpen} show={show} preset={show.cancelled_at ? "cancellation" : "information"} />
+          <EmailingDialog open={emailOpen} onOpenChange={setEmailOpen} show={show} />
           <Dialog open={bookOpen} onOpenChange={setBookOpen}>
             <DialogContent className="max-h-[92dvh] max-w-2xl gap-3 overflow-y-auto p-4 sm:p-5">
               <DialogHeader className="space-y-1 text-left">

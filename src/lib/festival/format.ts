@@ -10,6 +10,8 @@ export const formatBytes = (bytes: number | null | undefined) => {
 };
 
 export const formatShowDate = (iso: string) => format(new Date(iso), "EEE d MMM yyyy 'à' HH'h'mm", { locale: fr });
+/** « vendredi 29 janvier 2027 à 18h30 » : pour les emails */
+export const formatShowDateLong = (iso: string) => format(new Date(iso), "EEEE d MMMM yyyy 'à' HH'h'mm", { locale: fr });
 export const formatShowDateShort = (iso: string) => format(new Date(iso), "dd/MM/yyyy HH'h'mm", { locale: fr });
 export const formatDay = (iso: string) => format(new Date(iso), "dd/MM/yyyy", { locale: fr });
 
