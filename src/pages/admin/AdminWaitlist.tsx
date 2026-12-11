@@ -10,7 +10,6 @@ import {
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { PageHeader } from "@/components/design";
-import { WaitlistSettingsCard } from "@/components/admin/settings/WaitlistSettingsCard";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { supabase } from "@/integrations/supabase/client";
@@ -194,8 +193,6 @@ const AdminWaitlist = () => {
         title="Liste d'attente"
         description="Inscriptions par date et par groupe, dans l'ordre d'arrivée. Les places libérées sont attribuées automatiquement."
       />
-
-      <WaitlistSettingsCard />
 
       <Card id="ajout" className="scroll-mt-20">
         <CardHeader>
