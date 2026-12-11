@@ -82,7 +82,28 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
   };
   // Familles connectées : chaque spectateur se choisit dans la liste de la famille, ou « Autre nom »
   const useList = mode === "family" && people.length > 0;
-  const [rows, setRows] = useState<Row[]>(() => [emptyRow(useList ? UNCHOSEN : MANUAL)]);
+  // Spectateur 1 : la personne qui réserve, « Adulte » par défaut (les spectateurs suivants restent vides)
+  const [rows, setRows] = useState<Row[]>(() => {
+    const parent = useList ? people.find((p) => p.kind === "adult") : undefined;
+    if (parent) {
+      return [{ id: nanoid(6), person: parent.key, first_name: parent.first_name, last_name: parent.last_name, kind: "adult" }];
+    }
+    return [{ ...emptyRow(MANUAL), first_name: defaults?.first_name ?? "", last_name: defaults?.last_name ?? "", kind: "adult" }];
+  });
+  // Ligne du spectateur 1 recopiée depuis « Vos coordonnées » tant que la personne n'y a pas saisi un autre nom
+  const linkedRowId = useRef(rows[0].id);
+  const setContactName = (field: "first_name" | "last_name", value: string) => {
+    const prev = contact;
+    const next = { ...prev, [field]: value };
+    setContact((c) => ({ ...c, [field]: value }));
+    setRows((rs) =>
+      rs.map((r) =>
+        r.id === linkedRowId.current && r.person === MANUAL && r.first_name === prev.first_name && r.last_name === prev.last_name
+          ? { ...r, first_name: next.first_name, last_name: next.last_name }
+          : r,
+      ),
+    );
+  };
   const focusFirstName = useRef<string | null>(null);
   // Pseudo : proposé quand une réservation existe déjà au même nom, prénom et commune
   const [nickname, setNickname] = useState("");
@@ -205,13 +226,13 @@ export const BookingForm = ({ show, mode, defaults, people = [], onSuccess, onCa
           <div className="space-y-1">
             <Label htmlFor="bk-first" className="text-[12px] font-semibold">Prénom</Label>
             <Input id="bk-first" autoComplete="given-name" className={INPUT} value={contact.first_name} maxLength={100}
-              onChange={(e) => setContact((c) => ({ ...c, first_name: e.target.value }))} />
+              onChange={(e) => setContactName("first_name", e.target.value)} />
             {err(contactErrors.first_name)}
           </div>
           <div className="space-y-1">
             <Label htmlFor="bk-last" className="text-[12px] font-semibold">Nom</Label>
             <Input id="bk-last" autoComplete="family-name" className={INPUT} value={contact.last_name} maxLength={100}
-              onChange={(e) => setContact((c) => ({ ...c, last_name: e.target.value }))} />
+              onChange={(e) => setContactName("last_name", e.target.value)} />
             {err(contactErrors.last_name)}
           </div>
           <div className="space-y-1">
