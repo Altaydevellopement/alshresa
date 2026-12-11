@@ -22,6 +22,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AdminChildSelector } from "@/components/admin/reservations/AdminChildSelector";
 import { useAdminChildrenData } from "@/hooks/useAdminChildrenData";
+import { useSchoolClassCategories } from "@/hooks/useSchoolClassCategories";
 import { WaitlistStatus, type WaitlistRow } from "@/components/waitlist/WaitlistStatus";
 
 const GROUP_LABELS: Record<string, string> = {
@@ -29,6 +30,9 @@ const GROUP_LABELS: Record<string, string> = {
   primary: "Élémentaire",
   teen: "Adolescent",
 };
+
+/** Catégorie de classe (useSchoolClassCategories) → groupe de la liste d'attente */
+const CATEGORY_TO_GROUP: Record<string, string> = { maternelle: "kindergarten", primaire: "primary", adolescent: "teen" };
 
 const JOIN_MESSAGES: Record<string, string> = {
   joined: "Enfant inscrit sur la liste d'attente",
@@ -132,6 +136,20 @@ const AdminWaitlist = () => {
   // ---------------------------------------------------------------- Ajout par le secrétariat
   const { allChildren } = useAdminChildrenData();
   const [childId, setChildId] = useState("");
+  // Filtre de groupe : réduit la liste des enfants proposés (catégorie standard de la classe)
+  const [addGroup, setAddGroup] = useState("all");
+  const { getClassCategorySync } = useSchoolClassCategories();
+  const childrenForGroup = useMemo(
+    () =>
+      addGroup === "all"
+        ? allChildren
+        : (allChildren ?? []).filter((c) => CATEGORY_TO_GROUP[getClassCategorySync(c.school_class)] === addGroup),
+    [allChildren, addGroup, getClassCategorySync],
+  );
+  // L'enfant choisi n'appartient plus au groupe filtré : on le désélectionne
+  useEffect(() => {
+    if (childId && childrenForGroup && !childrenForGroup.some((c) => c.id === childId)) setChildId("");
+  }, [childId, childrenForGroup]);
   const [kind, setKind] = useState<"wednesday" | "holiday">("wednesday");
   const [wednesdayId, setWednesdayId] = useState("");
   const [periodId, setPeriodId] = useState("");
@@ -200,7 +218,19 @@ const AdminWaitlist = () => {
           <CardDescription>Uniquement possible lorsque le jour est complet pour le groupe de l'enfant.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <AdminChildSelector selectedChild={childId} setSelectedChild={setChildId} children={allChildren} />
+          <div className="space-y-1">
+            <Label>Groupe</Label>
+            <Select value={addGroup} onValueChange={setAddGroup}>
+              <SelectTrigger className="sm:w-60"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Tous les groupes</SelectItem>
+                {Object.entries(GROUP_LABELS).map(([value, label]) => (
+                  <SelectItem key={value} value={value}>{label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <AdminChildSelector selectedChild={childId} setSelectedChild={setChildId} children={childrenForGroup} />
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="space-y-1">
               <Label>Type</Label>
