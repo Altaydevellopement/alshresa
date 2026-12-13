@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import { toast } from "sonner";
-import { X } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import {
@@ -82,11 +82,11 @@ export const CancelWednesdayButton = ({
         type="button"
         variant="outline"
         size="sm"
-        className="h-8 px-2.5 text-destructive hover:bg-destructive-soft hover:text-destructive"
+        className="h-8 gap-1 px-2 text-[11px] font-semibold text-destructive hover:bg-destructive-soft hover:text-destructive"
         onClick={() => setOpen(true)}
         aria-label={`Annuler le mercredi ${dayLabel} pour ${childFirstName}`}
       >
-        <X aria-hidden="true" />
+        <Trash2 className="!size-4 text-destructive" aria-hidden="true" />
         Annuler
       </Button>
       {showDeadline && (
