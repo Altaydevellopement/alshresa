@@ -30,6 +30,7 @@ export const AdminProfilesTable: React.FC<AdminProfilesTableProps> = ({
             <TableHead>Nom</TableHead>
             <TableHead>Prénom</TableHead>
             <TableHead>Email</TableHead>
+            <TableHead>Commune</TableHead>
             <TableHead>Paiement automatique</TableHead>
             <TableHead>En attente</TableHead>
             <TableHead>Fermé</TableHead>
@@ -49,6 +50,7 @@ export const AdminProfilesTable: React.FC<AdminProfilesTableProps> = ({
                   <span className="text-muted-foreground">—</span>
                 )}
               </TableCell>
+              <TableCell className="whitespace-nowrap">{profile.city ?? "—"}</TableCell>
               <TableCell>
                 <Switch
                   checked={profile.automatic_payment}

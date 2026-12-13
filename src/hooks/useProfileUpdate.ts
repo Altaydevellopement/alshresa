@@ -3,12 +3,14 @@ import { supabase } from "@/integrations/supabase/client"
 import { toast } from "sonner"
 import { useQueryClient } from "@tanstack/react-query"
 import * as z from "zod"
+import { isFamilyCity } from "@/lib/cities"
 
 export const profileFormSchema = z.object({
   first_name: z.string().min(1, "Le prénom est requis"),
   last_name: z.string().min(1, "Le nom est requis"),
   email: z.string().email("Email invalide"),
   automatic_payment: z.boolean().default(false),
+  city: z.string().refine((v): boolean => isFamilyCity(v), "Choisissez votre commune").optional(),
 })
 
 export type ProfileFormData = z.infer<typeof profileFormSchema>
@@ -33,6 +35,7 @@ export function useProfileUpdate() {
           first_name: values.first_name,
           last_name: values.last_name,
           automatic_payment: values.automatic_payment,
+          ...(values.city ? { city: values.city } : {}),
         })
         .eq("id", (await supabase.auth.getUser()).data.user?.id)
 

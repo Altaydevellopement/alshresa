@@ -9,6 +9,7 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
+import { CitySelect } from "@/components/forms/CitySelect"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { ProfileData } from "@/types/profile"
@@ -32,6 +33,7 @@ export function EditProfileForm({ initialData, onSuccess }: EditProfileFormProps
       last_name: initialData.last_name || "",
       email: initialData.email,
       automatic_payment: initialData.automatic_payment || false,
+      city: initialData.city,
     },
   })
 
@@ -81,6 +83,22 @@ export function EditProfileForm({ initialData, onSuccess }: EditProfileFormProps
               </FormItem>
             )}
           />
+
+          {initialData.city !== undefined && (
+            <FormField
+              control={form.control}
+              name="city"
+              render={({ field, fieldState }) => (
+                <FormItem>
+                  <FormLabel>Commune</FormLabel>
+                  <FormControl>
+                    <CitySelect value={field.value} onChange={field.onChange} onBlur={field.onBlur} aria-invalid={!!fieldState.error} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          )}
           <FormField
             control={form.control}
             name="email"

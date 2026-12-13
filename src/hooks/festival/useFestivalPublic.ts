@@ -49,7 +49,7 @@ export const useFamilyPeople = (enabled: boolean) =>
       const user = auth.user;
       if (!user) return null;
       const [profileRes, childrenRes] = await Promise.all([
-        supabase.from("profiles").select("first_name, last_name").eq("id", user.id).maybeSingle(),
+        supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
         supabase.from("children").select("id, first_name, last_name").eq("profile_id", user.id).order("first_name"),
       ]);
       const profile = profileRes.data;
@@ -65,6 +65,8 @@ export const useFamilyPeople = (enabled: boolean) =>
           first_name: profile?.first_name ?? "",
           last_name: profile?.last_name ?? "",
           email: user.email ?? "",
+          // Commune du profil (si la base la connaît déjà)
+          city: (profile as { city?: string } | null)?.city ?? undefined,
         },
         people,
       };

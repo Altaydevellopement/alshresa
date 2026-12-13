@@ -21,6 +21,7 @@ export const RegisterForm = ({
     defaultValues: {
       firstName: "",
       lastName: "",
+      city: "",
       email: "",
       password: "",
       automaticPayment: false,

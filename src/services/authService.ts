@@ -26,6 +26,7 @@ export const registerUser = async (formData: RegisterFormData) => {
         data: {
           firstName: formData.firstName,
           lastName: formData.lastName,
+          city: formData.city,
           automaticPayment: formData.automaticPayment,
           acceptedCgu: formData.acceptedCgu,
         },

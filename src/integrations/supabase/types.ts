@@ -665,6 +665,7 @@ export type Database = {
         Row: {
           accepted_cgu: boolean
           automatic_payment: boolean
+          city: string
           created_at: string
           first_name: string | null
           hide_rdv_access: boolean | null
@@ -678,6 +679,7 @@ export type Database = {
         Insert: {
           accepted_cgu?: boolean
           automatic_payment?: boolean
+          city?: string
           created_at?: string
           first_name?: string | null
           hide_rdv_access?: boolean | null
@@ -691,6 +693,7 @@ export type Database = {
         Update: {
           accepted_cgu?: boolean
           automatic_payment?: boolean
+          city?: string
           created_at?: string
           first_name?: string | null
           hide_rdv_access?: boolean | null

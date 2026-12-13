@@ -7,12 +7,13 @@ set local app.skip_waitlist = 'on';
 
 -- Profils : déjà créés par le déclencheur à l'import des comptes (auth.users) ;
 -- on reprend les valeurs exactes de l'ancien projet.
+-- Commune : l'ancienne base n'en a pas → « Pîtres » pour tous les comptes importés
 insert into public.profiles (id, first_name, last_name, created_at, updated_at, automatic_payment, accepted_cgu,
-                             is_waiting, is_closed, hide_rdv_access, hide_wednesday_access)
+                             is_waiting, is_closed, hide_rdv_access, hide_wednesday_access, city)
 select p.id, nullif(trim(p.first_name), ''), nullif(trim(p.last_name), ''), coalesce(p.created_at, now()),
        coalesce(p.updated_at, now()), coalesce(p.automatic_payment, false), coalesce(p.accepted_cgu, false),
        coalesce(p.is_waiting, false), coalesce(p.is_closed, false), coalesce(p.hide_rdv_access, false),
-       coalesce(p.hide_wednesday_access, false)
+       coalesce(p.hide_wednesday_access, false), 'Pîtres'
 from legacy.profiles p
 where exists (select 1 from auth.users u where u.id = p.id)
 on conflict (id) do update set
@@ -20,6 +21,7 @@ on conflict (id) do update set
   automatic_payment = excluded.automatic_payment, accepted_cgu = excluded.accepted_cgu,
   is_waiting = excluded.is_waiting, is_closed = excluded.is_closed,
   hide_rdv_access = excluded.hide_rdv_access, hide_wednesday_access = excluded.hide_wednesday_access;
+  -- city n'est pas écrasée : un compte déjà présent garde la commune qu'il a choisie
 
 insert into public.children (id, profile_id, first_name, last_name, school_class, created_at, updated_at)
 select c.id, c.profile_id, trim(c.first_name), trim(c.last_name), trim(c.school_class),

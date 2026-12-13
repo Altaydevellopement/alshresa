@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { UseFormReturn } from "react-hook-form";
 import { RegisterFormData } from "@/schemas/registerSchema";
+import { CitySelect } from "../CitySelect";
 
 interface PersonalInfoFieldsProps {
   form: UseFormReturn<RegisterFormData>;
@@ -39,6 +40,20 @@ export const PersonalInfoFields = ({
             <FormMessage className="text-destructive" />
           </FormItem>
         )} 
+      />
+
+      <FormField
+        control={form.control}
+        name="city"
+        render={({ field, fieldState }) => (
+          <FormItem>
+            <FormLabel>Commune</FormLabel>
+            <FormControl>
+              <CitySelect value={field.value} onChange={field.onChange} onBlur={field.onBlur} aria-invalid={!!fieldState.error} />
+            </FormControl>
+            <FormMessage className="text-destructive" />
+          </FormItem>
+        )}
       />
 
       <FormField 

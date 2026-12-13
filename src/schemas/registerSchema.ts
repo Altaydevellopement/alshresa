@@ -1,5 +1,6 @@
 
 import * as z from "zod";
+import { isFamilyCity } from "@/lib/cities";
 
 export const registerSchema = z.object({
   firstName: z
@@ -16,6 +17,9 @@ export const registerSchema = z.object({
     .regex(/^[A-Za-zÀ-ÿ\s-]+$/, "Le nom ne doit contenir que des lettres")
     .trim()
     .min(1, "Le nom est requis"),
+  city: z
+    .string()
+    .refine((v): boolean => isFamilyCity(v), "Choisissez votre commune"),
   email: z
     .string()
     .email("Format d'email invalide")

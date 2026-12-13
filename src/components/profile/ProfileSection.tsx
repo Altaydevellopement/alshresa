@@ -1,7 +1,13 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { User, Mail, CheckSquare, Square } from "lucide-react"
+import { User, Mail, CheckSquare, Square, MapPin } from "lucide-react"
 import { ProfileData } from "@/types/profile"
+import { useState } from "react"
+import { useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
+import { supabase } from "@/integrations/supabase/client"
+import { CitySelect } from "@/components/forms/CitySelect"
+import { isFamilyCity } from "@/lib/cities"
 
 interface ProfileSectionProps {
   profile: ProfileData
@@ -9,6 +15,27 @@ interface ProfileSectionProps {
 }
 
 export function ProfileSection({ profile, onEdit }: ProfileSectionProps) {
+  const qc = useQueryClient()
+  const [city, setCity] = useState(profile?.city)
+  const [savingCity, setSavingCity] = useState(false)
+
+  // Changement de commune : enregistré immédiatement
+  const changeCity = async (value: string) => {
+    if (!isFamilyCity(value) || value === city) return
+    const previous = city
+    setCity(value)
+    setSavingCity(true)
+    const { error } = await supabase.from("profiles").update({ city: value }).eq("id", profile.id)
+    setSavingCity(false)
+    if (error) {
+      setCity(previous)
+      toast.error("La commune n'a pas pu être enregistrée.")
+      return
+    }
+    toast.success("Commune enregistrée.")
+    qc.invalidateQueries({ queryKey: ["profile"] })
+  }
+
   return (
     <Card>
       <CardHeader>
@@ -31,6 +58,18 @@ export function ProfileSection({ profile, onEdit }: ProfileSectionProps) {
               <p className="text-base font-semibold break-all">{profile?.last_name || '-'}</p>
             </div>
           </div>
+
+          {city !== undefined && (
+            <div className="flex items-start space-x-4">
+              <MapPin className="h-5 w-5 text-primary mt-1" aria-hidden="true" />
+              <div className="w-full max-w-xs text-left">
+                <label htmlFor="profile-city" className="text-sm text-muted-foreground">Commune</label>
+                <div className="mt-1" aria-busy={savingCity}>
+                  <CitySelect id="profile-city" value={city} onChange={changeCity} />
+                </div>
+              </div>
+            </div>
+          )}
 
           <div className="flex items-start space-x-4">
             <Mail className="h-5 w-5 text-primary mt-1" aria-hidden="true" />

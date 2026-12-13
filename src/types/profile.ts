@@ -10,6 +10,8 @@ export interface ProfileData {
   is_closed: boolean;
   hide_rdv_access: boolean;
   hide_wednesday_access: boolean;
+  /** Commune (absente tant que la mise à jour de la base n'est pas appliquée) */
+  city?: string;
   created_at: string;
   updated_at: string;
 }
