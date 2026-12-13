@@ -10,16 +10,28 @@ import { Child } from "@/types/profile";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState } from "react";
 
+export interface SavedChild {
+  first_name: string;
+  last_name: string;
+  school_class: string;
+}
+
 interface AddChildFormProps {
-  onSuccess: () => void;
+  onSuccess: (child?: SavedChild) => void;
   initialData?: Child;
   isAdminMode?: boolean;
+  /** N'affiche pas le message « Enfant ajouté » (la fenêtre affiche sa propre confirmation) */
+  silent?: boolean;
+  /** Nom de famille proposé par défaut (enfants suivants) */
+  defaultLastName?: string;
 }
 
 export function AddChildForm({
   onSuccess,
   initialData,
-  isAdminMode = false
+  isAdminMode = false,
+  silent = false,
+  defaultLastName = "",
 }: AddChildFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedClass, setSelectedClass] = useState<string>(initialData?.school_class || "");
@@ -35,7 +47,7 @@ export function AddChildForm({
   } = useForm({
     defaultValues: {
       first_name: initialData?.first_name || "",
-      last_name: initialData?.last_name || "",
+      last_name: initialData?.last_name || defaultLastName,
       school_class: initialData?.school_class || ""
     }
   });
@@ -144,7 +156,7 @@ export function AddChildForm({
         
         console.log("Child created successfully");
         
-        toast.success("Enfant ajouté avec succès");
+        if (!silent) toast.success("Enfant ajouté avec succès");
       }
 
       // Force refresh of data
@@ -159,8 +171,13 @@ export function AddChildForm({
       }
       
       // Call onSuccess callback after a brief timeout to ensure state updates are processed
+      const saved: SavedChild = {
+        first_name: values.first_name.trim(),
+        last_name: values.last_name.trim(),
+        school_class: selectedClass,
+      };
       setTimeout(() => {
-        onSuccess();
+        onSuccess(saved);
       }, 100);
     } catch (error) {
       console.error('Error saving child:', error);
