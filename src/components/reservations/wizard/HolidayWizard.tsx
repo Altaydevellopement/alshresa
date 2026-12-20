@@ -63,16 +63,19 @@ export const HolidayWizard = ({
     if (succeeded) setStep(selectedPeriod && selectedChild ? 2 : 0);
   }, [succeeded, selectedPeriod, selectedChild]);
 
-  // Passage à une autre période depuis le choix des dates (« Réserver la période
-  // suivante ») : on remonte en haut de l'assistant pour montrer la nouvelle période
+  // Passage à une autre période ou un autre enfant depuis le choix des dates
+  // (« Réserver la période suivante » / « Réserver pour … ») : on remonte en haut
+  // de l'assistant pour montrer la nouvelle sélection
   const rootRef = useRef<HTMLDivElement>(null);
-  const previousPeriod = useRef(selectedPeriod);
+  const previous = useRef({ period: selectedPeriod, child: selectedChild });
   useEffect(() => {
-    if (previousPeriod.current && selectedPeriod && previousPeriod.current !== selectedPeriod && step === 2) {
+    const prev = previous.current;
+    const changed = prev.period !== selectedPeriod || prev.child !== selectedChild;
+    if (step === 2 && changed && prev.period && prev.child && selectedPeriod && selectedChild) {
       rootRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
     }
-    previousPeriod.current = selectedPeriod;
-  }, [selectedPeriod, step]);
+    previous.current = { period: selectedPeriod, child: selectedChild };
+  }, [selectedPeriod, selectedChild, step]);
 
   return (
     <div ref={rootRef} className="scroll-mt-20">

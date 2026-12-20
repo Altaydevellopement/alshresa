@@ -87,20 +87,3 @@ export const useOrderedHolidayPeriods = (
     refetch,
   };
 };
-
-/**
- * Période qui suit `selectedPeriod` dans la liste proposée à la réservation
- * (null si c'est la dernière ou si aucune période n'est choisie).
- */
-export const useNextHolidayPeriod = (
-  holidayPeriods: HolidayPeriod[] | null | undefined,
-  selectedPeriod: string | null | undefined,
-  filterTeenOnly = false,
-): HolidayPeriod | null => {
-  const { periods } = useOrderedHolidayPeriods(holidayPeriods, filterTeenOnly);
-  return useMemo(() => {
-    if (!periods || !selectedPeriod) return null;
-    const index = periods.findIndex((p) => p.id === selectedPeriod);
-    return index >= 0 ? periods[index + 1] ?? null : null;
-  }, [periods, selectedPeriod]);
-};

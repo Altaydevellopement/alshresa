@@ -17,7 +17,7 @@ import { checkHolidayWeeks, fetchFullDays, openDaysOfWeek } from "@/utils/holida
 
 // Import our hook dedicated to holiday reservations
 import { useExistingHolidayReservations } from "@/hooks/useExistingHolidayReservations";
-import { useNextHolidayPeriod } from "@/hooks/useOrderedHolidayPeriods";
+import { useNextBookingOffer } from "@/hooks/useNextBookingOffer";
 
 export const TeenHolidayReservationContent = () => {
   const {
@@ -103,14 +103,15 @@ export const TeenHolidayReservationContent = () => {
     handleSubmit();
   };
 
-  // Fin de réservation : proposer directement la période suivante (même enfant si éligible)
-  const nextPeriod = useNextHolidayPeriod(holidayPeriods, selectedPeriod, true);
-  const bookNextPeriod = () => {
-    if (!nextPeriod) return;
-    setShowSuccessDialog(false);
-    setSelectedDates([]);
-    setSelectedPeriod(nextPeriod.id);
-  };
+  // Fin de réservation : période suivante, puis enfant suivant après la dernière période
+  const nextOffer = useNextBookingOffer({
+    holidayPeriods, selectedPeriod, selectedChild,
+    children: allChildren, teen: true, offerChildren: true,
+    succeeded: showSuccessDialog,
+    setSelectedPeriod, setSelectedChild,
+    clearDates: () => setSelectedDates([]),
+    closeDialog: () => setShowSuccessDialog(false),
+  });
 
   const selectedChildData = filteredChildren?.find(child => child.id === selectedChild);
   const childLabel = selectedChildData
@@ -174,8 +175,7 @@ export const TeenHolidayReservationContent = () => {
       <SuccessReservationDialog
         open={showSuccessDialog}
         onOpenChange={setShowSuccessDialog}
-        nextPeriod={nextPeriod}
-        onBookNextPeriod={bookNextPeriod}
+        nextOffer={nextOffer}
       />
       <NoSpotsDialog
         open={noSpotsDialog.isOpen}
