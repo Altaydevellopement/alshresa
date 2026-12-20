@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Info } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Info, UserRound } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useReservations } from "@/hooks/useReservations";
 import { useChildrenData } from "@/hooks/useChildrenData";
@@ -8,6 +8,7 @@ import { ChildSelector } from "./ChildSelector";
 import { WednesdayDateSelector } from "./WednesdayDateSelector";
 import { SuccessReservationDialog } from "./SuccessReservationDialog";
 import { BookingWizard, StepPanel, WizardNav } from "./wizard/BookingWizard";
+import type { NextBookingOffer } from "@/hooks/useNextBookingOffer";
 
 const STEPS = [
   { id: "child", label: "Enfant" },
@@ -47,6 +48,45 @@ export const WednesdayReservationContent = () => {
     if (!selectedChild && step > 0) setStep(0);
   }, [selectedChild, step]);
 
+  // Enfant suivant proposé après une réservation (2e, 3e… enfant de la famille).
+  // Le formulaire est vidé après l'envoi : on garde le dernier enfant choisi.
+  const lastChild = useRef<string | null>(null);
+  useEffect(() => {
+    if (selectedChild) lastChild.current = selectedChild;
+  }, [selectedChild]);
+  // Enfants déjà réservés pendant cette visite : on ne les repropose pas
+  const [bookedChildren, setBookedChildren] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    const id = lastChild.current;
+    if (showSuccessDialog && id) setBookedChildren((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
+  }, [showSuccessDialog]);
+
+  const nextOffer = ((): NextBookingOffer | null => {
+    const current = lastChild.current;
+    if (!showSuccessDialog || !current || !wednesdayEligibleChildren?.length) return null;
+    // Même ordre que le choix de l'enfant (nom de famille)
+    const sorted = [...wednesdayEligibleChildren].sort((a, b) => a.last_name.localeCompare(b.last_name, "fr", { sensitivity: "base" }));
+    const start = sorted.findIndex((c) => c.id === current);
+    if (start < 0) return null;
+    for (let k = 1; k < sorted.length; k++) {
+      const next = sorted[(start + k) % sorted.length];
+      if (bookedChildren.has(next.id)) continue;
+      return {
+        kind: "child",
+        title: `Enfant suivant : ${next.first_name} ${next.last_name}`,
+        detail: `${next.school_class} · choisissez ses mercredis`,
+        actionLabel: `Réserver pour ${next.first_name}`,
+        onAction: () => {
+          setShowSuccessDialog(false);
+          setSelectedDates([]);
+          setSelectedChild(next.id);
+          setStep(1);
+        },
+      };
+    }
+    return null;
+  })();
+
   if (isLoading) return <LoadingState rows={4} label="Chargement de vos enfants…" />;
 
   const child = wednesdayEligibleChildren?.find((c) => c.id === selectedChild);
@@ -75,6 +115,15 @@ export const WednesdayReservationContent = () => {
           title="Choisissez les mercredis"
           description="Vous pouvez sélectionner plusieurs mercredis à la fois, puis préciser les options pour chacun."
         >
+          {child && (
+            <div className="mb-4 flex items-center gap-3 rounded-xl bg-primary-subtle/60 px-3 py-2.5 text-sm">
+              <UserRound className="h-4 w-4 shrink-0 text-primary-ink" aria-hidden="true" />
+              <p className="min-w-0">
+                <span className="font-semibold text-foreground">{child.first_name} {child.last_name}</span>
+                <span className="text-muted-foreground"> · {child.school_class}</span>
+              </p>
+            </div>
+          )}
           <WednesdayDateSelector
             selectedDates={selectedDates}
             handleDateToggle={handleDateToggle}
@@ -95,7 +144,12 @@ export const WednesdayReservationContent = () => {
         </StepPanel>
       </BookingWizard>
 
-      <SuccessReservationDialog open={showSuccessDialog} onOpenChange={setShowSuccessDialog} excludedFullDates={excludedFullDates} />
+      <SuccessReservationDialog
+        open={showSuccessDialog}
+        onOpenChange={setShowSuccessDialog}
+        excludedFullDates={excludedFullDates}
+        nextOffer={nextOffer}
+      />
     </>
   );
 };
