@@ -16,6 +16,7 @@ import { AdminChildSelector } from "@/components/admin/reservations/AdminChildSe
 import { useClosedPeriods } from "@/hooks/useClosedPeriods";
 import { checkHolidayWeeks, fetchFullDays, openDaysOfWeek } from "@/utils/holidayMinimumDays";
 import { HolidayWizard } from "./wizard/HolidayWizard";
+import { useNextHolidayPeriod } from "@/hooks/useOrderedHolidayPeriods";
 
 export interface HolidayReservationContentProps {
   filteredChildren?: Tables<"children">[] | null;
@@ -147,6 +148,15 @@ export const HolidayReservationContent: React.FC<HolidayReservationContentProps>
     originalHandleSubmit();
   };
 
+  // Fin de réservation : proposer directement la période suivante (même enfant si éligible)
+  const nextPeriod = useNextHolidayPeriod(holidayPeriods, selectedPeriod, filterTeenPeriods);
+  const bookNextPeriod = () => {
+    if (!nextPeriod) return;
+    setShowSuccessDialog(false);
+    setSelectedDates([]);
+    setSelectedPeriod(nextPeriod.id);
+  };
+
   const renderChildSelector = () => {
     if (isAdminMode) {
       return (
@@ -221,6 +231,8 @@ export const HolidayReservationContent: React.FC<HolidayReservationContentProps>
       <SuccessReservationDialog
         open={showSuccessDialog}
         onOpenChange={setShowSuccessDialog}
+        nextPeriod={nextPeriod}
+        onBookNextPeriod={bookNextPeriod}
       />
       <NoSpotsDialog
         open={noSpotsDialog.isOpen}

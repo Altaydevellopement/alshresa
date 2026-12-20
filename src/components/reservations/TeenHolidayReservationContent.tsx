@@ -17,6 +17,7 @@ import { checkHolidayWeeks, fetchFullDays, openDaysOfWeek } from "@/utils/holida
 
 // Import our hook dedicated to holiday reservations
 import { useExistingHolidayReservations } from "@/hooks/useExistingHolidayReservations";
+import { useNextHolidayPeriod } from "@/hooks/useOrderedHolidayPeriods";
 
 export const TeenHolidayReservationContent = () => {
   const {
@@ -102,6 +103,15 @@ export const TeenHolidayReservationContent = () => {
     handleSubmit();
   };
 
+  // Fin de réservation : proposer directement la période suivante (même enfant si éligible)
+  const nextPeriod = useNextHolidayPeriod(holidayPeriods, selectedPeriod, true);
+  const bookNextPeriod = () => {
+    if (!nextPeriod) return;
+    setShowSuccessDialog(false);
+    setSelectedDates([]);
+    setSelectedPeriod(nextPeriod.id);
+  };
+
   const selectedChildData = filteredChildren?.find(child => child.id === selectedChild);
   const childLabel = selectedChildData
     ? `${selectedChildData.first_name} ${selectedChildData.last_name} (${selectedChildData.school_class})`
@@ -161,9 +171,11 @@ export const TeenHolidayReservationContent = () => {
         datesHint="Sélectionnez au moins 3 jours par semaine (ou les journées restantes si moins de 3 sont libres). Les journées complètes proposent une inscription en liste d'attente."
       />
 
-      <SuccessReservationDialog 
-        open={showSuccessDialog} 
-        onOpenChange={setShowSuccessDialog} 
+      <SuccessReservationDialog
+        open={showSuccessDialog}
+        onOpenChange={setShowSuccessDialog}
+        nextPeriod={nextPeriod}
+        onBookNextPeriod={bookNextPeriod}
       />
       <NoSpotsDialog
         open={noSpotsDialog.isOpen}

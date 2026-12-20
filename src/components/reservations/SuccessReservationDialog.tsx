@@ -10,18 +10,34 @@ import {
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
+import { ArrowRight, Palmtree } from "lucide-react";
+
+interface NextPeriod {
+  name: string;
+  start_date: string;
+  end_date: string;
+}
 
 interface SuccessReservationDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   excludedFullDates?: Date[];
+  /** Vacances : période suivante ouverte à la réservation, proposée en fin de réservation */
+  nextPeriod?: NextPeriod | null;
+  onBookNextPeriod?: () => void;
 }
+
+const periodRange = (p: NextPeriod) =>
+  `du ${format(new Date(p.start_date), "d MMMM", { locale: fr })} au ${format(new Date(p.end_date), "d MMMM yyyy", { locale: fr })}`;
 
 export const SuccessReservationDialog = ({
   open,
   onOpenChange,
   excludedFullDates = [],
+  nextPeriod,
+  onBookNextPeriod,
 }: SuccessReservationDialogProps) => {
+  const offerNext = !!nextPeriod && !!onBookNextPeriod;
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
@@ -55,10 +71,33 @@ export const SuccessReservationDialog = ({
             </p>
           </DialogDescription>
         </DialogHeader>
-        <DialogFooter>
-          <Button onClick={() => onOpenChange(false)}>
-            Fermer
-          </Button>
+        {offerNext && (
+          <div className="flex items-center gap-3 rounded-xl border border-primary/20 bg-primary-subtle/60 p-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-card text-primary-ink" aria-hidden="true">
+              <Palmtree className="h-5 w-5" />
+            </span>
+            <div className="min-w-0 text-sm">
+              <p className="font-semibold text-foreground">Période suivante : {nextPeriod.name}</p>
+              <p className="text-muted-foreground">{periodRange(nextPeriod)}</p>
+            </div>
+          </div>
+        )}
+        <DialogFooter className="gap-2 sm:gap-2">
+          {offerNext ? (
+            <>
+              <Button variant="outline" onClick={() => onOpenChange(false)}>
+                Fermer
+              </Button>
+              <Button onClick={onBookNextPeriod}>
+                Réserver la période suivante
+                <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+              </Button>
+            </>
+          ) : (
+            <Button onClick={() => onOpenChange(false)}>
+              Fermer
+            </Button>
+          )}
         </DialogFooter>
       </DialogContent>
     </Dialog>
