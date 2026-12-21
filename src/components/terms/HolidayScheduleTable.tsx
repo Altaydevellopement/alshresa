@@ -1,33 +1,34 @@
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
-import React from "react";
+const SCHEDULES = [
+  { name: "ALSH Pîtres", first: "7h30/8h30", second: "16h15/18h30" },
+  { name: "ALSH Le Manoir-sur-Seine", first: "7h30/8h30", second: "16h30/18h30" },
+  { name: "ALSH Amfreville-sous-les-Monts", first: "7h30/8h30", second: "16h/18h30" },
+];
 
 export const HolidayScheduleTable = () => {
   return (
-    <div className="overflow-x-auto my-4">
-      <table className="w-full border-collapse border border-border">
-        <thead>
-          <tr className="bg-muted">
-            <th></th>
-            <th className="border border-border p-2">ALSH PITRES</th>
-            <th className="border border-border p-2">ALSH MANOIR SUR SEINE</th>
-            <th className="border border-border p-2">ALSH AMFREVILLE SOUS LES MONTS</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td className="border border-border p-2 font-semibold">1ère tranche</td>
-            <td className="border border-border p-2">7h30/8h30</td>
-            <td className="border border-border p-2">7h30/8h30</td>
-            <td className="border border-border p-2">7h30/8h30</td>
-          </tr>
-          <tr>
-            <td className="border border-border p-2 font-semibold">2ème tranche</td>
-            <td className="border border-border p-2">16h15/18h30</td>
-            <td className="border border-border p-2">16h30/18h30</td>
-            <td className="border border-border p-2">16h/18h30</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <Accordion type="single" collapsible className="my-4 space-y-2">
+      {SCHEDULES.map((schedule) => (
+        <AccordionItem
+          key={schedule.name}
+          value={schedule.name}
+          className="rounded-lg border bg-white px-4"
+        >
+          <AccordionTrigger className="text-left text-base font-semibold hover:no-underline">
+            {schedule.name}
+          </AccordionTrigger>
+          <AccordionContent className="space-y-1 text-sm">
+            <p><span className="font-semibold">1ère tranche :</span> {schedule.first}</p>
+            <p><span className="font-semibold">2ème tranche :</span> {schedule.second}</p>
+          </AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
   );
 };
