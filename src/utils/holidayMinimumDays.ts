@@ -35,6 +35,14 @@ export const openDaysOfWeek = (anyDay: Date, excluded: string[], periodStart: st
     .filter((d) => d >= periodStart && d <= periodEnd && !excluded.includes(d));
 };
 
+/**
+ * Journées déjà réservées par l'enfant (yyyy-MM-dd), lues telles quelles dans
+ * reservation_date. Ne pas repasser par un objet Date : à Paris (UTC+1), minuit
+ * heure locale converti en ISO tombe la veille et décale toutes les journées.
+ */
+export const reservedDayKeys = (reservations: { reservation_date?: string | null }[] | null | undefined) =>
+  new Set((reservations ?? []).map((r) => (r.reservation_date ?? "").slice(0, 10)).filter(Boolean));
+
 /** Renvoie true si chaque semaine concernée respecte la règle (avec l'exception ci-dessus). */
 export const checkHolidayWeeks = ({ selected, excluded, periodStart, periodEnd, fullDays, alreadyReserved }: WeekCheckInput) => {
   if (selected.length === 0) return false;

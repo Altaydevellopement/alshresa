@@ -13,7 +13,7 @@ import { HolidayWizard } from "./wizard/HolidayWizard";
 import { useChildrenData } from "@/hooks/useChildrenData";
 import { useCategoryFiltering } from "@/hooks/useCategoryFiltering";
 import { useClosedPeriods } from "@/hooks/useClosedPeriods";
-import { checkHolidayWeeks, fetchFullDays, openDaysOfWeek } from "@/utils/holidayMinimumDays";
+import { checkHolidayWeeks, fetchFullDays, reservedDayKeys } from "@/utils/holidayMinimumDays";
 
 // Import our hook dedicated to holiday reservations
 import { useExistingHolidayReservations } from "@/hooks/useExistingHolidayReservations";
@@ -47,6 +47,8 @@ export const TeenHolidayReservationContent = () => {
   // Use the dedicated hook to get reservation data including isDateAlreadyReserved
   const {
     isDateAlreadyReserved,
+    existingReservations,
+    refetchReservations,
     isLoading: loadingHolidayRes
   } = useExistingHolidayReservations(selectedChild || "");
 
@@ -79,13 +81,10 @@ export const TeenHolidayReservationContent = () => {
       const fullDays = await fetchFullDays(
         period.id, selectedChildData.school_class, dates, excludedDatesForPeriod, period.start_date, period.end_date,
       );
-      const alreadyReserved = new Set<string>();
-      for (const d of dates) {
-        openDaysOfWeek(d, excludedDatesForPeriod, period.start_date, period.end_date).forEach((day) => {
-          const [y, m, dd] = day.split("-").map(Number);
-          if (isDateAlreadyReserved(new Date(y, m - 1, dd))) alreadyReserved.add(day);
-        });
-      }
+      // Journées déjà réservées par l'enfant (relues au moment de valider) :
+      // elles comptent dans les 3 de la semaine
+      const fresh = await refetchReservations().then((r) => r.data).catch(() => undefined);
+      const alreadyReserved = reservedDayKeys(fresh ?? existingReservations);
       const ok = checkHolidayWeeks({
         selected: dates, excluded: excludedDatesForPeriod,
         periodStart: period.start_date, periodEnd: period.end_date, fullDays, alreadyReserved,

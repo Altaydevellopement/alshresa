@@ -14,7 +14,7 @@ import { Tables } from "@/integrations/supabase/types";
 import { useExistingHolidayReservations } from "@/hooks/useExistingHolidayReservations";
 import { AdminChildSelector } from "@/components/admin/reservations/AdminChildSelector";
 import { useClosedPeriods } from "@/hooks/useClosedPeriods";
-import { checkHolidayWeeks, fetchFullDays, openDaysOfWeek } from "@/utils/holidayMinimumDays";
+import { checkHolidayWeeks, fetchFullDays, reservedDayKeys } from "@/utils/holidayMinimumDays";
 import { HolidayWizard } from "./wizard/HolidayWizard";
 import { useNextBookingOffer } from "@/hooks/useNextBookingOffer";
 
@@ -56,7 +56,7 @@ export const HolidayReservationContent: React.FC<HolidayReservationContentProps>
     setMinimumDaysDialog,
   } = useHolidayReservation();
 
-  const { isDateAlreadyReserved } = useExistingHolidayReservations(selectedChild || '');
+  const { isDateAlreadyReserved, existingReservations, refetchReservations } = useExistingHolidayReservations(selectedChild || '');
   const [storedChild, setStoredChild] = useState<string | null>(null);
   const { children: allChildren } = useChildrenData();
   const { getClosedDatesInRange } = useClosedPeriods();
@@ -124,13 +124,10 @@ export const HolidayReservationContent: React.FC<HolidayReservationContentProps>
       const fullDays = await fetchFullDays(
         period.id, selectedChildData.school_class, dates, excludedDatesForPeriod, period.start_date, period.end_date,
       );
-      const alreadyReserved = new Set<string>();
-      for (const d of dates) {
-        openDaysOfWeek(d, excludedDatesForPeriod, period.start_date, period.end_date).forEach((day) => {
-          const [y, m, dd] = day.split("-").map(Number);
-          if (isDateAlreadyReserved(new Date(y, m - 1, dd))) alreadyReserved.add(day);
-        });
-      }
+      // Journées déjà réservées par l'enfant (relues au moment de valider) :
+      // elles comptent dans les 3 de la semaine
+      const fresh = await refetchReservations().then((r) => r.data).catch(() => undefined);
+      const alreadyReserved = reservedDayKeys(fresh ?? existingReservations);
       const ok = checkHolidayWeeks({
         selected: dates, excluded: excludedDatesForPeriod,
         periodStart: period.start_date, periodEnd: period.end_date, fullDays, alreadyReserved,
